@@ -138,7 +138,7 @@ operations are documented in the [development guide](docs/development.md) and th
 ## Support
 
 See `SUPPORT.md` for the support policy. Product assistance is available at
-[keysoft@mikesoft.it](mailto:keysoft@mikesoft.it); never include vault contents, PINs,
+[support@mikesoft.it](mailto:support@mikesoft.it); never include vault contents, PINs,
 encryption keys or backup payloads in a support request.
 
 ## Contributing

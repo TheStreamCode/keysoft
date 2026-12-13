@@ -60,9 +60,9 @@ describe('ClipboardService', () => {
 
   describe('copyPlainText', () => {
     it('should copy text without scheduling an auto-clear', async () => {
-      await ClipboardService.copyPlainText('keysoft@mikesoft.it');
+      await ClipboardService.copyPlainText('support@mikesoft.it');
 
-      expect(mockSetStringAsync).toHaveBeenCalledWith('keysoft@mikesoft.it');
+      expect(mockSetStringAsync).toHaveBeenCalledWith('support@mikesoft.it');
       expect(jest.getTimerCount()).toBe(0);
     });
 
@@ -70,7 +70,7 @@ describe('ClipboardService', () => {
       await ClipboardService.copyToClipboard('secret-password');
       expect(jest.getTimerCount()).toBe(1);
 
-      await ClipboardService.copyPlainText('keysoft@mikesoft.it');
+      await ClipboardService.copyPlainText('support@mikesoft.it');
 
       expect(jest.getTimerCount()).toBe(0);
     });

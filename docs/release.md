@@ -24,7 +24,7 @@ Before preparing a release:
 - Backup import/export still works with encrypted payloads.
 - Biometric login behavior is verified on a physical Android device when possible.
 - Privacy text discloses that `INTERNET` is used for Expo/EAS updates only, not vault sync.
-- The in-app and public Mikesoft Keysoft policies show the same fixed effective date, dedicated `keysoft@mikesoft.it` contact, implemented permissions/features, Android release status, and iOS simulator-only boundary.
+- The in-app and public Mikesoft Keysoft policies show the same fixed effective date, dedicated `support@mikesoft.it` contact, implemented permissions/features, Android release status, and iOS simulator-only boundary.
 - The published policy carries the same data-deletion section as the in-app notice. Google Play mandates a deletion path only for apps that create accounts, which Keysoft does not, so this disclosure is voluntary and easy to drop by accident.
 - Contact details are read from `src/constants/contact.ts`; no screen or dictionary carries its own copy of the support address or the site.
 - The compact Settings layout exposes email Support, Privacy Policy, Open source and legal, and GitHub Sponsors.

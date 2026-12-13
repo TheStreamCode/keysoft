@@ -52,7 +52,7 @@ describe('Apache legal notices', () => {
     // The contact details are defined once. Asserting that a screen merely mentions the
     // address would keep passing with a stale copy of it hardcoded in the markup, so the
     // constants are checked instead and every other file must go through them.
-    expect(contactConstants).toContain("SUPPORT_EMAIL = 'keysoft@mikesoft.it'");
+    expect(contactConstants).toContain("SUPPORT_EMAIL = 'support@mikesoft.it'");
     expect(contactConstants).toContain("WEBSITE_HOST = 'www.mikesoft.it'");
     expect(privacyScreen).toContain("from '../constants/contact'");
     expect(settingsScreen).toContain("import { SUPPORT_EMAIL } from '../constants/contact'");

@@ -234,7 +234,7 @@ All notable project changes are documented here.
 
 ### Changed
 
-- Product support now runs over email instead of the shared Mikesoft support page. Settings opens a pre-addressed `mailto:` message to `keysoft@mikesoft.it` and falls back to copying the address when no mail client handles the intent.
+- Product support now runs over email instead of the shared Mikesoft support page. Settings opens a pre-addressed `mailto:` message to `support@mikesoft.it` and falls back to copying the address when no mail client handles the intent.
 - Defined the support address and the Mikesoft site once in `src/constants/contact.ts`. Screens and translated strings no longer keep their own copies of either value.
 - Documented data deletion as privacy-policy section 9 (in-app reset, uninstall, device settings) and renumbered the following sections. The instructions now name the real Settings path and describe actual Android and iOS behavior instead of development builds and simulators.
 - Tracked the privacy notice as document version 3.1, decoupled from the application build number, so shipping a release no longer requires editing the policy.
