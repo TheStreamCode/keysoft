@@ -6,8 +6,10 @@ Current source release: Keysoft 3.3.4, Android build target versionCode 136. Pla
 remains authoritative for the current production version; verify it before submitting. EAS
 remote versioning remains authoritative for Android builds. This source release aligns the
 toolchain to Expo SDK 58.1.3 and React Native 0.88.2, hardens clipboard, backup-import and i18n
-behavior, and keeps the Android 16 / 16 KB Play release gates documented. iOS remains a
-cloud-simulator compatibility target and is not an App Store release target.
+behavior, applies the Nocturne Sharpened UI/UX overhaul with locally bundled IBM Plex Sans and
+IBM Plex Mono fonts and a bundled default avatar, and keeps the Android 16 / 16 KB Play release
+gates documented. iOS remains a cloud-simulator compatibility target and is not an App Store
+release target.
 
 Before preparing a release:
 
@@ -16,6 +18,12 @@ Before preparing a release:
 - `bunx expo export --platform android --output-dir C:\tmp\keysoft-android-export` passes.
 - `bunx expo export --platform ios --output-dir C:\tmp\keysoft-ios-export` passes.
 - Architecture and i18n regression tests are included in the passing test run.
+- The bundled font assets (`assets/fonts/IBMPlexSans-*.ttf`, `IBMPlexMono-*.ttf`) and the
+  default avatar (`assets/default-avatar.png`) are present in the exported bundles.
+- The design-system contrast and responsive tests pass, and `docs/design/ui-ux-review.md`
+  reflects the current screens and states.
+- The default avatar renders with no custom image, and Settings > Edit profile > Change
+  avatar > Use default avatar restores it and removes the stored custom file.
 - Android permissions match `app.config.js` and native Android configuration.
 - The generated release build uses `proguard-android-optimize.txt`, `minifyEnabled true`, `shrinkResources true`, and `android.r8.optimizedResourceShrinking=true`.
 - The generated release build still includes the Argon2 keep rules required by native password login.

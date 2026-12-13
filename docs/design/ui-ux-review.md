@@ -1,9 +1,9 @@
 # UI/UX Review — Nocturne Sharpened
 
-Review and first graphical refinement pass for Keysoft 3.3.4. The review covers the
-Android-first flows, the development web target and the shared design system. It is
-presentation-only: no crypto, storage, KDF, authentication behavior or service API
-changed.
+Review and first graphical refinement pass for Keysoft, shipping in **3.3.4** (source release
+2026-12-13, Android versionCode 136). The review covers the Android-first flows, the
+development web target and the shared design system. It is presentation-only: no crypto,
+storage, KDF, authentication behavior or service API changed.
 
 ## Executive summary
 

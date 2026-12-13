@@ -1,1 +1,1 @@
-Questa versione rende più sicura la copia delle password e più affidabile l'importazione dei backup. Abbiamo anche migliorato la stabilità e la compatibilità con le versioni più recenti di Android.
+Questa versione rinnova l'aspetto dell'app, con colori più calmi, testi più leggibili e schermate più ordinate, oltre a una navigazione più chiara. La copia delle password è più sicura e l'importazione dei backup è più affidabile. Abbiamo anche migliorato la stabilità e la compatibilità con le versioni più recenti di Android.

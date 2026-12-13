@@ -4,40 +4,6 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
-### UI/UX
-
-- Applies the Nocturne Sharpened refinement: cobalt/porcelain/ink palette, IBM Plex Sans
-  for UI and IBM Plex Mono for secrets, sentence-case hierarchy, hairline groups and a
-  quieter elevation model.
-- Adds labelled tabs with a clear selected state and moves "add password" to a separate
-  filled action above the bar.
-- Strengthens onboarding with a filled primary CTA and segmented progress, and removes the
-  hidden authentication test controls from production while reserving an alert slot for PIN
-  errors.
-- Adds non-color-only strength indicators, tinted note cards with named colors, 44dp
-  category chips, empty-state CTAs, skeleton loading, a segmented vault-health gauge and
-  grouped settings cards.
-- Softens the password-card category cue to an inset 3pt tick and keeps the four tab
-  labels and settings rows complete at 1.3× text.
-- Uses theme tokens for the pre-font splash and consolidates the IBM Plex OFL text into
-  a single `assets/fonts/OFL.txt`.
-- Ships a bundled neon default avatar. It is used whenever no custom avatar is set or a
-  stored image cannot be decoded, and the profile editor can remove a custom avatar to
-  restore it.
-- Gives the vault-card strength signal breathing room from the copy action and uses a
-  dedicated no-results hint in the vault search.
-- Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
-  and the design-system documentation. The support address is unchanged.
-- Adds `docs/design/ui-ux-review.md` with the findings, before/after screenshot matrix,
-  contrast evidence and deferred items.
-
-### Verification
-
-- `bun run verify` passed: Prettier, TypeScript, ESLint, 38 Jest suites / 268 tests and
-  Expo Doctor 20/20.
-- Android and iOS exports passed; the six bundled IBM Plex files are present in both
-  asset sets. `git diff --check` passed.
-
 ## [3.3.4] - 2026-12-13
 
 ### Release
@@ -54,6 +20,32 @@ All notable project changes are documented here.
   page-size deadline, edge-to-edge, predictive back, adaptive layouts and the manual Play
   Console declarations.
 - Blocks `READ_MEDIA_AUDIO` and keeps the temporary predictive-back opt-out explicit.
+
+### UI/UX
+
+- Applies the Nocturne Sharpened refinement: cobalt/porcelain/ink palette, IBM Plex Sans
+  for UI and IBM Plex Mono for secrets bundled locally, sentence-case hierarchy, hairline
+  groups and a quieter elevation model.
+- Adds labelled tabs with a clear selected state and moves "add password" to a separate
+  filled action above the bar.
+- Strengthens onboarding with a filled primary CTA and segmented progress, and removes the
+  hidden authentication test controls from production while reserving an alert slot for PIN
+  errors.
+- Adds non-color-only strength indicators, tinted note cards with named colors, 44dp
+  category chips, empty-state CTAs, skeleton loading, a segmented vault-health gauge and
+  grouped settings cards.
+- Softens the password-card category cue to an inset 3pt tick, gives the strength signal
+  breathing room from the copy action, and keeps the four tab labels and settings rows
+  complete at 1.3× text.
+- Ships a bundled neon default avatar. It is used whenever no custom avatar is set or a
+  stored image cannot be decoded, and the profile editor can remove a custom avatar to
+  restore it.
+- Uses theme tokens for the pre-font splash and consolidates the IBM Plex OFL text into
+  a single `assets/fonts/OFL.txt`.
+- Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
+  and the design-system documentation. The support address is unchanged.
+- Adds `docs/design/ui-ux-review.md` with the findings, before/after matrix, contrast
+  evidence, a surface-by-surface coverage matrix and the deferred items.
 
 ### Security
 
@@ -78,8 +70,11 @@ All notable project changes are documented here.
 
 ### Verification
 
-- `bun install --frozen-lockfile` passed; `bun run verify` passed with 38 Jest suites / 267
+- `bun install --frozen-lockfile` passed; `bun run verify` passed with 39 Jest suites / 275
   tests and Expo Doctor 20/20; Android and iOS exports passed; `git diff --check` passed.
+- The UI audit captured 90 screenshots covering every reachable screen, modal, sheet,
+  selector, dialog and notification state, with the intentional skips documented in
+  `docs/design/ui-ux-review.md`.
 - `bun run deps:audit` reports 74 advisories (0 critical, 48 high, 24 moderate, 2 low) in
   transitive build, lint and test tooling. The command exits 1 while advisories remain; no
   critical finding is present.

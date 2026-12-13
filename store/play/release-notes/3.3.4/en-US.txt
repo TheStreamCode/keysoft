@@ -1,1 +1,1 @@
-This release makes copying passwords safer and backup imports more reliable. We also improved stability and compatibility with the latest Android versions.
+This version refreshes the app's look, with a calmer palette, more readable type and tidier screens, plus clearer navigation. Copying passwords is safer and backup imports are more reliable. We also improved stability and compatibility with the latest Android versions.
