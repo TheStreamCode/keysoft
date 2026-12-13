@@ -1459,7 +1459,7 @@ const SettingsScreen: React.FC = () => {
             styles.modalDescription,
             {
               color: theme.colors.text,
-              fontWeight: '600',
+              fontFamily: DesignSystem.fonts.mainSemiBold,
               marginBottom: DesignSystem.spacing.m,
               marginTop: DesignSystem.spacing.l,
             },

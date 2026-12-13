@@ -107,7 +107,7 @@ export function ListItem({
         {renderLeftIcon()}
         <View style={styles.textContainer}>
           <Text
-            numberOfLines={1}
+            numberOfLines={2}
             style={[
               styles.title,
               titleColor ? { color: titleColor } : null,

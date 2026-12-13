@@ -184,7 +184,7 @@ const HomeScreen: React.FC = () => {
               {t('vault_health_title')}
             </Text>
             <Text
-              numberOfLines={1}
+              numberOfLines={2}
               style={[styles.healthBody, { color: theme.colors.textSecondary }]}
             >
               {t('vault_health_local_only')}

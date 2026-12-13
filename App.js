@@ -10,6 +10,7 @@ import Navigation from './src/navigation';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import { useWebScrollFix } from './src/utils/webScrollFix';
 import { useAppFonts } from './src/hooks/useAppFonts';
+import { DarkTheme, LightTheme } from './src/constants/theme';
 
 export default function App() {
   // Apply the global web scroll fixes
@@ -18,7 +19,16 @@ export default function App() {
   const isDarkScheme = useColorScheme() === 'dark';
 
   if (!areFontsReady) {
-    return <View style={{ flex: 1, backgroundColor: isDarkScheme ? '#0E1117' : '#F3F4F7' }} />;
+    return (
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: isDarkScheme
+            ? DarkTheme.colors.background
+            : LightTheme.colors.background,
+        }}
+      />
+    );
   }
 
   return (

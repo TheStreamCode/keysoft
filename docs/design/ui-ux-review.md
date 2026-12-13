@@ -64,7 +64,7 @@ experience, **P2** is polish. Status reflects this pass.
 | F13 | Global                         | P1       | All-caps micro overlines on list, settings, generator and health sections              | Sentence-case labels from the type scale; no text transforms              | Implemented |
 | F14 | Global                         | P1       | Repeated per-section fade-up reveals                                                   | Removed from content screens; one orchestrated onboarding reveal          | Implemented |
 | F15 | Global                         | P1       | Identical bordered cards and shadows everywhere                                        | Hairline groups, tonal surfaces, shadows only for overlays and add action | Implemented |
-| F16 | Password card                  | P1       | `categoryColor` prop declared but unused; flat blue icon tile                          | Category accent rule, neutral icon tile, signal strength meter            | Implemented |
+| F16 | Password card                  | P1       | `categoryColor` prop declared but unused; flat blue icon tile                          | Inset 3px category tick, neutral icon tile, signal strength meter         | Implemented |
 | F17 | Notes                          | P1       | 6px dot was the only color cue; rows were flat dividers                                | Tinted note cards with a 4px color bar and translated color name          | Implemented |
 | F18 | Note detail                    | P1       | Inline 34dp swatches without names; color-only selection                               | Bottom sheet with named colors, selected state and 56pt rows              | Implemented |
 | F19 | Password detail                | P1       | Header ellipsis opened delete; hero and actions were undifferentiated                  | Header edit action; filled edit CTA; destructive delete separated         | Implemented |
@@ -84,6 +84,7 @@ experience, **P2** is polish. Status reflects this pass.
 | F33 | Add action on tablet           | P2       | FAB aligns to the 720pt tab bar, not the 960pt content edge                            | Align FAB to the content gutter on expanded widths                        | Deferred    |
 | F34 | Empty illustrations            | P2       | Empty states use a single icon                                                         | Add small editorial illustrations while keeping the quiet language        | Deferred    |
 | F35 | Native-only validation         | P2       | Safe area, keyboard, Dynamic Type and physical keypad not exercised here               | Manual device pass before release                                         | Manual      |
+| F36 | Dark Notes / tab bar           | P2       | Soft light blob at the bottom-left of the tab bar in dark captures                     | Pre-existing web-only rendering artifact; not caused by this pass         | Known       |
 
 ## Screenshots
 
@@ -91,45 +92,48 @@ The full matrix was captured at 390×844 (compact) and 1024×1366 (expanded), li
 dark. Images live in the session files, not in the repository:
 
 - `screenshots/before/` — 36 baseline captures.
-- `screenshots/after/` — 36 captures of the refined build.
+- `screenshots/after/` — 39 captures of the refined build, including the large-text pass.
 
-| Flow                       | Before                                   | After                                   |
-| -------------------------- | ---------------------------------------- | --------------------------------------- |
-| Onboarding welcome (light) | `before/01-onboarding-welcome-light.png` | `after/01-onboarding-welcome-light.png` |
-| Onboarding name (light)    | `before/02-onboarding-name-light.png`    | `after/02-onboarding-name-light.png`    |
-| Onboarding PIN (light)     | `before/04-onboarding-pin-light.png`     | `after/03-onboarding-pin-light.png`     |
-| Onboarding confirm (light) | `before/06-onboarding-confirm-light.png` | `after/04-onboarding-confirm-light.png` |
-| Onboarding welcome (dark)  | `before/35-onboarding-welcome-dark.png`  | `after/30-onboarding-welcome-dark.png`  |
-| Auth (light)              | `before/08-auth-light.png`                 | `after/35-auth-light.png`                 |
-| Auth (dark)               | `before/29-auth-dark.png`                  | `after/29-auth-dark.png`                  |
-| Home empty (light)         | `before/07-home-empty-light.png`         | `after/33-home-empty-light.png`         |
-| Home list (light)          | `before/09-home-list-light.png`          | `after/05-home-list-light.png`          |
-| Home search (light)        | `before/10-home-search-light.png`        | `after/06-home-search-light.png`        |
-| Home filter (light)        | `before/11-home-filter-light.png`        | `after/07-home-filter-light.png`        |
-| Home list (dark)           | `before/26-home-dark.png`                | `after/23-home-dark.png`                |
-| Password detail (light)    | `before/12-password-detail-light.png`    | `after/08-password-detail-light.png`    |
-| Password edit (light)      | `before/13-password-edit-light.png`      | `after/09-password-edit-light.png`      |
-| Password create (light)    | —                                        | `after/10-password-create-light.png`    |
-| Password detail (dark)     | `before/30-password-detail-dark.png`     | `after/27-password-detail-dark.png`     |
-| Generator (light)          | `before/14-generator-light.png`          | `after/11-generator-light.png`          |
-| Generator (dark)           | `before/27-generator-dark.png`           | `after/24-generator-dark.png`           |
-| Notes list (light)         | `before/15-notes-list-light.png`         | `after/12-notes-light.png`              |
-| Notes list (dark)          | `before/28-notes-dark.png`               | `after/25-notes-dark.png`               |
-| Notes empty (light)        | —                                        | `after/34-notes-empty-light.png`        |
-| Note detail (light)        | `before/16-note-detail-light.png`        | `after/13-note-detail-light.png`        |
-| Note edit (light)          | `before/17-note-edit-light.png`          | `after/14-note-edit-light.png`          |
-| Color picker (light)       | `before/18-note-color-light.png`         | `after/15-note-color-sheet-light.png`   |
-| Settings (light)           | `before/19-settings-light.png`           | `after/16-settings-light.png`           |
-| Settings (dark)            | `before/25-settings-dark.png`            | `after/22-settings-dark.png`            |
-| Bottom sheet (light)       | `before/20-sheet-light.png`              | `after/17-sheet-light.png`              |
-| Dialog (light)             | `before/21-dialog-light.png`             | `after/18-dialog-light.png`             |
-| Toast (dark)               | `before/31-toast-dark.png`               | `after/28-toast-dark.png`               |
-| Vault Health (light)       | `before/22-vault-health-light.png`       | `after/19-vault-health-light.png`       |
-| Vault Health (dark)        | `before/32-vault-health-dark.png`        | `after/26-vault-health-dark.png`        |
-| Privacy (light)            | `before/23-privacy-light.png`            | `after/20-privacy-light.png`            |
-| Open source (light)        | `before/24-opensource-light.png`         | `after/21-opensource-light.png`         |
-| Home tablet (light)        | `before/33-home-tablet-light.png`        | `after/31-home-tablet-light.png`        |
-| Settings tablet (light)    | `before/34-settings-tablet-light.png`    | `after/32-settings-tablet-light.png`    |
+| Flow                        | Before                                   | After                                           |
+| --------------------------- | ---------------------------------------- | ----------------------------------------------- |
+| Onboarding welcome (light)  | `before/01-onboarding-welcome-light.png` | `after/01-onboarding-welcome-light.png`         |
+| Onboarding name (light)     | `before/02-onboarding-name-light.png`    | `after/02-onboarding-name-light.png`            |
+| Onboarding PIN (light)      | `before/04-onboarding-pin-light.png`     | `after/03-onboarding-pin-light.png`             |
+| Onboarding confirm (light)  | `before/06-onboarding-confirm-light.png` | `after/04-onboarding-confirm-light.png`         |
+| Onboarding welcome (dark)   | `before/35-onboarding-welcome-dark.png`  | `after/30-onboarding-welcome-dark.png`          |
+| Auth (light)                | `before/08-auth-light.png`               | `after/35-auth-light.png`                       |
+| Auth (dark)                 | `before/29-auth-dark.png`                | `after/29-auth-dark.png`                        |
+| Home empty (light)          | `before/07-home-empty-light.png`         | `after/33-home-empty-light.png`                 |
+| Home list (light)           | `before/09-home-list-light.png`          | `after/05-home-list-light.png`                  |
+| Home search (light)         | `before/10-home-search-light.png`        | `after/06-home-search-light.png`                |
+| Home filter (light)         | `before/11-home-filter-light.png`        | `after/07-home-filter-light.png`                |
+| Home list (dark)            | `before/26-home-dark.png`                | `after/23-home-dark.png`                        |
+| Password detail (light)     | `before/12-password-detail-light.png`    | `after/08-password-detail-light.png`            |
+| Password edit (light)       | `before/13-password-edit-light.png`      | `after/09-password-edit-light.png`              |
+| Password create (light)     | —                                        | `after/10-password-create-light.png`            |
+| Password detail (dark)      | `before/30-password-detail-dark.png`     | `after/27-password-detail-dark.png`             |
+| Generator (light)           | `before/14-generator-light.png`          | `after/11-generator-light.png`                  |
+| Generator (dark)            | `before/27-generator-dark.png`           | `after/24-generator-dark.png`                   |
+| Notes list (light)          | `before/15-notes-list-light.png`         | `after/12-notes-light.png`                      |
+| Notes list (dark)           | `before/28-notes-dark.png`               | `after/25-notes-dark.png`                       |
+| Notes empty (light)         | —                                        | `after/34-notes-empty-light.png`                |
+| Note detail (light)         | `before/16-note-detail-light.png`        | `after/13-note-detail-light.png`                |
+| Note edit (light)           | `before/17-note-edit-light.png`          | `after/14-note-edit-light.png`                  |
+| Color picker (light)        | `before/18-note-color-light.png`         | `after/15-note-color-sheet-light.png`           |
+| Settings (light)            | `before/19-settings-light.png`           | `after/16-settings-light.png`                   |
+| Settings (dark)             | `before/25-settings-dark.png`            | `after/22-settings-dark.png`                    |
+| Bottom sheet (light)        | `before/20-sheet-light.png`              | `after/17-sheet-light.png`                      |
+| Dialog (light)              | `before/21-dialog-light.png`             | `after/18-dialog-light.png`                     |
+| Toast (dark)                | `before/31-toast-dark.png`               | `after/28-toast-dark.png`                       |
+| Vault Health (light)        | `before/22-vault-health-light.png`       | `after/19-vault-health-light.png`               |
+| Vault Health (dark)         | `before/32-vault-health-dark.png`        | `after/26-vault-health-dark.png`                |
+| Privacy (light)             | `before/23-privacy-light.png`            | `after/20-privacy-light.png`                    |
+| Open source (light)         | `before/24-opensource-light.png`         | `after/21-opensource-light.png`                 |
+| Home tablet (light)         | `before/33-home-tablet-light.png`        | `after/31-home-tablet-light.png`                |
+| Settings tablet (light)     | `before/34-settings-tablet-light.png`    | `after/32-settings-tablet-light.png`            |
+| Home large text (light)     | —                                        | `after/36-home-large-text-light.png`            |
+| Settings large text (light) | —                                        | `after/37-settings-large-text-light.png`        |
+| Settings large text bottom  | —                                        | `after/38-settings-large-text-bottom-light.png` |
 
 Not captured: the loading skeleton frame (the web mock resolves too quickly) and
 native-only states (keyboard open, safe-area cutouts, physical keypad, Dynamic Type).
@@ -167,6 +171,9 @@ The light tertiary was adjusted from the proposed `#6D7583` (4.22:1) to `#646C7A
   `button`.
 - Motion honors reduced motion: skeletons stop pulsing, reveals and sheet/dialog
   transitions are skipped, and press feedback keeps opacity only.
+- Large text (1.3× simulation) keeps all four tab labels visible. Tab labels use the
+  11pt micro variant with the 1.35 dense-chrome cap; Settings titles may wrap to two
+  lines. A DOM check found no text-overflow or line-clamp clipping in Settings.
 - All new strings use `t()` with IT/EN parity; the support address is untouched.
 
 ## Responsive
@@ -178,6 +185,14 @@ The light tertiary was adjusted from the proposed `#6D7583` (4.22:1) to `#646C7A
   it cannot cover Notes or Settings content.
 - Lists reserve 96pt at the bottom so the add action and bar never cover the last row.
 - Vault Health no longer hard-codes 112pt; the padding is tokenized.
+- At 1.3× text, the health strip allows two lines, Settings rows grow instead of
+  clipping, and the four tab labels stay complete.
+
+## Known issues
+
+- The dark Notes captures show a soft light blob at the bottom-left of the tab bar.
+  It is a pre-existing web-only rendering artifact, visible before this pass and not
+  caused by the new bar; it is tracked as P2 and was not chased here.
 
 ## Performance
 
@@ -205,7 +220,10 @@ The light tertiary was adjusted from the proposed `#6D7583` (4.22:1) to `#646C7A
   files are present in both export asset sets.
 - Web checks: the token focus ring is visible (`2px solid #2456D6`, offset 2px) and
   `prefers-reduced-motion: reduce` renders the app without entering animations.
-- `git diff --check` passed.
+- Large-text check at 1.3×: Home and Settings captured; all four tab labels complete,
+  Settings rows grow and the DOM clipping check returned no clipped text.
+- `git diff --check` passed after consolidating the IBM Plex OFL text into a single
+  whitespace-clean `assets/fonts/OFL.txt`.
 - Manual device checks still required: safe-area cutouts, keyboard avoidance, Dynamic
   Type at large scales and the physical keypad layout. The web target also cannot load
   the bundled Apache license asset (`expo-file-system` is unsupported on web); native

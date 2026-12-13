@@ -124,7 +124,10 @@ const styles = StyleSheet.create({
   },
   categoryRule: {
     alignSelf: 'stretch',
-    width: 4,
+    width: 3,
+    marginVertical: DesignSystem.spacing.m,
+    borderRadius: 2,
+    opacity: 0.6,
   },
   cardMain: {
     flex: 1,

@@ -105,7 +105,7 @@ is the regular UI family, `DesignSystem.fonts.secure` is IBM Plex Mono, and
 | `label`      | 14 / 20            | 500    | Form labels, list titles.           |
 | `labelSmall` | 12 / 16            | 500    | Chips and compact metadata labels.  |
 | `caption`    | 12 / 16            | 400    | Helper text, timestamps.            |
-| `micro`      | 11 / 14            | 500    | Legal/meta only; never an overline. |
+| `micro`      | 11 / 14            | 500    | Legal/meta and dense tab labels.    |
 | `button`     | 15 / 20            | 600    | Primary/secondary button labels.    |
 
 Do not apply `textTransform: 'uppercase'` to labels or overlines. Use sentence
@@ -189,9 +189,10 @@ code uses the resolved layout fields.
   pointer-transparent through `style.pointerEvents`.
 - `ListItem` is a 56pt row; `card` variant uses the `large` radius and the
   elevated surface. Settings groups rows inside a hairline card and omits the
-  separator on the last row.
-- `PasswordCard` is a 76pt tile with a 4pt category accent rule, a 48pt clipboard
-  action and the `StrengthMeter` signal variant.
+  separator on the last row. Titles may wrap to two lines at large text.
+- `PasswordCard` is a 76pt tile with a 3pt inset category tick, a 48pt clipboard
+  action and the `StrengthMeter` signal variant. The tick is translucent and
+  vertically inset so the category cue reads as a short marker, not a stripe.
 - `StrengthMeter` renders four segments. `signal` (cards) uses ascending bars so
   the filled count communicates strength without color; `bar` (detail and
   generator) adds a translated label. Screens pass token colors, never the raw
@@ -199,7 +200,9 @@ code uses the resolved layout fields.
 - `SkeletonBlock`/`SkeletonRow`/`SkeletonList` are the loading placeholders. They
   are hidden from assistive technology and stop pulsing under reduced motion.
 - The tab bar has four labelled destinations and a separate filled add action
-  above the bar on Vault. Lists reserve bottom padding for the bar and action.
+  above the bar on Vault. Labels use the 11pt micro variant with the 1.35
+  dense-chrome cap so Italian labels stay complete at large text. Lists reserve
+  bottom padding for the bar and action.
 - Category chips are 44pt pills with an `accessibilityState.selected` flag.
 - Use the shared `src/components/ui/switch` wrapper instead of importing
   React Native's `Switch` directly: it applies the theme track/thumb colors and

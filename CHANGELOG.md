@@ -17,6 +17,10 @@ All notable project changes are documented here.
 - Adds non-color-only strength indicators, tinted note cards with named colors, 44dp
   category chips, empty-state CTAs, skeleton loading, a segmented vault-health gauge and
   grouped settings cards.
+- Softens the password-card category cue to an inset 3pt tick and keeps the four tab
+  labels and settings rows complete at 1.3× text.
+- Uses theme tokens for the pre-font splash and consolidates the IBM Plex OFL text into
+  a single `assets/fonts/OFL.txt`.
 - Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
   and the design-system documentation. The support address is unchanged.
 - Adds `docs/design/ui-ux-review.md` with the findings, before/after screenshot matrix,

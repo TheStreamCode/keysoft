@@ -198,6 +198,7 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, navigation }) => {
               </View>
               <Text
                 numberOfLines={1}
+                maxFontSizeMultiplier={DesignSystem.accessibility.maxFontSizeMultiplier}
                 style={[
                   styles.tabLabel,
                   {
@@ -266,7 +267,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   tabLabel: {
-    ...DesignSystem.text('caption'),
+    ...DesignSystem.text('micro'),
     textAlign: 'center',
   },
   fab: {
