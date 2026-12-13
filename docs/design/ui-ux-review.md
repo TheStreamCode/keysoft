@@ -96,7 +96,7 @@ dark. Images live in the session files, not in the repository:
 
 - `screenshots/before/` — 36 baseline captures.
 - `screenshots/after/` — 39 captures of the refined build, including the large-text pass.
-- `screenshots/audit/` — 93 captures from the full surface audit (every screen, modal,
+- `screenshots/audit/` — 90 captures from the full surface audit (every screen, modal,
   sheet, selector, dialog, notification state and shared primitive listed below).
 
 | Flow                        | Before                                   | After                                           |
@@ -281,9 +281,9 @@ residual risk.
 | --------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Main rows (light / dark / tablet) | `set-main-light`, `settings-dark`, `tablet-settings-light`                                        | Captured                                                                          |
 | Profile edit sheet                | `set-profile-sheet-light`                                                                         | Captured                                                                          |
-| Image source sheet                | `set-image-source-default-light`, `settings-image-source-with-default-light`                      | Captured                                                                          |
+| Image source sheet                | `set-image-source-default-light`, `settings-image-source-with-default-light`                      | Captured (settled)                                                                |
 | Default avatar preview            | `settings-edit-profile-default-avatar-light`, `-dark`                                             | Captured                                                                          |
-| Remove custom avatar              | `settings-edit-profile-after-remove-light`, `settings-image-source-no-default-after-remove-light` | Captured                                                                          |
+| Remove custom avatar              | `settings-edit-profile-after-remove-light`, `settings-image-source-no-default-after-remove-light` | Captured (settled)                                                                |
 | Change PIN sheet                  | `set-change-pin-sheet-light`                                                                      | Captured                                                                          |
 | Change PIN error                  | `set-change-pin-error-light`                                                                      | Captured                                                                          |
 | Biometrics alert                  | `set-biometrics-alert-light`                                                                      | Captured                                                                          |
@@ -350,6 +350,12 @@ residual risk.
   container with a small horizontal offset (about 8px), which crops the left label edge
   until the container is scrolled back. It is a react-native-web scroll artifact, not a
   token or layout regression; native screens use the native scroll view. P2, web-only.
+- While a web Modal animates in, react-native-web briefly composites underlying
+  background-image layers (the avatar) as a flat dark circle; it resolves once the
+  transition settles, and the same avatar renders correctly without a modal or inside
+  the sheet preview. Evidence: `known-web-avatar-compositing-light.png`. Native builds
+  overlay the Modal without recompositing the underlying screen, so no native fix is
+  needed. P2, web development only.
 
 ## Performance
 
@@ -381,7 +387,7 @@ residual risk.
   Settings rows grow and the DOM clipping check returned no clipped text.
 - `git diff --check` passed after consolidating the IBM Plex OFL text into a single
   whitespace-clean `assets/fonts/OFL.txt`.
-- Coverage audit: 93 captures across every reachable screen, modal, sheet, selector,
+- Coverage audit: 90 captures across every reachable screen, modal, sheet, selector,
   dialog and notification state, in light and dark, compact and tablet. The coverage
   matrix lists each surface, the capture and any intentional P2/manual skip.
 - Manual device checks still required: safe-area cutouts, keyboard avoidance, Dynamic
