@@ -420,6 +420,36 @@ describe('StorageService', () => {
       await expect(StorageService.getNotes()).resolves.toEqual([]);
     });
 
+    it('rejects duplicate record IDs instead of silently dropping an imported record', async () => {
+      await StorageService.savePassword(existingPassword);
+      jest.clearAllMocks();
+
+      await expect(
+        StorageService.importBackupData({
+          passwords: [existingPassword, { ...existingPassword, title: 'Duplicate' }],
+        }),
+      ).rejects.toThrow('Duplicate record ID');
+      expect(CryptoService.encrypt).not.toHaveBeenCalled();
+      expect(AsyncStorage.multiSet).not.toHaveBeenCalled();
+    });
+
+    it('localizes the password limit error with the configured limit', async () => {
+      const importedPasswords = Array.from(
+        { length: StorageService.MAX_PASSWORDS_LIMIT },
+        (_, index): Password => ({
+          ...existingPassword,
+          id: `imported-${index}`,
+        }),
+      );
+      await StorageService.importBackupData({ passwords: importedPasswords });
+
+      await expect(
+        StorageService.savePassword({ ...existingPassword, id: 'one-too-many' }),
+      ).rejects.toThrow(
+        `You have reached the maximum limit of ${StorageService.MAX_PASSWORDS_LIMIT} saved passwords.`,
+      );
+    });
+
     it('rejects an import whose merged password set exceeds the vault limit', async () => {
       await StorageService.savePassword(existingPassword);
       const importedPasswords = Array.from(

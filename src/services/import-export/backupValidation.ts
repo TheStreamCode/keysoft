@@ -63,6 +63,23 @@ function createImportId(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${bytesToHex(getRandomBytes(8))}`;
 }
 
+/**
+ * Keeps supplied IDs so imports still merge with existing vault records by ID,
+ * but trims them and replaces empty or duplicate values. A duplicate would
+ * otherwise overwrite the earlier imported record during mergeRecordsById.
+ */
+function normalizeImportId(id: string | undefined, seenIds: Set<string>, prefix: string): string {
+  const trimmedId = id?.trim();
+  let normalizedId = trimmedId && !seenIds.has(trimmedId) ? trimmedId : createImportId(prefix);
+
+  while (seenIds.has(normalizedId)) {
+    normalizedId = createImportId(prefix);
+  }
+
+  seenIds.add(normalizedId);
+  return normalizedId;
+}
+
 export function validateBackupData(input: unknown): ValidatedBackupData {
   const result = backupDataSchema.safeParse(input);
   if (!result.success) {
@@ -70,9 +87,11 @@ export function validateBackupData(input: unknown): ValidatedBackupData {
   }
 
   const now = Date.now();
+  const passwordIds = new Set<string>();
+  const noteIds = new Set<string>();
   return {
     passwords: result.data.passwords?.map((password): Password => ({
-      id: password.id ?? createImportId('password'),
+      id: normalizeImportId(password.id, passwordIds, 'password'),
       title: password.title,
       username: password.username,
       password: password.password,
@@ -85,7 +104,7 @@ export function validateBackupData(input: unknown): ValidatedBackupData {
       expiryDate: password.expiryDate,
     })),
     notes: result.data.notes?.map((note): Note => ({
-      id: note.id ?? createImportId('note'),
+      id: normalizeImportId(note.id, noteIds, 'note'),
       title: note.title,
       content: note.content,
       createdAt: note.createdAt ?? now,

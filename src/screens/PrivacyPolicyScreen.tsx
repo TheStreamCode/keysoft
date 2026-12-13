@@ -20,6 +20,7 @@ import { SUPPORT_EMAIL, WEBSITE_HOST, WEBSITE_URL } from '../constants/contact';
 import { copyPlainTextWithFeedback } from '../utils/clipboardUtils';
 import { useResponsiveLayout } from '../utils/responsive';
 import { useWebScrollFix } from '../utils/webScrollFix';
+import Logger from '../utils/logger';
 
 interface PrivacyPolicyScreenProps {
   navigation: any;
@@ -107,8 +108,13 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
     });
   };
 
-  const handleWebsitePress = () => {
-    Linking.openURL(WEBSITE_URL);
+  const handleWebsitePress = async () => {
+    try {
+      await Linking.openURL(WEBSITE_URL);
+    } catch (error) {
+      Logger.warn('PrivacyPolicyScreen: unable to open the website', error);
+      notify(t('external_link_error'), 'error');
+    }
   };
 
   return (

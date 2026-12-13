@@ -183,6 +183,19 @@ Production error logs contain only the sanitized message. Error objects and stru
 
 Operational secrets belong in `.secrets/`, which is ignored by git. Keystores, credentials, environment files, certificates, and signing material must never be committed. Keep Android signing files locally or in the platform-provided secret store used by EAS/Play Console.
 
+## Clipboard Handling
+
+Passwords, PINs, and other secrets copied through `ClipboardService.copyToClipboard` are
+written with `android.isSensitive` and `ios.localOnly`. On Android 13+ the sensitive flag
+suppresses the system clipboard preview overlay and tells input methods not to render the
+value. On iOS, `localOnly` keeps the value out of Universal Clipboard so it is not
+propagated to the user's other devices. The service still schedules the configured
+auto-clear timeout and only clears the clipboard when it still contains the copied value
+(Android); the flag is a presentation safeguard, not a substitute for the timeout.
+
+Non-secret text such as the support address uses `copyPlainText`, which intentionally does
+not set the sensitive flag and does not schedule an auto-clear.
+
 ## Known Limitations
 
 These are accepted, documented properties of the current design rather than defects to be
@@ -207,11 +220,6 @@ security-design review, and the first two additionally require a versioned data 
   foreground after spending longer than the configured timeout in the background. There is
   no idle timer while the app stays in the foreground, so a session left open on an
   unattended unlocked device stays unlocked.
-- **Clipboard previews on Android 13+.** Copied secrets are cleared automatically after
-  the configured timeout, but the system clipboard preview can still display the value at
-  copy time. Suppressing it requires the ClipData "is sensitive" extra, which the
-  `expo-clipboard` version bundled with Expo SDK 57 does not expose through
-  `SetStringOptions`. Re-evaluate when upgrading `expo-clipboard`.
 - **Over-the-air updates are trusted.** `expo-updates` can replace application JavaScript
   after install. The update channel is therefore part of the trusted computing base: an
   attacker controlling it could ship code that reads an unlocked vault. Vault data itself

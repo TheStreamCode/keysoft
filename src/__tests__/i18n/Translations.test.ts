@@ -152,7 +152,7 @@ function walkSourceFiles(directory: string): string[] {
 
 function extractUsedTranslationKeys(): string[] {
   const keys = new Set<string>();
-  const usagePattern = /\b(?:t|this\.t)\(\s*['"]([^'"]+)['"]/g;
+  const usagePattern = /\b(?:t|this\.t|translate)\(\s*['"]([^'"]+)['"]/g;
 
   for (const file of walkSourceFiles(srcRoot)) {
     const source = fs.readFileSync(file, 'utf8');

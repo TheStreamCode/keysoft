@@ -56,6 +56,15 @@ export const it = {
     "L'autenticazione biometrica non è disponibile su questo dispositivo.",
   biometric_auth_failed: 'Autenticazione biometrica fallita. Riprova o usa il PIN.',
   biometric_key_unavailable_message: 'Accedi con PIN e riattiva la biometria dalle impostazioni.',
+  biometric_prompt_enable: 'Keysoft: Conferma biometria',
+  biometric_prompt_enable_expo_go: 'Keysoft: Conferma biometria (simulazione Expo Go)',
+  biometric_prompt_unlock: 'Autenticazione richiesta',
+  biometric_cancel_label: 'Annulla',
+  biometric_fallback_label_pin: 'PIN',
+  biometric_fallback_label_use_pin: 'Usa PIN',
+  password_limit_reached_message:
+    'Hai raggiunto il limite massimo di {limit} password salvate. Elimina alcune password prima di aggiungerne altre.',
+  external_link_error: 'Impossibile aprire il link.',
   native_kdf_unavailable_message:
     "Il modulo di sicurezza nativo non è disponibile. Aggiorna l'app o contatta il supporto.",
   kdf_timeout_message:

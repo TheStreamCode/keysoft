@@ -1,7 +1,7 @@
 module.exports = {
   name: 'Keysoft',
   slug: 'keysoft',
-  version: '3.3.3',
+  version: '3.3.4',
   scheme: 'keysoft',
   orientation: 'default', // Supports both portrait and landscape
   userInterfaceStyle: 'automatic',
@@ -55,7 +55,7 @@ module.exports = {
       backgroundColor: '#FFFFFF',
     },
     package: 'it.mikesoft.keysoft',
-    versionCode: 135,
+    versionCode: 136,
     permissions: [
       'INTERNET',
       'USE_BIOMETRIC',
@@ -69,6 +69,7 @@ module.exports = {
       'android.permission.RECORD_AUDIO',
       'android.permission.READ_MEDIA_IMAGES',
       'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_AUDIO',
       'android.permission.SYSTEM_ALERT_WINDOW',
     ],
     allowBackup: false,
@@ -91,9 +92,13 @@ module.exports = {
     // Android 15+: the app uses Expo system UI modules and safe-area layouts.
     // React Native may retain compatibility references to deprecated bar-color APIs.
     softwareKeyboardLayoutMode: 'pan',
-    // 16 KB page size support (Android 15)
-    // Required for compatibility with newer devices
-    // enableNativePageSize16KB: true,
+    // Android 16 still allows the temporary opt-out. Enabling predictive back changes
+    // the system back animation and gesture handling, so it needs a physical Android 16
+    // device test before this flips to true.
+    predictiveBackGestureEnabled: false,
+    // 16 KB page size: Google Play requires 16 KB-aligned native libraries for updates
+    // from 1 February 2027. Expo SDK 58 modules and argon2kt 1.6.0 are already aligned;
+    // verify the final AAB before release (see docs/release.md).
   },
   web: {
     favicon: './assets/favicon.png',
@@ -111,7 +116,8 @@ module.exports = {
       {
         android: {
           // Compile against Android 17 (API 37) for the SDK 58/RN 0.88 toolchain;
-          // target Android 16 (API 36), the current Play requirement.
+          // target Android 16 (API 36), required by Google Play for new apps and
+          // updates since 31 August 2026.
           compileSdkVersion: 37,
           targetSdkVersion: 36,
           enableMinifyInReleaseBuilds: true,

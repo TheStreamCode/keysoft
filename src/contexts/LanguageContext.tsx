@@ -5,6 +5,7 @@ import { en } from '../locales/en';
 import { it } from '../locales/it';
 import { Storage } from '../services';
 import Logger from '../utils/logger';
+import { setTranslator } from '../utils/translation';
 
 type Language = 'it' | 'en' | 'system';
 
@@ -153,6 +154,12 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
     },
     [getEffectiveLanguage],
   );
+
+  // Services run outside React and cannot read the context. Keep their translator in
+  // sync with the effective language so their user-facing errors are localized.
+  React.useEffect(() => {
+    setTranslator(t);
+  }, [t]);
 
   const value = React.useMemo<LanguageContextType>(
     () => ({ language, effectiveLanguage: getEffectiveLanguage(), setLanguage: updateLanguage, t }),

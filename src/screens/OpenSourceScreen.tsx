@@ -16,10 +16,12 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { DesignSystem } from '../constants/designSystem';
 import { Theme } from '../constants/theme';
+import { useAlert } from '../contexts/AlertContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useResponsiveLayout } from '../utils/responsive';
 import { useWebScrollFix } from '../utils/webScrollFix';
+import Logger from '../utils/logger';
 import { RootStackParamList } from '../navigation';
 
 interface OpenSourceScreenProps {
@@ -35,6 +37,7 @@ const TRADEMARKS_POLICY_URL = `${SOURCE_REPOSITORY_URL}/blob/main/TRADEMARKS.md`
 const OpenSourceScreen: React.FC<OpenSourceScreenProps> = ({ navigation }) => {
   const { theme } = useTheme();
   const { t } = useLanguage();
+  const { notify } = useAlert();
   const layout = useResponsiveLayout();
   const styles = React.useMemo(() => createStyles(theme), [theme]);
   const [licenseText, setLicenseText] = React.useState<string | null>(null);
@@ -69,8 +72,13 @@ const OpenSourceScreen: React.FC<OpenSourceScreenProps> = ({ navigation }) => {
     };
   }, []);
 
-  function openExternalUrl(url: string) {
-    Linking.openURL(url);
+  async function openExternalUrl(url: string) {
+    try {
+      await Linking.openURL(url);
+    } catch (error) {
+      Logger.warn('OpenSourceScreen: unable to open external link', error);
+      notify(t('external_link_error'), 'error');
+    }
   }
 
   return (

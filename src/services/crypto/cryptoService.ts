@@ -495,6 +495,10 @@ export interface PasswordGeneratorOptions {
 }
 
 export const generatePassword = (length: number, options: PasswordGeneratorOptions): string => {
+  if (!Number.isSafeInteger(length) || length < 1 || length > 1024) {
+    throw new Error('Invalid password length');
+  }
+
   const lowercase = 'abcdefghijklmnopqrstuvwxyz';
   const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   const numbers = '0123456789';

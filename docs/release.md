@@ -2,17 +2,17 @@
 
 ## Release Readiness Checklist
 
-Current source release: Keysoft 3.3.3, Android build target versionCode 135. Google Play serves
-Keysoft 3.3.2 while Keysoft 3.3.3/135 is in review. EAS remote versioning remains authoritative
-for Android builds. This source release upgrades the toolchain to Expo SDK 58, React Native
-0.88.1 and AGP 9, and the version-tag workflow now submits the next release to Google Play
-automatically. iOS remains a cloud-simulator compatibility target and is not an App Store
-release target.
+Current source release: Keysoft 3.3.4, Android build target versionCode 136. Google Play serves
+Keysoft 3.3.3 or later; Keysoft 3.3.4/136 is the next production candidate. EAS remote
+versioning remains authoritative for Android builds. This source release aligns the toolchain
+to Expo SDK 58.1.3 and React Native 0.88.2, hardens clipboard, backup-import and i18n behavior,
+and keeps the Android 16 / 16 KB Play release gates documented. iOS remains a cloud-simulator
+compatibility target and is not an App Store release target.
 
 Before preparing a release:
 
 - `bun run verify` passes (format, typecheck, lint, coverage-enabled tests, and `expo-doctor`).
-- `bun run deps:audit` has no critical finding; remaining lower-severity transitive advisories are reviewed against the supported Expo toolchain.
+- `bun run deps:audit` has no critical finding; remaining high/moderate/low transitive advisories are reviewed against the supported Expo toolchain. The current set is limited to build, lint and test tooling; review it again after each Expo SDK upgrade.
 - `bunx expo export --platform android --output-dir C:\tmp\keysoft-android-export` passes.
 - `bunx expo export --platform ios --output-dir C:\tmp\keysoft-ios-export` passes.
 - Architecture and i18n regression tests are included in the passing test run.
@@ -42,13 +42,13 @@ Application version data is maintained in:
 - `app.config.js`
 - Android native configuration where applicable
 
-For the 3.3.3 source release, `app.config.js` uses `version: "3.3.3"`,
-`android.versionCode: 135`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
+For the 3.3.4 source release, `app.config.js` uses `version: "3.3.4"`,
+`android.versionCode: 136`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
 value mirrors the target for manifest visibility but does not control the EAS counter. Because
-EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.3. The
-3.3.3 build used remote versionCode 135. Google Play serves 3.3.2 while 3.3.3/135 is in review.
-The production workflow increments the remote Android value on every build and submits the
-matching app bundle to Google Play.
+EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.4. The
+3.3.4 build targets remote versionCode 136. Google Play serves 3.3.3 or later; 3.3.4/136 is the
+next production candidate. The production workflow increments the remote Android value on
+every build and submits the matching app bundle to Google Play.
 
 Read the current remote value with
 `bunx eas-cli build:version:get --platform android --profile production --non-interactive`
@@ -157,19 +157,103 @@ For release validation, generate Android native files in a temporary copy and co
 - `android/app/proguard-rules.pro` retains the Argon2 package rules.
 - The EAS build produces `mapping.txt` and completes native PIN login in an internal-test installation.
 
+## Android 16/17 And Google Play
+
+### API Levels
+
+- `compileSdkVersion` is 37 (Android 17) because the Expo SDK 58 / React Native 0.88 toolchain
+  compiles against it.
+- `targetSdkVersion` is 36 (Android 16). Google Play requires new apps and updates to target
+  API 36 from 31 August 2026; Keysoft is already compliant.
+- Targeting API 37 is not required yet. Do not raise `targetSdkVersion` until both the Play
+  requirement and the supported Expo SDK move.
+
+### 16 KB Page Size
+
+Google Play blocks updates without 16 KB-aligned native libraries from 1 February 2027.
+Current status:
+
+- `argon2kt` 1.6.0, used by `react-native-argon2` 4.0.0, already has `p_align 0x4000` on every
+  ABI.
+- Expo modules and the React Native libraries used by Keysoft set
+  `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` where applicable.
+- Verify the final release artifact before every Play submission:
+  - Open the AAB/APK in Android Studio APK Analyzer and inspect `lib/<abi>/*.so` alignment, or
+    run `check_elf_alignment.sh` from the Android NDK on the unpacked native libraries.
+  - Run `zipalign -c -P 16 4 <artifact>.apk` on the generated APK.
+- Record the result with the release. This repository does not build the AAB locally; the
+  check runs against the EAS artifact.
+
+### Edge-to-edge And Adaptive Layouts
+
+- Edge-to-edge is mandatory for apps targeting API 36 and is no longer configurable in Expo
+  SDK 58. Keysoft uses safe-area-aware layouts; verify on a physical Android 16 device that
+  headers, bottom navigation, dialogs, sheets and the PIN keypad respect system bars and
+  display cutouts.
+- Keep `resizeableActivity: true`. Verify phone, tablet, foldable and split-screen layouts;
+  content must not be clipped and dialogs must remain reachable.
+
+### Predictive Back
+
+- Expo SDK 58 defaults `android:enableOnBackInvokedCallback` to `false` unless
+  `android.predictiveBackGestureEnabled` is true. The app keeps the temporary Android 16
+  opt-out explicit in `app.config.js`.
+- Before enabling it, test back navigation on a physical Android 16 device: system back
+  gesture preview, modal dismissal, nested navigation, and the lock/logout flows. Enabling
+  predictive back without that test can change gesture behavior on supported devices.
+
+### Google Play Console Declarations
+
+These are manual Play Console steps and cannot be verified from the repository:
+
+- **Data safety:** mandatory even though Keysoft collects no data. Declare no collection or
+  sharing, no account, and a local-only vault; disclose `expo-updates` delivery over
+  `INTERNET` as app functionality, not analytics.
+- **Privacy policy:** keep the in-app notice and the public policy aligned with the implemented
+  permissions and update behavior.
+- **App access:** all functionality is available after the local PIN is created; there is no
+  account or login service to provide to reviewers. Describe the local unlock flow in the
+  declaration.
+- **Content rating, target audience, ads:** complete the questionnaires and keep them current.
+  The app has no ads and no account system.
+- **Photo/video permissions:** `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` and `READ_MEDIA_AUDIO`
+  are blocked. The legacy `READ_EXTERNAL_STORAGE` / `WRITE_EXTERNAL_STORAGE` entries come from
+  `expo-image-picker` camera capture on Android 9 and older and are capped at
+  `maxSdkVersion` 32.
+- **AAB and 64-bit:** upload an Android App Bundle with 64-bit native libraries and keep Play
+  App Signing enabled.
+- **Public website contact:** the public website contact mismatch is external to this
+  repository and out of scope for the Android release gate; do not change the in-app support
+  contact as part of platform work.
+
+The Play Console declarations are release gates, not code changes. A release is not complete
+until the Data safety form, app access, content rating and target audience declarations match
+the submitted artifact.
+
 ## Permissions Policy
+
+Merged Android permissions in the release manifest:
 
 Allowed/expected:
 
-- `INTERNET` for Expo/EAS update delivery only.
-- `CAMERA` for camera-based features.
+- `INTERNET` for Expo/EAS update delivery only; no vault sync or remote secret transport.
+- `CAMERA` for camera-based capture.
 - `POST_NOTIFICATIONS` for Android 13+ local notifications.
+- `VIBRATE` for local notification feedback.
+- `USE_BIOMETRIC` and `USE_FINGERPRINT` for device biometric unlock.
+- `RECEIVE_BOOT_COMPLETED` for `expo-notifications` rescheduling.
+- `ACCESS_NETWORK_STATE` for update delivery.
+- `DETECT_SCREEN_CAPTURE` for screenshot detection and secure-screen behavior.
+- `READ_EXTERNAL_STORAGE` and `WRITE_EXTERNAL_STORAGE` with `maxSdkVersion="32"` for camera
+  capture on Android 9 and older. These are retained from `expo-image-picker`; do not remove
+  them while that flow supports older devices.
 
 Blocked:
 
 - `READ_MEDIA_IMAGES`
 - `READ_MEDIA_VIDEO`
 - `READ_MEDIA_AUDIO`
+- `RECORD_AUDIO`
 - `SYSTEM_ALERT_WINDOW`
 
 Prefer Android Photo Picker or explicit user-selected file access instead of broad media permissions.

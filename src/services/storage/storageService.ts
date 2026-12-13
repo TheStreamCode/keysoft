@@ -7,6 +7,7 @@ import { NotificationType } from '../../services/utils/notificationService';
 import * as CryptoService from '../../services/crypto/cryptoService';
 import Logger from '../../utils/logger';
 import { bytesToHex, getRandomBytes } from '../../utils/cryptoRandom';
+import { translate } from '../../utils/translation';
 
 // Storage Keys
 const STORAGE_KEYS = {
@@ -556,6 +557,14 @@ export interface BackupImportResult {
 }
 
 function mergeRecordsById<T extends { id: string }>(current: T[], imported: T[]): T[] {
+  const importedIds = new Set<string>();
+  for (const record of imported) {
+    if (importedIds.has(record.id)) {
+      throw new Error('Duplicate record ID in imported backup');
+    }
+    importedIds.add(record.id);
+  }
+
   const merged = [...current];
   const indexesById = new Map(merged.map((record, index) => [record.id, index]));
 
@@ -637,7 +646,7 @@ function getEncryptionKeyOrThrow(action: string, scope?: 'passwords' | 'notes'):
 
 const checkPasswordLimit = () => {
   if (cache.passwords.length >= MAX_PASSWORDS_LIMIT) {
-    throw new Error(`Hai raggiunto il limite massimo di ${MAX_PASSWORDS_LIMIT} password salvate.`);
+    throw new Error(translate('password_limit_reached_message', { limit: MAX_PASSWORDS_LIMIT }));
   }
 };
 

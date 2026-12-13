@@ -192,6 +192,10 @@ class CryptoServiceMock {
     includeNumbers: boolean = true,
     includeSpecialChars: boolean = true,
   ): string {
+    if (!Number.isSafeInteger(length) || length < 1 || length > 1024) {
+      throw new Error('Invalid password length');
+    }
+
     // Define character sets
     const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';

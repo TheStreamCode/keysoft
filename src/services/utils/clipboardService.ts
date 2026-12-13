@@ -43,12 +43,12 @@ export class ClipboardService {
       // Clear any existing timer with the same identifier
       this.clearTimeout(identifier);
 
-      // Copy the text to the clipboard.
-      // NOTE: on Android 13+ the system shows a clipboard preview containing the
-      // copied value. Suppressing it needs the ClipData "is sensitive" extra, which
-      // the expo-clipboard version bundled with Expo SDK 57 does not expose through
-      // `SetStringOptions`. See docs/security.md ("Known Limitations").
-      await Clipboard.setStringAsync(text);
+      // Mark the value as a secret so Android suppresses the clipboard preview and
+      // iOS keeps it out of Universal Clipboard.
+      await Clipboard.setStringAsync(text, {
+        android: { isSensitive: true },
+        ios: { localOnly: true },
+      });
 
       // When the timeout is greater than the warning threshold, schedule a warning timer
       if (timeoutSeconds > this.warningThreshold) {
@@ -74,31 +74,39 @@ export class ClipboardService {
 
       // Set a timer to clear clipboard text
       this.timeoutIds[identifier] = setTimeout(async () => {
-        Logger.debug(`ClipboardService: Timeout scaduto per ${identifier}, cancello la clipboard`);
+        try {
+          Logger.debug(
+            `ClipboardService: Timeout scaduto per ${identifier}, cancello la clipboard`,
+          );
 
-        // Clear any warning notifications
-        if (this.notificationIds[identifier]) {
-          await NotificationService.cancelNotification(this.notificationIds[identifier]!);
-          delete this.notificationIds[identifier];
-        }
-
-        // On iOS, clipboard contents cannot be verified for privacy reasons
-        // so clear only on Android or when we are sure the content has not changed
-        if (Platform.OS === 'android') {
-          const currentClipboard = await Clipboard.getStringAsync();
-          if (currentClipboard === text) {
-            await Clipboard.setStringAsync('');
-            Logger.debug('ClipboardService: Clipboard cancellata (Android)');
-          } else {
-            Logger.debug('ClipboardService: Il contenuto della clipboard è cambiato, non cancello');
+          // Clear any warning notifications
+          if (this.notificationIds[identifier]) {
+            await NotificationService.cancelNotification(this.notificationIds[identifier]!);
+            delete this.notificationIds[identifier];
           }
-        } else {
-          // On iOS, clear anyway, although it may not be the content we set
-          await Clipboard.setStringAsync('');
-          Logger.debug('ClipboardService: Clipboard cancellata (iOS)');
-        }
 
-        delete this.timeoutIds[identifier];
+          // On iOS, clipboard contents cannot be verified for privacy reasons
+          // so clear only on Android or when we are sure the content has not changed
+          if (Platform.OS === 'android') {
+            const currentClipboard = await Clipboard.getStringAsync();
+            if (currentClipboard === text) {
+              await Clipboard.setStringAsync('');
+              Logger.debug('ClipboardService: Clipboard cancellata (Android)');
+            } else {
+              Logger.debug(
+                'ClipboardService: Il contenuto della clipboard è cambiato, non cancello',
+              );
+            }
+          } else {
+            // On iOS, clear anyway, although it may not be the content we set
+            await Clipboard.setStringAsync('');
+            Logger.debug('ClipboardService: Clipboard cancellata (iOS)');
+          }
+        } catch (error) {
+          Logger.warn('ClipboardService: Impossibile cancellare la clipboard allo scadere', error);
+        } finally {
+          delete this.timeoutIds[identifier];
+        }
       }, timeoutSeconds * 1000);
     } catch (error) {
       Logger.error('Errore durante la copia nella clipboard:', error);

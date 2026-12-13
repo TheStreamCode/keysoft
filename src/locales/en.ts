@@ -55,6 +55,15 @@ export const en = {
   biometrics_not_available_device: 'Biometric authentication is not available on this device.',
   biometric_auth_failed: 'Biometric authentication failed. Try again or use your PIN.',
   biometric_key_unavailable_message: 'Log in with your PIN and re-enable biometrics from settings.',
+  biometric_prompt_enable: 'Keysoft: Confirm biometrics',
+  biometric_prompt_enable_expo_go: 'Keysoft: Confirm biometrics (Expo Go simulation)',
+  biometric_prompt_unlock: 'Authentication required',
+  biometric_cancel_label: 'Cancel',
+  biometric_fallback_label_pin: 'PIN',
+  biometric_fallback_label_use_pin: 'Use PIN',
+  password_limit_reached_message:
+    'You have reached the maximum limit of {limit} saved passwords. Delete some passwords before adding more.',
+  external_link_error: 'The link could not be opened.',
   native_kdf_unavailable_message:
     'The native security module is unavailable. Update the app or contact support.',
   kdf_timeout_message: 'Key derivation is taking too long. Try again shortly.',

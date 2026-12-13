@@ -92,6 +92,15 @@ const SettingsScreen: React.FC = () => {
     });
   }, [notify, t]);
 
+  const handleSponsorPress = useCallback(async () => {
+    try {
+      await Linking.openURL('https://github.com/sponsors/TheStreamCode');
+    } catch (error) {
+      Logger.warn('SettingsScreen: unable to open the sponsor page', error);
+      notify(t('external_link_error'), 'error');
+    }
+  }, [notify, t]);
+
   // PIN management hook (replaces 9 useState calls plus handleChangePin)
   const pin = usePinManagement({ updateMasterPassword, t, alert });
   const {
@@ -934,7 +943,7 @@ const SettingsScreen: React.FC = () => {
               iconColor={theme.colors.primary}
               leftIcon="heart-outline"
               title={t('sponsor_github')}
-              onPress={() => Linking.openURL('https://github.com/sponsors/TheStreamCode')}
+              onPress={handleSponsorPress}
               rightIcon="open-outline"
               style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />

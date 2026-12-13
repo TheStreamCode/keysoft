@@ -1,0 +1,1 @@
+This release makes copying passwords safer and backup imports more reliable. We also improved stability and compatibility with the latest Android versions.

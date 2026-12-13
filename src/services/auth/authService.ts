@@ -4,6 +4,7 @@ import * as StorageService from '../storage/storageService';
 import { UserMasterKey } from '../../models/User';
 import { isExpoGo as isExpoGoEnvironment } from '../../utils/env';
 import Logger from '../../utils/logger';
+import { translate } from '../../utils/translation';
 
 // State
 let isAuthenticated = false;
@@ -453,8 +454,8 @@ function getBiometryType(types: number[]): TBiometryTypes {
 async function promptBiometricAuthentication(promptMessage: string): Promise<boolean> {
   const { success } = await LocalAuthentication.authenticateAsync({
     promptMessage,
-    cancelLabel: 'Annulla',
-    fallbackLabel: 'PIN',
+    cancelLabel: translate('biometric_cancel_label'),
+    fallbackLabel: translate('biometric_fallback_label_pin'),
   });
   return success;
 }
@@ -763,8 +764,8 @@ export const enableBiometrics = async (): Promise<boolean> => {
     }
 
     const promptMessage = isExpoGo
-      ? 'Keysoft: Conferma Biometria (Simulazione Expo Go)'
-      : 'Keysoft: Conferma Biometria';
+      ? translate('biometric_prompt_enable_expo_go')
+      : translate('biometric_prompt_enable');
     const success = await promptBiometricAuthentication(promptMessage);
     if (!success) {
       setAuthFailure('biometric_auth_failed', 'Biometric verification cancelled or failed');
@@ -829,9 +830,9 @@ export const authenticateWithBiometrics = async (): Promise<BiometricAuthResult>
 
   // Android 16+ requires cancelLabel or fallbackLabel
   return LocalAuthentication.authenticateAsync({
-    promptMessage: 'Autenticazione richiesta',
-    cancelLabel: 'Annulla',
-    fallbackLabel: 'Usa PIN',
+    promptMessage: translate('biometric_prompt_unlock'),
+    cancelLabel: translate('biometric_cancel_label'),
+    fallbackLabel: translate('biometric_fallback_label_use_pin'),
   });
 };
 

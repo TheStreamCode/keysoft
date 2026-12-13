@@ -4,6 +4,55 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+## [3.3.4] - 2026-12-13
+
+### Release
+
+- Aligns Expo SDK 58.1.3 with React Native 0.88.2 and the matching Expo module patch set:
+  `@expo/metro-runtime` 58.0.19, `expo-crypto` 58.0.9, `expo-file-system` 58.0.18,
+  `expo-notifications` 58.1.11, `expo-secure-store` 58.0.4, `expo-sharing` 58.0.24,
+  `expo-status-bar` 58.0.6, `expo-updates` 58.0.23, `react-native-screens` 4.31.0 and
+  `jest-expo` 58.0.16. `expo-doctor` passes 20/20.
+- Adds a `cross-spawn` 7.1.2 override, removing the remaining critical audit finding. The
+  remaining advisories are transitive build, lint and test tooling.
+- Bumps the app version to 3.3.4 and the Android production target to versionCode 136.
+- Adds an Android 16/17 and Google Play release section covering target API 36, the 16 KB
+  page-size deadline, edge-to-edge, predictive back, adaptive layouts and the manual Play
+  Console declarations.
+- Blocks `READ_MEDIA_AUDIO` and keeps the temporary predictive-back opt-out explicit.
+
+### Security
+
+- Marks copied secrets with Android `isSensitive` and iOS `localOnly`, suppressing the
+  Android 13+ clipboard preview and keeping passwords out of Universal Clipboard. Plain-text
+  copies keep the previous behavior.
+- Normalizes backup record IDs on import: trims supplied IDs, regenerates empty or
+  whitespace-only IDs and deduplicates repeated IDs while preserving every record. Supplied
+  IDs are kept so imports still merge with existing vault records by ID, and
+  `mergeRecordsById` now rejects duplicate imported IDs defensively.
+- Rejects non-finite, non-integer, zero, negative and overlong password-generator lengths at
+  the service boundary without changing the 8–32 UI range.
+
+### Fixed
+
+- Replaces hardcoded Italian biometric prompts, cancel/fallback labels and the password-limit
+  error with shared Italian and English translations installed by the language provider.
+- Wraps external link opening in Settings, Open Source and Privacy Policy with error logging
+  and a non-blocking toast.
+- Wraps the clipboard auto-clear timer in try/catch/finally so failures cannot become
+  unhandled rejections and the timeout ID is always released.
+
+### Verification
+
+- `bun install --frozen-lockfile` passed; `bun run verify` passed with 38 Jest suites / 267
+  tests and Expo Doctor 20/20; Android and iOS exports passed; `git diff --check` passed.
+- `bun run deps:audit` reports 74 advisories (0 critical, 48 high, 24 moderate, 2 low) in
+  transitive build, lint and test tooling. The command exits 1 while advisories remain; no
+  critical finding is present.
+- `bun x expo config --type introspect` confirms version 3.3.4, versionCode 136,
+  `enableOnBackInvokedCallback="false"` and `tools:node="remove"` for blocked permissions.
+  The 16 KB page-size check remains a manual gate against the final EAS artifact.
+
 ## [3.3.3] - 2026-11-01
 
 ### Release

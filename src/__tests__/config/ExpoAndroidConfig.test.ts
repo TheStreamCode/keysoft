@@ -35,6 +35,19 @@ describe('Expo Android native configuration', () => {
     expect(appConfig.plugins).toContain('./plugins/withAndroidReleaseOptimization.js');
   });
 
+  it('blocks media and overlay permissions and keeps predictive back opted out', () => {
+    expect(appConfig.android.blockedPermissions).toEqual(
+      expect.arrayContaining([
+        'android.permission.RECORD_AUDIO',
+        'android.permission.READ_MEDIA_IMAGES',
+        'android.permission.READ_MEDIA_VIDEO',
+        'android.permission.READ_MEDIA_AUDIO',
+        'android.permission.SYSTEM_ALERT_WINDOW',
+      ]),
+    );
+    expect(appConfig.android.predictiveBackGestureEnabled).toBe(false);
+  });
+
   it('adds optional Android hardware features through a manifest plugin', () => {
     const { OPTIONAL_ANDROID_FEATURES, setOptionalAndroidFeatures } =
       optionalAndroidFeaturesPlugin as typeof optionalAndroidFeaturesPlugin & {

@@ -38,17 +38,26 @@ describe('ClipboardService', () => {
   describe('copyToClipboard', () => {
     it('should copy text to clipboard', async () => {
       await ClipboardService.copyToClipboard('secret-password');
-      expect(mockSetStringAsync).toHaveBeenCalledWith('secret-password');
+      expect(mockSetStringAsync).toHaveBeenCalledWith('secret-password', {
+        android: { isSensitive: true },
+        ios: { localOnly: true },
+      });
     });
 
     it('should use default identifier when not specified', async () => {
       await ClipboardService.copyToClipboard('test');
-      expect(mockSetStringAsync).toHaveBeenCalledWith('test');
+      expect(mockSetStringAsync).toHaveBeenCalledWith('test', {
+        android: { isSensitive: true },
+        ios: { localOnly: true },
+      });
     });
 
     it('should support custom identifiers', async () => {
       await ClipboardService.copyToClipboard('test', 'custom-id');
-      expect(mockSetStringAsync).toHaveBeenCalledWith('test');
+      expect(mockSetStringAsync).toHaveBeenCalledWith('test', {
+        android: { isSensitive: true },
+        ios: { localOnly: true },
+      });
     });
 
     it('should clear existing timer when copying with same identifier', async () => {

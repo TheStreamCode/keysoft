@@ -1,0 +1,1 @@
+Questa versione rende più sicura la copia delle password e più affidabile l'importazione dei backup. Abbiamo anche migliorato la stabilità e la compatibilità con le versioni più recenti di Android.

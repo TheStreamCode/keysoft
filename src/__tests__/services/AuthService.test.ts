@@ -313,6 +313,13 @@ describe('AuthService', () => {
       const result = await AuthService.enableBiometrics();
 
       expect(result).toBe(true);
+      expect(LocalAuthentication.authenticateAsync).toHaveBeenCalledWith(
+        expect.objectContaining({
+          promptMessage: 'Keysoft: Confirm biometrics',
+          cancelLabel: 'Cancel',
+          fallbackLabel: 'PIN',
+        }),
+      );
       expect(StorageService.saveBiometricKey).toHaveBeenCalledWith(mockEncryptionKey);
       expect(StorageService.saveUserPreferences).toHaveBeenCalledWith(
         expect.objectContaining({

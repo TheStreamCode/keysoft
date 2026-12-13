@@ -240,6 +240,21 @@ describe('CryptoService', () => {
 
     it('honors the requested length', () => {
       expect(CryptoService.generatePassword(16, allOptions)).toHaveLength(16);
+      expect(() => CryptoService.generatePassword(0, allOptions)).toThrow(
+        'Invalid password length',
+      );
+      expect(() => CryptoService.generatePassword(-1, allOptions)).toThrow(
+        'Invalid password length',
+      );
+      expect(() => CryptoService.generatePassword(1.5, allOptions)).toThrow(
+        'Invalid password length',
+      );
+      expect(() => CryptoService.generatePassword(Number.POSITIVE_INFINITY, allOptions)).toThrow(
+        'Invalid password length',
+      );
+      expect(() => CryptoService.generatePassword(1025, allOptions)).toThrow(
+        'Invalid password length',
+      );
       expect(CryptoService.generatePassword(8, { includeLowercase: true })).toHaveLength(8);
     });
 
