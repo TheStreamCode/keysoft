@@ -2,12 +2,12 @@
 
 ## Release Readiness Checklist
 
-Current source release: Keysoft 3.3.4, Android build target versionCode 136. Google Play serves
-Keysoft 3.3.3 or later; Keysoft 3.3.4/136 is the next production candidate. EAS remote
-versioning remains authoritative for Android builds. This source release aligns the toolchain
-to Expo SDK 58.1.3 and React Native 0.88.2, hardens clipboard, backup-import and i18n behavior,
-and keeps the Android 16 / 16 KB Play release gates documented. iOS remains a cloud-simulator
-compatibility target and is not an App Store release target.
+Current source release: Keysoft 3.3.4, Android build target versionCode 136. Play Console
+remains authoritative for the current production version; verify it before submitting. EAS
+remote versioning remains authoritative for Android builds. This source release aligns the
+toolchain to Expo SDK 58.1.3 and React Native 0.88.2, hardens clipboard, backup-import and i18n
+behavior, and keeps the Android 16 / 16 KB Play release gates documented. iOS remains a
+cloud-simulator compatibility target and is not an App Store release target.
 
 Before preparing a release:
 
@@ -46,9 +46,9 @@ For the 3.3.4 source release, `app.config.js` uses `version: "3.3.4"`,
 `android.versionCode: 136`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
 value mirrors the target for manifest visibility but does not control the EAS counter. Because
 EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.4. The
-3.3.4 build targets remote versionCode 136. Google Play serves 3.3.3 or later; 3.3.4/136 is the
-next production candidate. The production workflow increments the remote Android value on
-every build and submits the matching app bundle to Google Play.
+3.3.4 build targets remote versionCode 136. Play Console remains authoritative for the current
+production version; verify it before submitting. The production workflow increments the remote
+Android value on every build and submits the matching app bundle to Google Play.
 
 Read the current remote value with
 `bunx eas-cli build:version:get --platform android --profile production --non-interactive`
@@ -206,9 +206,13 @@ Current status:
 
 These are manual Play Console steps and cannot be verified from the repository:
 
-- **Data safety:** mandatory even though Keysoft collects no data. Declare no collection or
-  sharing, no account, and a local-only vault; disclose `expo-updates` delivery over
-  `INTERNET` as app functionality, not analytics.
+- **Data safety:** mandatory. The form must match the privacy policy and the submitted
+  artifact; do not declare a blanket "no collection" unless the form and policy are aligned.
+  The policy discloses that Expo Updates may receive device/platform information, randomized
+  update tokens, app/build/runtime versions, IP and request metadata, errors, performance
+  metrics and update interactions. Evaluate and declare "Device or other IDs" and "App info
+  and performance" (diagnostics) for Expo Updates as applicable, together with the local-only
+  vault and no-account model.
 - **Privacy policy:** keep the in-app notice and the public policy aligned with the implemented
   permissions and update behavior.
 - **App access:** all functionality is available after the local PIN is created; there is no
