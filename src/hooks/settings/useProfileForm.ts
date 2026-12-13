@@ -3,6 +3,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 import { Storage } from '../../services';
+import { PROFILE_AVATAR_EXTENSIONS, PROFILE_AVATAR_FILE_PREFIX } from '../../constants/avatar';
 import { UserPreferences } from '../../models/User';
 import Logger from '../../utils/logger';
 
@@ -15,9 +16,30 @@ async function persistProfileAvatar(sourceUri: string): Promise<string> {
   const extension = /^\.(png|jpe?g|webp|heic)$/i.test(source.extension)
     ? source.extension.toLowerCase()
     : '.jpg';
-  const destination = new File(Paths.document, `keysoft-profile-avatar${extension}`);
+  const destination = new File(Paths.document, `${PROFILE_AVATAR_FILE_PREFIX}${extension}`);
   await source.copy(destination, { overwrite: true });
   return destination.uri;
+}
+
+/**
+ * Best-effort removal of every persisted custom avatar file.
+ *
+ * Web stores the avatar in preferences only, and a failed cleanup must never
+ * block saving the profile, so errors are logged and swallowed.
+ */
+async function deletePersistedProfileAvatars(): Promise<void> {
+  if (Platform.OS === 'web') return;
+
+  for (const extension of PROFILE_AVATAR_EXTENSIONS) {
+    try {
+      const file = new File(Paths.document, `${PROFILE_AVATAR_FILE_PREFIX}${extension}`);
+      if (file.exists) {
+        file.delete();
+      }
+    } catch (error) {
+      Logger.warn(`Unable to remove the stored profile avatar (${extension})`, error);
+    }
+  }
 }
 
 function getSelectedAvatarUri(asset: ImagePicker.ImagePickerAsset): string {
@@ -86,7 +108,12 @@ export const useProfileForm = ({
 
       await Storage.saveUserPreferences(updatedPreferences);
       setPreferences(updatedPreferences);
+      setSelectedImage(persistedAvatar ?? null);
       setShowModal(false);
+
+      if (!persistedAvatar) {
+        await deletePersistedProfileAvatars();
+      }
     } catch (err) {
       Logger.error('Errore durante il salvataggio del profilo:', err);
       setError(t('profile_save_error'));
@@ -94,6 +121,11 @@ export const useProfileForm = ({
       setIsSaving(false);
     }
   }, [preferences, tempUsername, selectedImage, setPreferences, setIsSaving, t]);
+
+  /** Drops the custom avatar selection; the bundled default is used on save. */
+  const removeAvatar = useCallback(() => {
+    setSelectedImage(null);
+  }, []);
 
   const pickImageFromGallery = useCallback(async () => {
     try {
@@ -145,6 +177,8 @@ export const useProfileForm = ({
     setShowImageSourceModal(true);
   }, []);
 
+  const hasCustomAvatar = Boolean(preferences?.avatar) || Boolean(selectedImage);
+
   return {
     showModal,
     setShowModal,
@@ -161,5 +195,7 @@ export const useProfileForm = ({
     handleSaveProfile,
     pickImageFromGallery,
     takePhoto,
+    removeAvatar,
+    hasCustomAvatar,
   };
 };

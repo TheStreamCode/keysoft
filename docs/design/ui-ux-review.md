@@ -47,44 +47,47 @@ element, and intentional motion instead of per-section fades.
 Severity: **P0** blocks clarity or accessibility, **P1** materially weakens the
 experience, **P2** is polish. Status reflects this pass.
 
-| ID  | Screen                         | Severity | Issue                                                                                  | Recommendation                                                            | Status      |
-| --- | ------------------------------ | -------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------- |
-| F01 | Tab bar                        | P0       | Four icon-only tabs plus a central "+" that looked like a fifth tab                    | Visible labels, clear selected state, separate filled add action          | Implemented |
-| F02 | Auth                           | P0       | Hidden 1×1 test controls shipped in the tree; error absolutely positioned over the PIN | Dev-guard the test hooks; reserve an error slot with an alert role        | Implemented |
-| F03 | Password card / detail / notes | P0       | Strength and note color communicated by a color-only dot                               | Non-color-only signal meter; tinted note surface plus color name          | Implemented |
-| F04 | Home                           | P0       | Category chips were 40dp, below the 44dp target                                        | 44dp pill chips with selected state                                       | Implemented |
-| F05 | Home                           | P0       | Empty state had no action                                                              | Filled "Add password" CTA and "Clear search" for no-result states         | Implemented |
-| F06 | Generator                      | P0       | Strength bar always rendered full                                                      | Four-segment meter driven by the calculated score, with label and entropy | Implemented |
-| F07 | Vault Health                   | P0       | Hard-coded 112pt bottom padding; plain Pressables                                      | Tokenized padding, MotionPressable, progressbar semantics                 | Implemented |
-| F08 | Onboarding                     | P0       | Primary CTA was outline-only; weak first-run hierarchy                                 | Filled cobalt CTA, stronger hero, segmented progress bar                  | Implemented |
-| F09 | Home / Notes                   | P0       | Loading used a centered spinner                                                        | Skeleton cards with reduced-motion fallback                               | Implemented |
-| F10 | Tab bar / lists                | P0       | Add action and bar could cover the last list row                                       | 96pt list bottom padding; add action only on Vault                        | Implemented |
-| F11 | Global                         | P1       | System font throughout; no typographic voice for secrets                               | Bundled IBM Plex Sans + IBM Plex Mono, six local weights                  | Implemented |
-| F12 | Global                         | P1       | Palette close to default Tailwind blue/slate                                           | Cobalt accent, porcelain/ink neutrals, new semantic tokens                | Implemented |
-| F13 | Global                         | P1       | All-caps micro overlines on list, settings, generator and health sections              | Sentence-case labels from the type scale; no text transforms              | Implemented |
-| F14 | Global                         | P1       | Repeated per-section fade-up reveals                                                   | Removed from content screens; one orchestrated onboarding reveal          | Implemented |
-| F15 | Global                         | P1       | Identical bordered cards and shadows everywhere                                        | Hairline groups, tonal surfaces, shadows only for overlays and add action | Implemented |
-| F16 | Password card                  | P1       | `categoryColor` prop declared but unused; flat blue icon tile                          | Inset 3px category tick, neutral icon tile, signal strength meter         | Implemented |
-| F17 | Notes                          | P1       | 6px dot was the only color cue; rows were flat dividers                                | Tinted note cards with a 4px color bar and translated color name          | Implemented |
-| F18 | Note detail                    | P1       | Inline 34dp swatches without names; color-only selection                               | Bottom sheet with named colors, selected state and 56pt rows              | Implemented |
-| F19 | Password detail                | P1       | Header ellipsis opened delete; hero and actions were undifferentiated                  | Header edit action; filled edit CTA; destructive delete separated         | Implemented |
-| F20 | Password detail                | P1       | Secret value used 12pt type                                                            | Body-size IBM Plex Mono secret rendering                                  | Implemented |
-| F21 | Generator                      | P1       | Use-password CTA outline-only; slider had no value semantics                           | Filled CTA, tonal regenerate, slider `accessibilityValue`                 | Implemented |
-| F22 | Settings                       | P1       | Flat dense list; destructive rows looked neutral; export/import unexplained            | Grouped hairline cards, destructive titles, descriptions, tabular version | Implemented |
-| F23 | Privacy / Open source          | P1       | Section titles in primary blue; weak reading rhythm                                    | Text-color headings with hairline rules; links stay underlined primary    | Implemented |
-| F24 | Dialog                         | P1       | 16pt radius and large icon radius broke the overlay language                           | 20pt dialog, 12pt icon tile, 48pt actions                                 | Implemented |
-| F25 | Toast                          | P2       | Compact 48pt toast with 32pt icon                                                      | 52pt toast, 36pt icon tile, 16pt radius                                   | Implemented |
-| F26 | Home                           | P1       | Search used 14pt type; list heading was an uppercase overline                          | Body-size search, sentence-case label with tabular count                  | Implemented |
-| F27 | Onboarding                     | P1       | Uppercase brand eyebrow and per-row fade-ups                                           | Hero mark tile, single reveal, sentence-case feature rows                 | Implemented |
-| F28 | Auth                           | P1       | PIN dots and keypad were visually thin                                                 | 12pt dots, tonal 16pt-radius keys, biometric tint, avatar ring            | Implemented |
-| F29 | Vault Health                   | P1       | Centered title and a 5pt progress track                                                | Left title with actions, 10-segment gauge, tabular metrics                | Implemented |
-| F30 | Notes empty                    | P2       | Empty state only had a title                                                           | Filled "Create first note" CTA                                            | Implemented |
-| F31 | Settings density               | P2       | Long single scroll with every advanced control                                         | Split into sub-pages or progressive disclosure                            | Deferred    |
-| F32 | Tablet vault grid              | P2       | Two columns leave unused space on expanded widths                                      | Consider three columns for vault cards at large widths                    | Deferred    |
-| F33 | Add action on tablet           | P2       | FAB aligns to the 720pt tab bar, not the 960pt content edge                            | Align FAB to the content gutter on expanded widths                        | Deferred    |
-| F34 | Empty illustrations            | P2       | Empty states use a single icon                                                         | Add small editorial illustrations while keeping the quiet language        | Deferred    |
-| F35 | Native-only validation         | P2       | Safe area, keyboard, Dynamic Type and physical keypad not exercised here               | Manual device pass before release                                         | Manual      |
-| F36 | Dark Notes / tab bar           | P2       | Soft light blob at the bottom-left of the tab bar in dark captures                     | Pre-existing web-only rendering artifact; not caused by this pass         | Known       |
+| ID  | Screen                         | Severity | Issue                                                                                  | Recommendation                                                               | Status      |
+| --- | ------------------------------ | -------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ----------- |
+| F01 | Tab bar                        | P0       | Four icon-only tabs plus a central "+" that looked like a fifth tab                    | Visible labels, clear selected state, separate filled add action             | Implemented |
+| F02 | Auth                           | P0       | Hidden 1×1 test controls shipped in the tree; error absolutely positioned over the PIN | Dev-guard the test hooks; reserve an error slot with an alert role           | Implemented |
+| F03 | Password card / detail / notes | P0       | Strength and note color communicated by a color-only dot                               | Non-color-only signal meter; tinted note surface plus color name             | Implemented |
+| F04 | Home                           | P0       | Category chips were 40dp, below the 44dp target                                        | 44dp pill chips with selected state                                          | Implemented |
+| F05 | Home                           | P0       | Empty state had no action                                                              | Filled "Add password" CTA and "Clear search" for no-result states            | Implemented |
+| F06 | Generator                      | P0       | Strength bar always rendered full                                                      | Four-segment meter driven by the calculated score, with label and entropy    | Implemented |
+| F07 | Vault Health                   | P0       | Hard-coded 112pt bottom padding; plain Pressables                                      | Tokenized padding, MotionPressable, progressbar semantics                    | Implemented |
+| F08 | Onboarding                     | P0       | Primary CTA was outline-only; weak first-run hierarchy                                 | Filled cobalt CTA, stronger hero, segmented progress bar                     | Implemented |
+| F09 | Home / Notes                   | P0       | Loading used a centered spinner                                                        | Skeleton cards with reduced-motion fallback                                  | Implemented |
+| F10 | Tab bar / lists                | P0       | Add action and bar could cover the last list row                                       | 96pt list bottom padding; add action only on Vault                           | Implemented |
+| F11 | Global                         | P1       | System font throughout; no typographic voice for secrets                               | Bundled IBM Plex Sans + IBM Plex Mono, six local weights                     | Implemented |
+| F12 | Global                         | P1       | Palette close to default Tailwind blue/slate                                           | Cobalt accent, porcelain/ink neutrals, new semantic tokens                   | Implemented |
+| F13 | Global                         | P1       | All-caps micro overlines on list, settings, generator and health sections              | Sentence-case labels from the type scale; no text transforms                 | Implemented |
+| F14 | Global                         | P1       | Repeated per-section fade-up reveals                                                   | Removed from content screens; one orchestrated onboarding reveal             | Implemented |
+| F15 | Global                         | P1       | Identical bordered cards and shadows everywhere                                        | Hairline groups, tonal surfaces, shadows only for overlays and add action    | Implemented |
+| F16 | Password card                  | P1       | `categoryColor` prop declared but unused; flat blue icon tile                          | Inset 3px category tick, neutral icon tile, signal strength meter            | Implemented |
+| F17 | Notes                          | P1       | 6px dot was the only color cue; rows were flat dividers                                | Tinted note cards with a 4px color bar and translated color name             | Implemented |
+| F18 | Note detail                    | P1       | Inline 34dp swatches without names; color-only selection                               | Bottom sheet with named colors, selected state and 56pt rows                 | Implemented |
+| F19 | Password detail                | P1       | Header ellipsis opened delete; hero and actions were undifferentiated                  | Header edit action; filled edit CTA; destructive delete separated            | Implemented |
+| F20 | Password detail                | P1       | Secret value used 12pt type                                                            | Body-size IBM Plex Mono secret rendering                                     | Implemented |
+| F21 | Generator                      | P1       | Use-password CTA outline-only; slider had no value semantics                           | Filled CTA, tonal regenerate, slider `accessibilityValue`                    | Implemented |
+| F22 | Settings                       | P1       | Flat dense list; destructive rows looked neutral; export/import unexplained            | Grouped hairline cards, destructive titles, descriptions, tabular version    | Implemented |
+| F23 | Privacy / Open source          | P1       | Section titles in primary blue; weak reading rhythm                                    | Text-color headings with hairline rules; links stay underlined primary       | Implemented |
+| F24 | Dialog                         | P1       | 16pt radius and large icon radius broke the overlay language                           | 20pt dialog, 12pt icon tile, 48pt actions                                    | Implemented |
+| F25 | Toast                          | P2       | Compact 48pt toast with 32pt icon                                                      | 52pt toast, 36pt icon tile, 16pt radius                                      | Implemented |
+| F26 | Home                           | P1       | Search used 14pt type; list heading was an uppercase overline                          | Body-size search, sentence-case label with tabular count                     | Implemented |
+| F27 | Onboarding                     | P1       | Uppercase brand eyebrow and per-row fade-ups                                           | Hero mark tile, single reveal, sentence-case feature rows                    | Implemented |
+| F28 | Auth                           | P1       | PIN dots and keypad were visually thin                                                 | 12pt dots, tonal 16pt-radius keys, biometric tint, avatar ring               | Implemented |
+| F29 | Vault Health                   | P1       | Centered title and a 5pt progress track                                                | Left title with actions, 10-segment gauge, tabular metrics                   | Implemented |
+| F30 | Notes empty                    | P2       | Empty state only had a title                                                           | Filled "Create first note" CTA                                               | Implemented |
+| F31 | Settings density               | P2       | Long single scroll with every advanced control                                         | Split into sub-pages or progressive disclosure                               | Deferred    |
+| F32 | Tablet vault grid              | P2       | Two columns leave unused space on expanded widths                                      | Consider three columns for vault cards at large widths                       | Deferred    |
+| F33 | Add action on tablet           | P2       | FAB aligns to the 720pt tab bar, not the 960pt content edge                            | Align FAB to the content gutter on expanded widths                           | Deferred    |
+| F34 | Empty illustrations            | P2       | Empty states use a single icon                                                         | Add small editorial illustrations while keeping the quiet language           | Deferred    |
+| F35 | Native-only validation         | P2       | Safe area, keyboard, Dynamic Type and physical keypad not exercised here               | Manual device pass before release                                            | Manual      |
+| F36 | Dark Notes / tab bar           | P2       | Soft light blob at the bottom-left of the tab bar in dark captures                     | Pre-existing web-only rendering artifact; not caused by this pass            | Known       |
+| F37 | Password card                  | P0       | Strength signal bars touched the copy button tile and read as part of it               | `spacing.s` left / `spacing.m` right breathing room, 44dp copy target kept   | Implemented |
+| F38 | Home empty search              | P1       | No-result state reused the "add your first credential" hint                            | Dedicated `search_empty_hint` copy plus the clear-search action              | Implemented |
+| F39 | Avatar                         | Feature  | No bundled default; missing custom avatars fell back to a letter initial               | Bundled neon default, circular borderless rendering, removable custom avatar | Implemented |
 
 ## Screenshots
 
@@ -93,6 +96,8 @@ dark. Images live in the session files, not in the repository:
 
 - `screenshots/before/` — 36 baseline captures.
 - `screenshots/after/` — 39 captures of the refined build, including the large-text pass.
+- `screenshots/audit/` — 93 captures from the full surface audit (every screen, modal,
+  sheet, selector, dialog, notification state and shared primitive listed below).
 
 | Flow                        | Before                                   | After                                           |
 | --------------------------- | ---------------------------------------- | ----------------------------------------------- |
@@ -188,11 +193,163 @@ The light tertiary was adjusted from the proposed `#6D7583` (4.22:1) to `#646C7A
 - At 1.3× text, the health strip allows two lines, Settings rows grow instead of
   clipping, and the four tab labels stay complete.
 
+## Coverage matrix
+
+Every surface below was exercised on the web target at 390×844 unless noted. Files are
+in `screenshots/audit/` unless the name starts with a number, in which case it lives in
+`screenshots/after/`. "Not capturable" rows list the reason and the severity of the
+residual risk.
+
+### Onboarding
+
+| State               | Capture                                         | Status                                                                                                               |
+| ------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Welcome             | `onb-welcome-light`                             | Captured                                                                                                             |
+| Name empty / filled | `onb-name-empty-light`, `onb-name-filled-light` | Captured                                                                                                             |
+| PIN empty / filled  | `onb-pin-empty-light`, `onb-pin-filled-light`   | Captured                                                                                                             |
+| Confirm empty       | `onb-confirm-empty-light`                       | Captured                                                                                                             |
+| Confirm mismatch    | `onb-confirm-mismatch-light`                    | Captured                                                                                                             |
+| Processing dialog   | —                                               | Not capturable: the mock completes in under 120 ms. The shared Dialog is covered by `prim-dialog-success-light`. P2. |
+
+### Auth
+
+| State             | Capture                  | Status                                                                                |
+| ----------------- | ------------------------ | ------------------------------------------------------------------------------------- |
+| Default (light)   | `auth-default-light`     | Captured                                                                              |
+| Default (dark)    | `auth-default-dark`      | Captured                                                                              |
+| Invalid PIN error | `auth-invalid-pin-light` | Captured                                                                              |
+| Biometric button  | —                        | Not capturable: the web mock reports biometrics unavailable. Native manual check. P1. |
+| Loading           | —                        | Not capturable: transient. The keypad disables and an inline spinner shows. P2.       |
+
+### Home
+
+| State                 | Capture                                                 | Status                                                                                                    |
+| --------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Loading skeleton      | `home-loading-light`                                    | Not capturable: the mock resolves before the first frame. Skeleton is unit-covered by `SkeletonList`. P2. |
+| Empty vault           | `home-empty-light`                                      | Captured                                                                                                  |
+| Empty search          | `home-search-empty-light`                               | Captured                                                                                                  |
+| Error banner          | —                                                       | Not capturable: requires a storage failure. Component inspected; alert role present. P2.                  |
+| List                  | `home-list-light`                                       | Captured                                                                                                  |
+| Search                | `home-search-light`                                     | Captured                                                                                                  |
+| Category filter       | `home-filter-light`                                     | Captured                                                                                                  |
+| Tablet two-column     | `tablet-home-light`                                     | Captured                                                                                                  |
+| Dark                  | `home-dark`                                             | Captured                                                                                                  |
+| Large text (1.3×)     | `36-home-large-text-light`                              | Captured                                                                                                  |
+| Default avatar header | `home-default-avatar-light`, `home-default-avatar-dark` | Captured                                                                                                  |
+
+### Password detail
+
+| State                          | Capture                                                     | Status   |
+| ------------------------------ | ----------------------------------------------------------- | -------- |
+| View (excellent)               | `pwd-view-excellent-light`                                  | Captured |
+| View (weak)                    | `pwd-view-weak-light`                                       | Captured |
+| Long title / username          | `pwd-view-long-light`                                       | Captured |
+| Create                         | `pwd-create-empty-light`                                    | Captured |
+| Edit                           | `pwd-edit-light`                                            | Captured |
+| Delete confirmation            | `pwd-delete-dialog-light`                                   | Captured |
+| Category selector              | `pwd-category-sheet-light`                                  | Captured |
+| Strength weak/medium/excellent | `pwd-create-strength-weak-light`, `-medium-`, `-excellent-` | Captured |
+
+### Generator
+
+| State                     | Capture                                                     | Status                                                                                                      |
+| ------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Default                   | `gen-default-light`                                         | Captured                                                                                                    |
+| Slider 8 / 32             | `gen-slider-8-light`, `gen-slider-32-light`                 | Captured                                                                                                    |
+| Weak / medium / excellent | `gen-weak-light`, `gen-medium-light`, `gen-excellent-light` | Captured                                                                                                    |
+| All options off guard     | `gen-all-options-off-guard-light`                           | Captured: the last enabled class stays on.                                                                  |
+| `onSelect` mode           | —                                                           | Not reachable from any screen: no navigation passes `onSelect`. The route branch is code-reviewed only. P2. |
+| Dark                      | `generator-dark`                                            | Captured                                                                                                    |
+
+### Notes and note detail
+
+| State                | Capture                    | Status                                                   |
+| -------------------- | -------------------------- | -------------------------------------------------------- |
+| Loading              | —                          | Not capturable: transient; uses the shared skeleton. P2. |
+| Empty                | `34-notes-empty-light`     | Captured                                                 |
+| List (pinned/recent) | `notes-list-light`         | Captured                                                 |
+| Empty search         | `notes-search-empty-light` | Captured                                                 |
+| Detail (pinned)      | `note-view-pinned-light`   | Captured                                                 |
+| Edit                 | `note-edit-light`          | Captured                                                 |
+| Color sheet          | `note-color-sheet-light`   | Captured                                                 |
+| Delete confirmation  | `note-delete-dialog-light` | Captured                                                 |
+| Dark                 | `notes-dark`               | Captured                                                 |
+
+### Settings
+
+| Surface                           | Capture                                                                                           | Status                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Main rows (light / dark / tablet) | `set-main-light`, `settings-dark`, `tablet-settings-light`                                        | Captured                                                                          |
+| Profile edit sheet                | `set-profile-sheet-light`                                                                         | Captured                                                                          |
+| Image source sheet                | `set-image-source-default-light`, `settings-image-source-with-default-light`                      | Captured                                                                          |
+| Default avatar preview            | `settings-edit-profile-default-avatar-light`, `-dark`                                             | Captured                                                                          |
+| Remove custom avatar              | `settings-edit-profile-after-remove-light`, `settings-image-source-no-default-after-remove-light` | Captured                                                                          |
+| Change PIN sheet                  | `set-change-pin-sheet-light`                                                                      | Captured                                                                          |
+| Change PIN error                  | `set-change-pin-error-light`                                                                      | Captured                                                                          |
+| Biometrics alert                  | `set-biometrics-alert-light`                                                                      | Captured                                                                          |
+| Screenshot toggle alert           | `set-screenshot-alert-light`                                                                      | Captured                                                                          |
+| Auto-lock sheet                   | `set-auto-lock-sheet-light`                                                                       | Captured                                                                          |
+| Clipboard sheet                   | `set-clipboard-sheet-light`                                                                       | Captured                                                                          |
+| Theme sheet                       | `set-theme-sheet-light`                                                                           | Captured                                                                          |
+| Language sheet                    | `set-language-sheet-light`                                                                        | Captured                                                                          |
+| Export sheet                      | `set-export-sheet-light`                                                                          | Captured                                                                          |
+| Import sheet                      | —                                                                                                 | Not capturable: opens the OS document picker before any sheet. Manual/native. P2. |
+| Reset dialog (empty / confirm)    | `set-reset-dialog-empty-light`, `set-reset-dialog-confirm-light`                                  | Captured                                                                          |
+| Logout dialog                     | `set-logout-dialog-light`                                                                         | Captured                                                                          |
+| Version row                       | Visible in `set-main-light`                                                                       | Captured                                                                          |
+| Vault health row                  | Visible in `set-main-light`                                                                       | Captured                                                                          |
+| Support / sponsor                 | Rows visible in `set-main-light`                                                                  | Captured as rows; both open external intents. P2.                                 |
+| Privacy / Open source             | `legal-privacy-*`, `legal-opensource-*`                                                           | Captured                                                                          |
+
+### Vault health
+
+| State             | Capture                        | Status                                                      |
+| ----------------- | ------------------------------ | ----------------------------------------------------------- |
+| Attention summary | `health-attention-light`       | Captured                                                    |
+| Critical summary  | `health-critical-light`        | Captured                                                    |
+| Good summary      | `health-good-light`            | Captured                                                    |
+| Filters           | `health-critical-filter-light` | Captured                                                    |
+| Issue row detail  | `health-issue-detail-light`    | Captured                                                    |
+| Loading / error   | —                              | Not capturable: transient / requires a storage failure. P2. |
+| Dark              | `health-dark`                  | Captured                                                    |
+
+### Notification bell
+
+| State             | Capture                                        | Status   |
+| ----------------- | ---------------------------------------------- | -------- |
+| Empty             | `bell-empty-light`                             | Captured |
+| List              | `bell-list-light`                              | Captured |
+| Mark all read     | `bell-all-read-light`                          | Captured |
+| Delete all dialog | `bell-delete-all-dialog-light`                 | Captured |
+| Delete one        | Covered by the row action in `bell-list-light` | Captured |
+
+### Shared primitives
+
+| Primitive / state                      | Capture                                                                        | Status                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Dialog default (success, one action)   | `prim-dialog-success-light`                                                    | Captured                                                            |
+| Dialog destructive (two actions)       | `pwd-delete-dialog-light`, `set-logout-dialog-light`                           | Captured                                                            |
+| Dialog with body input                 | `set-reset-dialog-confirm-light`                                               | Captured                                                            |
+| Dialog without description             | `set-logout-dialog-light`                                                      | Captured                                                            |
+| Bottom sheet auto (options, selected)  | `set-theme-sheet-light`, `pwd-category-sheet-light`                            | Captured                                                            |
+| Bottom sheet primary/secondary buttons | `set-change-pin-sheet-light`, `set-export-sheet-light`                         | Captured                                                            |
+| Bottom sheet half/full                 | —                                                                              | No screen uses these heights; the primitive supports them. P2.      |
+| Toast success                          | `prim-toast-success-light`                                                     | Captured                                                            |
+| Toast info / error                     | —                                                                              | No trigger on the web mock; the shared component is unit-typed. P2. |
+| CustomAlert confirm / default          | `pwd-delete-dialog-light`, `set-biometrics-alert-light`                        | Captured                                                            |
+| Disabled states                        | `set-export-sheet-light` (disabled primary), `gen-all-options-off-guard-light` | Captured                                                            |
+| Light / dark                           | Main screens captured in both; overlays share the same tokens.                 | Captured                                                            |
+| Large text                             | `36-home-large-text-light`, `37-settings-large-text-light`                     | Captured                                                            |
+
 ## Known issues
 
 - The dark Notes captures show a soft light blob at the bottom-left of the tab bar.
   It is a pre-existing web-only rendering artifact, visible before this pass and not
   caused by the new bar; it is tracked as P2 and was not chased here.
+- On the web target, focusing an action inside a long form screen can leave its scroll
+  container with a small horizontal offset (about 8px), which crops the left label edge
+  until the container is scrolled back. It is a react-native-web scroll artifact, not a
+  token or layout regression; native screens use the native scroll view. P2, web-only.
 
 ## Performance
 
@@ -224,6 +381,9 @@ The light tertiary was adjusted from the proposed `#6D7583` (4.22:1) to `#646C7A
   Settings rows grow and the DOM clipping check returned no clipped text.
 - `git diff --check` passed after consolidating the IBM Plex OFL text into a single
   whitespace-clean `assets/fonts/OFL.txt`.
+- Coverage audit: 93 captures across every reachable screen, modal, sheet, selector,
+  dialog and notification state, in light and dark, compact and tablet. The coverage
+  matrix lists each surface, the capture and any intentional P2/manual skip.
 - Manual device checks still required: safe-area cutouts, keyboard avoidance, Dynamic
   Type at large scales and the physical keypad layout. The web target also cannot load
   the bundled Apache license asset (`expo-file-system` is unsupported on web); native

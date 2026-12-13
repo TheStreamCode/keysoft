@@ -24,3 +24,9 @@ SIL Open Font License, Version 1.1. The full license text ships with the app in
 `assets/fonts/OFL.txt`.
 
 The authoritative versions are recorded in `bun.lock`. Each dependency's own package metadata and distributed license text control if this summary differs from the dependency distribution.
+
+## Artwork
+
+The default profile avatar (`assets/default-avatar.png`) is original artwork supplied by
+the project owner for Keysoft. It is not a third-party asset and adds no license
+obligation.

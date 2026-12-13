@@ -46,6 +46,10 @@ jest.mock('expo-file-system', () => ({
     copy() {
       return Promise.resolve();
     }
+
+    delete() {
+      return undefined;
+    }
   },
   Paths: { document: { uri: 'file:///test-directory' } },
   documentDirectory: 'file:///test-directory/',

@@ -21,6 +21,11 @@ All notable project changes are documented here.
   labels and settings rows complete at 1.3× text.
 - Uses theme tokens for the pre-font splash and consolidates the IBM Plex OFL text into
   a single `assets/fonts/OFL.txt`.
+- Ships a bundled neon default avatar. It is used whenever no custom avatar is set or a
+  stored image cannot be decoded, and the profile editor can remove a custom avatar to
+  restore it.
+- Gives the vault-card strength signal breathing room from the copy action and uses a
+  dedicated no-results hint in the vault search.
 - Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
   and the design-system documentation. The support address is unchanged.
 - Adds `docs/design/ui-ux-review.md` with the findings, before/after screenshot matrix,

@@ -193,6 +193,14 @@ code uses the resolved layout fields.
 - `PasswordCard` is a 76pt tile with a 3pt inset category tick, a 48pt clipboard
   action and the `StrengthMeter` signal variant. The tick is translucent and
   vertically inset so the category cue reads as a short marker, not a stripe.
+  The signal meter keeps `spacing.s` on the left and `spacing.m` on the right so it
+  never reads as part of the clipboard action.
+- `ProfileAvatar` always renders the bundled `assets/default-avatar.png` when no
+  custom URI is set, the URI is empty or the image fails to decode. The default is
+  fully circular and borderless (the artwork draws its own ring); custom photos keep
+  the themed border and background. The letter initial is only a last-resort fallback
+  if the bundled asset itself cannot load. Removing a custom avatar in Settings
+  restores the default on save and deletes the persisted file.
 - `StrengthMeter` renders four segments. `signal` (cards) uses ascending bars so
   the filled count communicates strength without color; `bar` (detail and
   generator) adds a translated label. Screens pass token colors, never the raw

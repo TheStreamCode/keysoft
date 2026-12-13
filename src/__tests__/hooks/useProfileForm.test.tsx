@@ -76,4 +76,69 @@ describe('useProfileForm', () => {
       expect.objectContaining({ avatar: 'file:///test-directory/keysoft-profile-avatar.png' }),
     );
   });
+
+  it('restores the bundled default and clears the persisted avatar when removed', async () => {
+    const deleteSpy = jest.spyOn(File.prototype, 'delete');
+    const setPreferences = jest.fn();
+    const setIsSaving = jest.fn();
+    const { result } = renderHook(() =>
+      useProfileForm({
+        preferences,
+        setPreferences,
+        setIsSaving,
+        t: (key) => key,
+      }),
+    );
+
+    expect(result.current.hasCustomAvatar).toBe(true);
+
+    act(() => result.current.openProfileModal());
+    act(() => result.current.removeAvatar());
+
+    expect(result.current.selectedImage).toBeNull();
+
+    await act(async () => result.current.handleSaveProfile());
+
+    expect(Storage.saveUserPreferences).toHaveBeenCalledWith(
+      expect.objectContaining({ avatar: undefined, username: 'Mike' }),
+    );
+    expect(setPreferences).toHaveBeenCalledWith(expect.objectContaining({ avatar: undefined }));
+    expect(deleteSpy).toHaveBeenCalled();
+    expect(result.current.selectedImage).toBeNull();
+  });
+
+  it('reports no custom avatar when the preferences have none', () => {
+    const { result } = renderHook(() =>
+      useProfileForm({
+        preferences: { ...preferences, avatar: undefined },
+        setPreferences: jest.fn(),
+        setIsSaving: jest.fn(),
+        t: (key) => key,
+      }),
+    );
+
+    expect(result.current.hasCustomAvatar).toBe(false);
+    expect(result.current.selectedImage).toBeNull();
+  });
+
+  it('keeps a custom avatar selected after a previous removal', async () => {
+    const setPreferences = jest.fn();
+    const setIsSaving = jest.fn();
+    const { result } = renderHook(() =>
+      useProfileForm({
+        preferences,
+        setPreferences,
+        setIsSaving,
+        t: (key) => key,
+      }),
+    );
+
+    act(() => result.current.openProfileModal());
+    act(() => result.current.removeAvatar());
+    expect(result.current.selectedImage).toBeNull();
+
+    await act(async () => result.current.pickImageFromGallery());
+    expect(result.current.selectedImage).toBe('file:///picker-cache/new-avatar.png');
+    expect(result.current.hasCustomAvatar).toBe(true);
+  });
 });

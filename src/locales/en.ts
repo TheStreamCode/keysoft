@@ -97,6 +97,7 @@ export const en = {
   hello: 'Hello',
   refresh_error: 'There was a problem with the interface. Tap the button to reload.',
   no_results: 'No results found',
+  search_empty_hint: 'Try another term or clear the search.',
   no_passwords_category: 'No passwords in this category',
   no_passwords_saved: 'No passwords saved',
   loading_more: 'Loading more passwords...',
@@ -774,4 +775,5 @@ export const en = {
   settings_import_description: 'Restore passwords and notes from a Keysoft backup.',
   settings_reset_description: 'Delete all local data and start over.',
   settings_logout_description: 'Lock the vault and return to the PIN screen.',
+  use_default_avatar: 'Use default avatar',
 };

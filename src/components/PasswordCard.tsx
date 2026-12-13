@@ -92,7 +92,12 @@ const PasswordCard = React.memo(({ password, onPress, categoryColor }: PasswordC
           </Text>
         </View>
 
-        <StrengthMeter label={strengthLabel} score={strength.score} variant="signal" />
+        <StrengthMeter
+          label={strengthLabel}
+          score={strength.score}
+          style={styles.strengthSignal}
+          variant="signal"
+        />
       </MotionPressable>
       <MotionPressable
         accessibilityLabel={t('copy_password_card')}
@@ -148,6 +153,10 @@ const styles = StyleSheet.create({
   },
   copy: { flex: 1, minWidth: 0 },
   title: { ...DesignSystem.text('label'), fontFamily: DesignSystem.fonts.mainSemiBold },
+  strengthSignal: {
+    marginLeft: DesignSystem.spacing.s,
+    marginRight: DesignSystem.spacing.m,
+  },
   copyButton: {
     width: DesignSystem.layout.touchTarget.minimum,
     height: DesignSystem.layout.touchTarget.minimum,

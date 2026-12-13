@@ -280,6 +280,8 @@ const SettingsScreen: React.FC = () => {
     handleSaveProfile,
     pickImageFromGallery,
     takePhoto,
+    removeAvatar,
+    hasCustomAvatar,
   } = profileForm;
 
   // Export/import hook (replaces export/import state and handlers).
@@ -532,6 +534,17 @@ const SettingsScreen: React.FC = () => {
             pickImageFromGallery();
           }}
         />
+        {hasCustomAvatar ? (
+          <BottomSheetOption
+            icon="person-circle-outline"
+            iconColor={theme.colors.primary}
+            label={t('use_default_avatar')}
+            onPress={() => {
+              setShowImageSourceModal(false);
+              removeAvatar();
+            }}
+          />
+        ) : null}
       </BottomSheet>
     );
   };

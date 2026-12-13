@@ -296,7 +296,7 @@ const HomeScreen: React.FC = () => {
               {searchQuery ? t('no_results') : t('no_passwords_saved')}
             </Text>
             <Text style={[styles.emptyBody, { color: theme.colors.textSecondary }]}>
-              {t('vault_empty_hint')}
+              {searchQuery ? t('search_empty_hint') : t('vault_empty_hint')}
             </Text>
             {searchQuery ? (
               <MotionPressable
