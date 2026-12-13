@@ -1,60 +1,70 @@
 import { Easing, Platform } from 'react-native';
+import { FONT_FAMILIES } from './fonts';
 import { BREAKPOINTS, LAYOUT, TOUCH_TARGET, WINDOW_METRICS } from './layout';
 
 // === Palette ==============================================================
-// Nocturne: one quiet blue accent over cool neutral surfaces.
+// Nocturne Sharpened: one cobalt accent over porcelain (light) or ink (dark)
+// neutral surfaces. Hairlines and tonal surfaces replace stacked cards.
 const palette = {
-  // Brand Colors (Safety Blue)
+  // Brand Colors (Cobalt)
   primary: {
-    50: '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#4f8fe8',
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
-    950: '#172554',
+    50: '#eef2fe',
+    100: '#dfe7fd',
+    200: '#c5d3fb',
+    300: '#9db5f7',
+    400: '#6e8ff0',
+    500: '#3f6be6',
+    600: '#2456d6',
+    700: '#1b44b0',
+    800: '#18398f',
+    900: '#17306f',
+    950: '#0f1e45',
   },
   // Compatibility alias: interactive accents intentionally stay in one blue family.
   accent: {
-    50: '#eff6ff',
-    100: '#dbeafe',
-    200: '#bfdbfe',
-    300: '#93c5fd',
-    400: '#60a5fa',
-    500: '#4f8fe8',
-    600: '#2563eb',
-    700: '#1d4ed8',
-    800: '#1e40af',
-    900: '#1e3a8a',
+    50: '#eef2fe',
+    100: '#dfe7fd',
+    200: '#c5d3fb',
+    300: '#9db5f7',
+    400: '#6e8ff0',
+    500: '#3f6be6',
+    600: '#2456d6',
+    700: '#1b44b0',
+    800: '#18398f',
+    900: '#17306f',
   },
-  // Neutrals (Slate - Cool Gray with Blue undertones)
+  // Neutrals: porcelain to ink, with a faint cool undertone.
   slate: {
-    25: '#fcfcfc',
-    50: '#f8fafc',
-    100: '#f1f5f9',
-    200: '#e2e8f0',
-    300: '#cbd5e1',
-    400: '#94a3b8',
-    500: '#64748b',
-    600: '#475569',
-    700: '#334155',
-    800: '#1e293b',
-    900: '#0f172a',
-    950: '#020617',
+    25: '#f8f9fb',
+    50: '#f3f4f7',
+    100: '#eaedf2',
+    200: '#d8dde6',
+    300: '#c3cad5',
+    400: '#9aa3b2',
+    500: '#6d7583',
+    600: '#565e6c',
+    700: '#3b4250',
+    800: '#262d38',
+    900: '#161a22',
+    950: '#0e1117',
   },
-  success: '#10b981',
-  error: '#ef4444',
-  warning: '#f59e0b',
-  info: '#3b82f6',
+  success: '#0b7a55',
+  error: '#c62828',
+  warning: '#a15c00',
+  info: '#1d4ed8',
 };
 
 const baseFonts = {
-  main: Platform.select({ ios: 'System', android: 'Roboto', default: 'System' }),
-  secure: Platform.select({ ios: 'Courier', android: 'monospace', default: 'Courier' }),
+  /** UI family, regular weight. */
+  main: FONT_FAMILIES.sansRegular,
+  mainMedium: FONT_FAMILIES.sansMedium,
+  mainSemiBold: FONT_FAMILIES.sansSemiBold,
+  mainBold: FONT_FAMILIES.sansBold,
+  /** Secrets, PINs, entropy and license text. */
+  secure: FONT_FAMILIES.monoRegular,
+  secureMedium: FONT_FAMILIES.monoMedium,
+  /** Platform fallback if the bundled files ever fail to load. */
+  fallback: Platform.select({ ios: 'System', android: 'Roboto', default: 'System' }),
   sizes: {
     xsmall: 11,
     small: 12,
@@ -77,7 +87,7 @@ const baseFonts = {
  * is negative for display sizes and slightly positive for small labels.
  */
 const typography = {
-  display: { size: 32, lineHeight: 40, weight: '700', letterSpacing: -0.6 },
+  display: { size: 34, lineHeight: 42, weight: '700', letterSpacing: -0.7 },
   headline: { size: 26, lineHeight: 32, weight: '600', letterSpacing: -0.4 },
   title: { size: 20, lineHeight: 28, weight: '600', letterSpacing: -0.2 },
   titleLarge: { size: 22, lineHeight: 28, weight: '600', letterSpacing: -0.3 },
@@ -197,29 +207,29 @@ const accessibility = {
 // === Surfaces Definition (The Core of the Look) ===========================
 
 const darkSurfaces = {
-  level0: '#161826',
-  level1: '#232532',
-  level2: '#292c3b',
-  level3: '#323647',
-  overlay: 'rgba(10, 12, 22, 0.88)',
+  level0: '#0e1117',
+  level1: '#161a22',
+  level2: '#1c212b',
+  level3: '#222834',
+  overlay: 'rgba(6, 9, 14, 0.9)',
 };
 
 const lightSurfaces = {
-  level0: '#f5f5f8',
+  level0: '#f3f4f7',
   level1: '#ffffff',
-  level2: '#f0f1f6',
-  level3: '#e8eaf1',
+  level2: '#ffffff',
+  level3: '#eaedf2',
   overlay: 'rgba(20, 23, 38, 0.42)',
 };
 
 const gradientsDark = {
-  hero: ['#161826', '#1c1f30'],
-  accent: ['#4f8fe8', '#60a5fa'],
+  hero: ['#161a22', '#1c212b'],
+  accent: ['#6e8ff0', '#9db5f7'],
 };
 
 const gradientsLight = {
-  hero: ['#f4f6fa', '#ffffff'],
-  accent: ['#2563eb', '#60a5fa'],
+  hero: ['#f3f4f7', '#ffffff'],
+  accent: ['#2456d6', '#6e8ff0'],
 };
 
 // Modern Shadows (softer and more diffused than the previous elevation set)
@@ -304,66 +314,66 @@ const createTheme = (mode: 'dark' | 'light') => {
   const surfaces = isDark ? darkSurfaces : lightSurfaces;
   const gradients = isDark ? gradientsDark : gradientsLight;
   const shadows = isDark ? darkShadows : lightShadows;
-  const onPrimary = isDark ? '#0b1220' : '#ffffff';
+  const onPrimary = isDark ? '#0a1020' : '#ffffff';
 
   const colors = {
     // Brand
-    primary: isDark ? palette.primary[400] : palette.primary[600],
-    primaryLight: isDark ? palette.primary[300] : palette.primary[400],
-    primaryDark: isDark ? palette.primary[500] : palette.primary[700],
+    primary: isDark ? '#7fa3ff' : '#2456d6',
+    primaryLight: isDark ? '#9db5f7' : '#3f6be6',
+    primaryDark: isDark ? '#3f6be6' : '#1b44b0',
     onPrimary,
-    primaryContainer: isDark ? 'rgba(96, 165, 250, 0.16)' : '#dfe9fd',
-    onPrimaryContainer: isDark ? '#dbeafe' : '#172554',
+    primaryContainer: isDark ? 'rgba(127, 163, 255, 0.16)' : '#e4ebfc',
+    onPrimaryContainer: isDark ? '#dfe7fd' : '#17306f',
 
-    accent: isDark ? palette.accent[400] : palette.accent[600],
-    accentLight: isDark ? palette.accent[300] : palette.accent[500],
-    accentDark: isDark ? palette.accent[500] : palette.accent[700],
+    accent: isDark ? '#8fb4ff' : '#2456d6',
+    accentLight: isDark ? '#a9c4ff' : '#3f6be6',
+    accentDark: isDark ? '#6e8ff0' : '#1b44b0',
 
     // Backgrounds
     background: surfaces.level0,
-    backgroundMuted: isDark ? '#202230' : '#eceef4',
-    backgroundLight: isDark ? '#232532' : '#ffffff',
+    backgroundMuted: isDark ? '#222834' : '#eaedf2',
+    backgroundLight: isDark ? '#1c212b' : '#ffffff',
     backgroundElevated: surfaces.level1,
-    backgroundSunken: isDark ? '#12141f' : '#eceef4',
-    surfaceMuted: isDark ? '#1c1f30' : '#f0f1f6',
+    backgroundSunken: isDark ? '#0b0e13' : '#eaedf2',
+    surfaceMuted: isDark ? '#1c212b' : '#eaedf2',
 
     // Typography
-    text: isDark ? '#e9e9ed' : '#171925',
-    textSecondary: isDark ? '#a3a5b2' : '#5d6070',
-    textTertiary: isDark ? '#8b8ea0' : '#6a6e7d',
-    textDisabled: isDark ? '#6b6e7d' : '#9a9eab',
+    text: isDark ? '#eceef3' : '#141821',
+    textSecondary: isDark ? '#a6adba' : '#565e6c',
+    textTertiary: isDark ? '#8b93a1' : '#646c7a',
+    textDisabled: isDark ? '#6b7482' : '#9aa3b2',
     textLight: '#ffffff',
-    textDark: palette.slate[900],
+    textDark: palette.slate[950],
 
     // Status (mode-specific so text stays readable on both themes)
-    error: isDark ? '#f87171' : '#d21f1f',
-    success: isDark ? '#34d399' : '#047857',
-    warning: isDark ? '#fbbf24' : '#b45309',
-    info: isDark ? '#60a5fa' : '#1d4ed8',
-    errorSoft: isDark ? 'rgba(248, 113, 113, 0.14)' : 'rgba(210, 31, 31, 0.1)',
-    successSoft: isDark ? 'rgba(52, 211, 153, 0.14)' : 'rgba(4, 120, 87, 0.1)',
-    warningSoft: isDark ? 'rgba(251, 191, 36, 0.16)' : 'rgba(180, 83, 9, 0.1)',
-    infoSoft: isDark ? 'rgba(96, 165, 250, 0.14)' : 'rgba(29, 78, 216, 0.08)',
-    focusRing: isDark ? '#93c5fd' : '#2563eb',
+    error: isDark ? '#ff8a8a' : '#c62828',
+    success: isDark ? '#4ade9b' : '#0b7a55',
+    warning: isDark ? '#f6c15a' : '#a15c00',
+    info: isDark ? '#8fb4ff' : '#1d4ed8',
+    errorSoft: isDark ? 'rgba(255, 138, 138, 0.14)' : 'rgba(198, 40, 40, 0.08)',
+    successSoft: isDark ? 'rgba(74, 222, 155, 0.14)' : 'rgba(11, 122, 85, 0.08)',
+    warningSoft: isDark ? 'rgba(246, 193, 90, 0.16)' : 'rgba(161, 92, 0, 0.08)',
+    infoSoft: isDark ? 'rgba(143, 180, 255, 0.14)' : 'rgba(29, 78, 216, 0.08)',
+    focusRing: isDark ? '#9db5f7' : '#2456d6',
 
     // Components
     card: surfaces.level1,
-    border: isDark ? '#3b3e4b' : '#d7d9e2',
-    borderStrong: isDark ? '#4b4f60' : '#b9bdca',
-    divider: isDark ? '#30333f' : '#e1e2e8',
-    skeleton: isDark ? '#262938' : '#e6e8ef',
+    border: isDark ? '#2e3541' : '#d8dde6',
+    borderStrong: isDark ? '#3d4654' : '#c3cad5',
+    divider: isDark ? '#262d38' : '#e3e7ed',
+    skeleton: isDark ? '#222834' : '#e6e9ef',
 
     // Inputs
-    inputBackground: isDark ? '#232532' : '#ffffff',
-    inputBorder: isDark ? '#3b3e4b' : '#cfd2dd',
-    inputText: isDark ? '#e9e9ed' : '#171925',
+    inputBackground: isDark ? '#161a22' : '#ffffff',
+    inputBorder: isDark ? '#3a424f' : '#c9d0db',
+    inputText: isDark ? '#eceef3' : '#141821',
 
     // Alerts/Modals
-    alertBackground: isDark ? palette.slate[800] : '#ffffff',
-    alertText: isDark ? palette.slate[50] : palette.slate[900],
-    alertInputBackground: isDark ? palette.slate[900] : palette.slate[50],
-    alertInputText: isDark ? palette.slate[50] : palette.slate[900],
-    alertInputPlaceholder: isDark ? palette.slate[500] : palette.slate[400],
+    alertBackground: isDark ? '#1c212b' : '#ffffff',
+    alertText: isDark ? '#eceef3' : '#141821',
+    alertInputBackground: isDark ? '#0e1117' : '#f3f4f7',
+    alertInputText: isDark ? '#eceef3' : '#141821',
+    alertInputPlaceholder: isDark ? '#6b7482' : '#6d7583',
 
     // System
     statusBar: isDark ? 'light-content' : 'dark-content',
@@ -371,21 +381,21 @@ const createTheme = (mode: 'dark' | 'light') => {
     splashBackground: surfaces.level0,
 
     // Controls
-    switchTrackOn: palette.primary[500],
-    switchTrackOff: isDark ? palette.slate[600] : palette.slate[300],
-    switchThumbOn: '#ffffff',
+    switchTrackOn: isDark ? '#7fa3ff' : '#2456d6',
+    switchTrackOff: isDark ? '#3b4250' : '#c3cad5',
+    switchThumbOn: isDark ? '#0a1020' : '#ffffff',
     switchThumbOff: '#ffffff',
 
     // Chips/Tags
-    chipBackground: isDark ? 'rgba(96, 165, 250, 0.12)' : '#eff6ff',
-    chipBorder: isDark ? 'rgba(96, 165, 250, 0.45)' : '#bfdbfe',
-    chipText: isDark ? '#dbeafe' : '#1e40af',
-    chipSelectedBackground: palette.primary[500],
+    chipBackground: isDark ? 'rgba(127, 163, 255, 0.14)' : '#e4ebfc',
+    chipBorder: isDark ? 'rgba(127, 163, 255, 0.42)' : '#b9c8f2',
+    chipText: isDark ? '#d7e3ff' : '#17306f',
+    chipSelectedBackground: isDark ? '#7fa3ff' : '#2456d6',
     chipSelectedText: onPrimary,
 
     // Lists
-    listItemBackground: isDark ? '#1c1f30' : '#ffffff',
-    listItemSelected: isDark ? 'rgba(59, 130, 246, 0.15)' : '#eff6ff',
+    listItemBackground: isDark ? '#161a22' : '#ffffff',
+    listItemSelected: isDark ? 'rgba(127, 163, 255, 0.14)' : '#e4ebfc',
 
     // Elevation (Manual override)
     elevated: surfaces.level2,

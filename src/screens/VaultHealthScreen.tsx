@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -21,6 +21,8 @@ import {
 } from '../services/vault-health/vaultHealthService';
 import Logger from '../utils/logger';
 import { useResponsiveLayout } from '../utils/responsive';
+import { MotionPressable } from '../components/ui/motion';
+import { SkeletonBlock, SkeletonRow } from '../components/ui/skeleton';
 
 type HealthFilter = 'all' | VaultHealthKind;
 
@@ -103,17 +105,17 @@ const VaultHealthScreen: React.FC = () => {
       if (!password) return null;
 
       return (
-        <Pressable
+        <MotionPressable
           onPress={() =>
             navigation.navigate('PasswordDetail', { passwordId: password.id, mode: 'view' })
           }
-          style={({ pressed }) => [styles.issueRow, pressed && styles.pressed]}
+          style={styles.issueRow}
           accessibilityRole="button"
           accessibilityLabel={`${password.title}, ${item.kinds
             .map((kind) => t(`vault_health_kind_${kind}`))
             .join(', ')}`}
         >
-          <View style={styles.issueIcon}>
+          <View style={[styles.issueIcon, { backgroundColor: `${statusColor}14` }]}>
             <Ionicons name="shield-outline" size={DesignSystem.iconSizes.md} color={statusColor} />
           </View>
           <View style={styles.issueCopy}>
@@ -129,7 +131,7 @@ const VaultHealthScreen: React.FC = () => {
             size={DesignSystem.iconSizes.md}
             color={theme.colors.textTertiary}
           />
-        </Pressable>
+        </MotionPressable>
       );
     },
     [navigation, passwordsById, statusColor, styles, t, theme.colors.textTertiary],
@@ -138,12 +140,11 @@ const VaultHealthScreen: React.FC = () => {
   const header = (
     <View style={styles.headerContent}>
       <View style={[styles.topBar, { minHeight: layout.headerHeight }]}>
-        <Pressable
+        <MotionPressable
           onPress={navigation.goBack}
-          style={({ pressed }) => [
+          style={[
             styles.iconButton,
             { width: layout.minTouchTarget, height: layout.minTouchTarget },
-            pressed && styles.pressed,
           ]}
           accessibilityRole="button"
           accessibilityLabel={t('back')}
@@ -153,20 +154,19 @@ const VaultHealthScreen: React.FC = () => {
             size={DesignSystem.iconSizes.md}
             color={theme.colors.text}
           />
-        </Pressable>
+        </MotionPressable>
         <Text style={styles.screenTitle}>{t('vault_health_title')}</Text>
-        <Pressable
+        <MotionPressable
           onPress={loadHealth}
-          style={({ pressed }) => [
+          style={[
             styles.iconButton,
             { width: layout.minTouchTarget, height: layout.minTouchTarget },
-            pressed && styles.pressed,
           ]}
           accessibilityRole="button"
           accessibilityLabel={t('refresh')}
         >
           <Ionicons name="refresh" size={DesignSystem.iconSizes.md} color={theme.colors.primary} />
-        </Pressable>
+        </MotionPressable>
       </View>
 
       <View style={styles.summaryPanel}>
@@ -179,13 +179,27 @@ const VaultHealthScreen: React.FC = () => {
           </View>
           <Text style={[styles.score, { color: statusColor }]}>{securePercentage}%</Text>
         </View>
-        <View style={styles.track}>
-          <View
-            style={[
-              styles.progress,
-              { width: `${securePercentage}%`, backgroundColor: statusColor },
-            ]}
-          />
+        <View
+          accessibilityLabel={t('vault_health_summary', {
+            affected: summary.affected,
+            total: summary.total,
+          })}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: 100, now: securePercentage }}
+          style={styles.gauge}
+        >
+          {Array.from({ length: 10 }).map((_, index) => (
+            <View
+              key={index}
+              style={[
+                styles.gaugeSegment,
+                {
+                  backgroundColor:
+                    index < Math.round(securePercentage / 10) ? statusColor : theme.colors.border,
+                },
+              ]}
+            />
+          ))}
         </View>
         <Text style={styles.summaryBody}>
           {t('vault_health_summary', { affected: summary.affected, total: summary.total })}
@@ -204,21 +218,17 @@ const VaultHealthScreen: React.FC = () => {
         {filterOptions.map((option) => {
           const isSelected = option.id === filter;
           return (
-            <Pressable
+            <MotionPressable
               key={option.id}
               onPress={() => setFilter(option.id)}
-              style={({ pressed }) => [
-                styles.filter,
-                isSelected && styles.filterSelected,
-                pressed && styles.pressed,
-              ]}
+              style={[styles.filter, isSelected && styles.filterSelected]}
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
             >
               <Text style={[styles.filterLabel, isSelected && styles.filterLabelSelected]}>
                 {option.label} {option.count}
               </Text>
-            </Pressable>
+            </MotionPressable>
           );
         })}
       </View>
@@ -229,17 +239,28 @@ const VaultHealthScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       {isLoading ? (
-        <View style={styles.centerState}>
-          <ActivityIndicator color={theme.colors.primary} />
-          <Text style={styles.stateText}>{t('vault_health_analyzing')}</Text>
+        <View style={styles.loadingState}>
+          <SkeletonBlock height={22} width="55%" />
+          <SkeletonBlock
+            height={96}
+            radius={DesignSystem.radii.large}
+            style={styles.loadingPanel}
+          />
+          <SkeletonRow />
+          <SkeletonRow />
+          <SkeletonRow />
         </View>
       ) : hasError ? (
-        <View style={styles.centerState}>
+        <View accessibilityRole="alert" style={styles.centerState}>
           <Ionicons name="warning-outline" size={42} color={theme.colors.error} />
           <Text style={styles.stateText}>{t('vault_health_error')}</Text>
-          <Pressable onPress={loadHealth} style={styles.retryButton} accessibilityRole="button">
-            <Text style={styles.retryLabel}>{t('retry')}</Text>
-          </Pressable>
+          <MotionPressable
+            onPress={loadHealth}
+            style={[styles.retryButton, { backgroundColor: theme.colors.primary }]}
+            accessibilityRole="button"
+          >
+            <Text style={[styles.retryLabel, { color: theme.colors.onPrimary }]}>{t('retry')}</Text>
+          </MotionPressable>
         </View>
       ) : (
         <FlatList<VaultHealthIssue>
@@ -266,11 +287,14 @@ const VaultHealthScreen: React.FC = () => {
 function createStyles(theme: Theme) {
   return StyleSheet.create({
     safeArea: { flex: 1, backgroundColor: theme.colors.background },
-    listContent: { paddingBottom: 112 },
+    listContent: {
+      paddingBottom: DesignSystem.spacing.huge + DesignSystem.spacing.xxxl,
+    },
     headerContent: { gap: DesignSystem.spacing.m },
     topBar: {
       flexDirection: 'row',
       alignItems: 'center',
+      gap: DesignSystem.spacing.s,
     },
     iconButton: {
       alignItems: 'center',
@@ -279,7 +303,6 @@ function createStyles(theme: Theme) {
     },
     screenTitle: {
       flex: 1,
-      textAlign: 'center',
       ...DesignSystem.text('titleLarge', theme.colors.text),
     },
     summaryPanel: {
@@ -287,8 +310,8 @@ function createStyles(theme: Theme) {
       gap: DesignSystem.spacing.m,
       borderRadius: DesignSystem.radii.large,
       backgroundColor: theme.colors.backgroundElevated,
-      borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.divider,
     },
     summaryHeading: {
       flexDirection: 'row',
@@ -298,8 +321,7 @@ function createStyles(theme: Theme) {
     },
     summaryCopy: { flex: 1, minWidth: 0 },
     eyebrow: {
-      ...DesignSystem.text('micro', theme.colors.textSecondary),
-      textTransform: 'uppercase',
+      ...DesignSystem.text('caption', theme.colors.textSecondary),
     },
     summaryTitle: {
       ...DesignSystem.text('headline', theme.colors.text),
@@ -310,14 +332,16 @@ function createStyles(theme: Theme) {
       ...DesignSystem.text('display'),
       fontVariant: ['tabular-nums'],
     },
-    track: {
-      height: 5,
-      borderRadius: DesignSystem.radii.pill,
-      overflow: 'hidden',
-      backgroundColor: theme.colors.border,
+    gauge: {
+      flexDirection: 'row',
+      gap: 3,
     },
-    progress: { height: '100%', borderRadius: DesignSystem.radii.pill },
-    summaryBody: { ...DesignSystem.text('body', theme.colors.textSecondary) },
+    gaugeSegment: {
+      flex: 1,
+      height: 10,
+      borderRadius: DesignSystem.radii.pill,
+    },
+    summaryBody: { ...DesignSystem.text('bodySmall', theme.colors.textSecondary) },
     metrics: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: theme.colors.divider },
     metric: { flex: 1, paddingTop: DesignSystem.spacing.l, gap: DesignSystem.spacing.xxs },
     metricValue: {
@@ -335,20 +359,19 @@ function createStyles(theme: Theme) {
       paddingHorizontal: DesignSystem.spacing.m,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: DesignSystem.radii.small,
+      borderRadius: DesignSystem.radii.pill,
       borderWidth: 1,
-      borderColor: theme.colors.border,
+      borderColor: theme.colors.divider,
       backgroundColor: theme.colors.backgroundElevated,
     },
     filterSelected: {
       borderColor: theme.colors.primary,
-      backgroundColor: theme.colors.chipBackground,
+      backgroundColor: theme.colors.primaryContainer,
     },
     filterLabel: { ...DesignSystem.text('label', theme.colors.textSecondary) },
     filterLabelSelected: { color: theme.colors.primary },
     sectionLabel: {
-      ...DesignSystem.text('micro', theme.colors.textSecondary),
-      textTransform: 'uppercase',
+      ...DesignSystem.text('labelSmall', theme.colors.textSecondary),
       paddingTop: DesignSystem.spacing.s,
     },
     issueRow: {
@@ -364,13 +387,21 @@ function createStyles(theme: Theme) {
       width: 40,
       height: 40,
       borderRadius: DesignSystem.radii.medium,
-      backgroundColor: theme.colors.backgroundElevated,
       alignItems: 'center',
       justifyContent: 'center',
     },
     issueCopy: { flex: 1, gap: DesignSystem.spacing.xs },
-    issueTitle: { ...DesignSystem.text('body', theme.colors.text), fontWeight: '600' },
+    issueTitle: {
+      ...DesignSystem.text('body', theme.colors.text),
+      fontFamily: DesignSystem.fonts.mainSemiBold,
+    },
     issueSubtitle: { ...DesignSystem.text('caption', theme.colors.textSecondary) },
+    loadingState: {
+      flex: 1,
+      padding: DesignSystem.spacing.l,
+      gap: DesignSystem.spacing.m,
+    },
+    loadingPanel: { marginTop: DesignSystem.spacing.s },
     centerState: {
       flex: 1,
       alignItems: 'center',
@@ -392,13 +423,11 @@ function createStyles(theme: Theme) {
     retryButton: {
       minHeight: DesignSystem.layout.touchTarget.minimum,
       paddingHorizontal: DesignSystem.spacing.l,
-      borderRadius: DesignSystem.radii.small,
+      borderRadius: DesignSystem.radii.medium,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: theme.colors.primary,
     },
-    retryLabel: { ...DesignSystem.text('button', theme.colors.onPrimary) },
-    pressed: { opacity: 0.72 },
+    retryLabel: { ...DesignSystem.text('button') },
   });
 }
 

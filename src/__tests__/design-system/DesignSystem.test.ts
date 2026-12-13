@@ -58,12 +58,22 @@ describe('design system tokens', () => {
 
   it('exposes a valid text style helper', () => {
     expect(textStyle('body')).toEqual({
+      fontFamily: 'IBMPlexSans-Regular',
       fontSize: 16,
       lineHeight: 24,
-      fontWeight: '400',
       letterSpacing: 0,
     });
     expect(textStyle('title', '#123456')).toMatchObject({ fontSize: 20, color: '#123456' });
+  });
+
+  it('maps every weight to a bundled IBM Plex family', () => {
+    expect(DesignSystem.fonts.main).toBe('IBMPlexSans-Regular');
+    expect(DesignSystem.fonts.mainSemiBold).toBe('IBMPlexSans-SemiBold');
+    expect(DesignSystem.fonts.secure).toBe('IBMPlexMono-Regular');
+    expect(textStyle('body').fontFamily).toBe('IBMPlexSans-Regular');
+    expect(textStyle('label').fontFamily).toBe('IBMPlexSans-Medium');
+    expect(textStyle('subtitle').fontFamily).toBe('IBMPlexSans-SemiBold');
+    expect(textStyle('display').fontFamily).toBe('IBMPlexSans-Bold');
   });
 
   it('keeps touch targets at accessible sizes', () => {

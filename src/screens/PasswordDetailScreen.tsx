@@ -26,7 +26,8 @@ import Logger from '../utils/logger';
 import { calculatePasswordStrength } from '../utils/passwordUtils';
 import { copyToClipboardWithFeedback } from '../utils/clipboardUtils';
 import { bytesToHex, getRandomBytes } from '../utils/cryptoRandom';
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
+import { StrengthMeter } from '../components/ui/strength-meter';
 import { useResponsiveLayout } from '../utils/responsive';
 
 type PasswordDetailScreenNavigationProp = StackNavigationProp<RootStackParamList, 'PasswordDetail'>;
@@ -325,7 +326,7 @@ const PasswordDetailScreen: React.FC = () => {
 
     return (
       <View style={[styles.detailRow, { borderBottomColor: theme.colors.divider }]}>
-        <Text style={[styles.detailLabel, { color: theme.colors.textTertiary }]}>{label}</Text>
+        <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>{label}</Text>
         <View style={styles.detailValueRow}>
           <Text
             numberOfLines={options?.isSecret && isPasswordVisible ? 2 : 1}
@@ -399,18 +400,18 @@ const PasswordDetailScreen: React.FC = () => {
               />
             </MotionPressable>
             <MotionPressable
-              accessibilityLabel={t('delete')}
+              accessibilityLabel={t('edit_item')}
               accessibilityRole="button"
-              onPress={handleDelete}
+              onPress={() => setScreenMode('edit')}
               style={[
                 styles.headerIconButton,
                 { width: layout.minTouchTarget, height: layout.minTouchTarget },
               ]}
             >
               <Ionicons
-                name="ellipsis-vertical"
+                name="create-outline"
                 size={DesignSystem.iconSizes.sm}
-                color={theme.colors.textTertiary}
+                color={theme.colors.primary}
               />
             </MotionPressable>
           </View>
@@ -419,14 +420,19 @@ const PasswordDetailScreen: React.FC = () => {
             contentContainerStyle={styles.detailScrollContent}
             showsVerticalScrollIndicator={false}
           >
-            <Reveal style={styles.detailHero}>
+            <View style={styles.detailHero}>
               <View
-                style={[styles.detailIcon, { backgroundColor: theme.colors.backgroundElevated }]}
+                style={[
+                  styles.detailIcon,
+                  {
+                    backgroundColor: `${getCategoryColor(password.category || 'other')}1A`,
+                  },
+                ]}
               >
                 <Ionicons
                   name={getCategoryIcon(password.category)}
                   size={DesignSystem.iconSizes.md}
-                  color={theme.colors.primary}
+                  color={getCategoryColor(password.category || 'other')}
                 />
               </View>
               <View style={styles.detailHeroCopy}>
@@ -436,7 +442,7 @@ const PasswordDetailScreen: React.FC = () => {
                 <View style={styles.detailMetaRow}>
                   {password.category ? (
                     <View
-                      style={[styles.detailTag, { backgroundColor: theme.colors.chipBackground }]}
+                      style={[styles.detailTag, { backgroundColor: theme.colors.primaryContainer }]}
                     >
                       <Text style={[styles.detailTagText, { color: theme.colors.primary }]}>
                         {getCategoryName(password.category)}
@@ -444,15 +450,18 @@ const PasswordDetailScreen: React.FC = () => {
                     </View>
                   ) : null}
                   {passwordStrength.label ? (
-                    <Text style={[styles.detailStrength, { color: passwordStrength.color }]}>
-                      • {t(passwordStrength.label)}
-                    </Text>
+                    <StrengthMeter
+                      label={t(passwordStrength.label)}
+                      score={passwordStrength.score}
+                      showLabel
+                      style={styles.detailStrength}
+                    />
                   ) : null}
                 </View>
               </View>
-            </Reveal>
+            </View>
 
-            <Reveal delay={55} style={styles.detailFields}>
+            <View style={styles.detailFields}>
               {renderDetailRow(t('username'), password.username, { copyLabel: t('copy_username') })}
               {renderDetailRow(t('password'), password.password, {
                 isSecret: true,
@@ -463,7 +472,7 @@ const PasswordDetailScreen: React.FC = () => {
                 : null}
               {password.notes ? (
                 <View style={[styles.detailNotes, { borderBottomColor: theme.colors.divider }]}>
-                  <Text style={[styles.detailLabel, { color: theme.colors.textTertiary }]}>
+                  <Text style={[styles.detailLabel, { color: theme.colors.textSecondary }]}>
                     {t('notes')}
                   </Text>
                   <Text selectable style={[styles.detailNotesText, { color: theme.colors.text }]}>
@@ -471,20 +480,20 @@ const PasswordDetailScreen: React.FC = () => {
                   </Text>
                 </View>
               ) : null}
-            </Reveal>
+            </View>
 
-            <Reveal delay={95}>
+            <View style={styles.detailActions}>
               <MotionPressable
                 accessibilityRole="button"
                 onPress={() => setScreenMode('edit')}
-                style={[styles.outlineButton, { borderColor: theme.colors.primary }]}
+                style={[styles.primaryButton, { backgroundColor: theme.colors.primary }]}
               >
                 <Ionicons
                   name="create-outline"
                   size={DesignSystem.iconSizes.sm}
-                  color={theme.colors.primary}
+                  color={theme.colors.onPrimary}
                 />
-                <Text style={[styles.outlineButtonText, { color: theme.colors.primary }]}>
+                <Text style={[styles.primaryButtonText, { color: theme.colors.onPrimary }]}>
                   {t('edit_item')}
                 </Text>
               </MotionPressable>
@@ -509,7 +518,7 @@ const PasswordDetailScreen: React.FC = () => {
                   updated: dateFormatter.format(password.updatedAt),
                 })}
               </Text>
-            </Reveal>
+            </View>
           </KeyboardAwareScrollView>
         </View>
       </SafeAreaView>
@@ -675,41 +684,20 @@ const PasswordDetailScreen: React.FC = () => {
           {/* Indicatore forza password */}
           {password.password ? (
             <View style={styles.passwordStrengthContainer}>
-              {(() => {
-                const { score, label, color } = calculatePasswordStrength(password.password);
-                return (
-                  <>
-                    <View
-                      style={[styles.passwordStrengthBar, { backgroundColor: theme.colors.border }]}
-                    >
-                      <View
-                        style={[
-                          styles.passwordStrengthFill,
-                          {
-                            width: `${(score / 4) * 100}%`,
-                            backgroundColor: color,
-                          },
-                        ]}
-                      />
-                    </View>
-                    <Text style={[styles.passwordStrengthLabel, { color }]}>
-                      {label ? t(label) : ''}
-                    </Text>
-                  </>
-                );
-              })()}
+              <StrengthMeter
+                label={passwordStrength.label ? t(passwordStrength.label) : t('strength')}
+                score={passwordStrength.score}
+                showLabel
+              />
             </View>
           ) : null}
 
-          <TouchableOpacity
+          <MotionPressable
             onPress={handleGeneratePassword}
             style={[
               styles.generateButton,
               {
-                backgroundColor: theme.colors.background,
-                borderColor: theme.colors.primary,
-                borderWidth: 1,
-                borderRadius: DesignSystem.radii.medium,
+                backgroundColor: theme.colors.primaryContainer,
                 minHeight: layout.minTouchTarget,
               },
             ]}
@@ -724,7 +712,7 @@ const PasswordDetailScreen: React.FC = () => {
             <Text style={[styles.generateButtonText, { color: theme.colors.primary }]}>
               {t('generate_secure_password')}
             </Text>
-          </TouchableOpacity>
+          </MotionPressable>
         </View>
 
         <View style={styles.formGroup}>
@@ -825,14 +813,14 @@ const PasswordDetailScreen: React.FC = () => {
         <View style={{ marginTop: DesignSystem.spacing.xl, marginBottom: DesignSystem.spacing.xl }}>
           <MotionPressable
             testID="password-save-button"
-            style={[styles.saveButton, { borderColor: theme.colors.primary }]}
+            style={[styles.saveButton, { backgroundColor: theme.colors.primary }]}
             onPress={handleSave}
             disabled={isSaving}
           >
             {isSaving ? (
-              <ActivityIndicator color={theme.colors.primary} size="small" />
+              <ActivityIndicator color={theme.colors.onPrimary} size="small" />
             ) : (
-              <Text style={[styles.saveButtonText, { color: theme.colors.primary }]}>
+              <Text style={[styles.saveButtonText, { color: theme.colors.onPrimary }]}>
                 {t(screenMode === 'edit' ? 'save_changes' : 'save')}
               </Text>
             )}
@@ -918,8 +906,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   headerSaveText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('label'),
+    fontFamily: DesignSystem.fonts.mainSemiBold,
   },
   placeholder: {
     width: DesignSystem.layout.touchTarget.minimum,
@@ -938,7 +926,7 @@ const styles = StyleSheet.create({
     marginBottom: DesignSystem.spacing.l,
   },
   label: {
-    ...DesignSystem.text('micro'),
+    ...DesignSystem.text('labelSmall'),
     marginBottom: DesignSystem.spacing.xs,
   },
   input: {
@@ -946,7 +934,7 @@ const styles = StyleSheet.create({
     minHeight: DesignSystem.layout.touchTarget.minimum,
     paddingHorizontal: DesignSystem.spacing.m,
     paddingVertical: DesignSystem.spacing.s,
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
     borderWidth: 1,
   },
   inputWithIcon: {
@@ -960,7 +948,7 @@ const styles = StyleSheet.create({
     minHeight: DesignSystem.layout.touchTarget.minimum,
     paddingHorizontal: DesignSystem.spacing.m,
     paddingVertical: DesignSystem.spacing.s,
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
   },
   inputIcon: {
     padding: DesignSystem.spacing.m,
@@ -976,26 +964,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: DesignSystem.spacing.s,
-    paddingVertical: DesignSystem.spacing.s,
-    paddingHorizontal: DesignSystem.spacing.m,
-    alignSelf: 'center',
+    marginTop: DesignSystem.spacing.m,
+    borderRadius: DesignSystem.radii.medium,
+    gap: DesignSystem.spacing.s,
+    paddingHorizontal: DesignSystem.spacing.l,
+    alignSelf: 'stretch',
   },
   generateButtonText: {
-    ...DesignSystem.text('labelSmall'),
-    marginLeft: DesignSystem.spacing.s,
+    ...DesignSystem.text('label'),
   },
   saveButton: {
-    backgroundColor: 'transparent',
-    borderRadius: DesignSystem.radii.small,
-    borderWidth: 1,
+    borderRadius: DesignSystem.radii.medium,
     minHeight: DesignSystem.layout.touchTarget.comfortable,
     alignItems: 'center',
     justifyContent: 'center',
   },
   saveButtonText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('button'),
   },
   categorySelector: {
     flexDirection: 'row',
@@ -1013,9 +998,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   categoryIcon: {
-    width: 30,
-    height: 30,
-    borderRadius: DesignSystem.radii.pill,
+    width: 32,
+    height: 32,
+    borderRadius: DesignSystem.radii.small,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: DesignSystem.spacing.m,
@@ -1027,21 +1012,6 @@ const styles = StyleSheet.create({
     marginTop: DesignSystem.spacing.s,
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  passwordStrengthBar: {
-    flex: 1,
-    height: 4,
-    borderRadius: DesignSystem.radii.pill,
-    overflow: 'hidden',
-  },
-  passwordStrengthFill: {
-    height: '100%',
-    borderRadius: DesignSystem.radii.pill,
-  },
-  passwordStrengthLabel: {
-    marginLeft: DesignSystem.spacing.s,
-    ...DesignSystem.text('caption'),
-    fontWeight: '700',
   },
   detailContent: { flex: 1 },
   detailHeader: {
@@ -1061,9 +1031,9 @@ const styles = StyleSheet.create({
     marginBottom: DesignSystem.spacing.xl,
   },
   detailIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: DesignSystem.radii.small,
+    width: 56,
+    height: 56,
+    borderRadius: DesignSystem.radii.medium,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: DesignSystem.spacing.m,
@@ -1076,19 +1046,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: DesignSystem.spacing.s,
-    marginTop: DesignSystem.spacing.xs,
+    marginTop: DesignSystem.spacing.s,
   },
   detailTag: {
-    borderRadius: DesignSystem.radii.xs,
+    borderRadius: DesignSystem.radii.pill,
     paddingHorizontal: DesignSystem.spacing.s,
     paddingVertical: DesignSystem.spacing.xxs,
   },
   detailTagText: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '600',
+    ...DesignSystem.text('labelSmall'),
   },
   detailStrength: {
-    ...DesignSystem.text('micro'),
+    flex: 1,
+    minWidth: 0,
   },
   detailFields: { marginBottom: DesignSystem.spacing.xl },
   detailRow: {
@@ -1097,14 +1067,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   detailLabel: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '700',
-    textTransform: 'uppercase',
+    ...DesignSystem.text('labelSmall'),
     marginBottom: DesignSystem.spacing.xs,
   },
   detailValueRow: { flexDirection: 'row', alignItems: 'center' },
   detailValue: {
-    ...DesignSystem.text('labelSmall'),
+    ...DesignSystem.text('body'),
     flex: 1,
     minWidth: 0,
   },
@@ -1123,18 +1091,17 @@ const styles = StyleSheet.create({
   detailNotesText: {
     ...DesignSystem.text('bodySmall'),
   },
-  outlineButton: {
+  detailActions: { gap: DesignSystem.spacing.s },
+  primaryButton: {
     minHeight: DesignSystem.layout.touchTarget.comfortable,
-    borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.medium,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: DesignSystem.spacing.s,
   },
-  outlineButtonText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+  primaryButtonText: {
+    ...DesignSystem.text('button'),
   },
   destructiveButton: {
     minHeight: DesignSystem.layout.touchTarget.minimum,
@@ -1148,7 +1115,7 @@ const styles = StyleSheet.create({
     ...DesignSystem.text('labelSmall'),
   },
   detailDates: {
-    ...DesignSystem.text('micro'),
+    ...DesignSystem.text('caption'),
     textAlign: 'center',
     marginTop: DesignSystem.spacing.l,
   },

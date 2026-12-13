@@ -57,6 +57,8 @@ export const LAYOUT = {
   maxConfirmationWidth: 420,
   maxToastWidth: 480,
   listItemMinHeight: 56,
+  tabBarHeight: 64,
+  fabSize: 56,
   hairline: 1,
 } as const;
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
+import { DesignSystem } from '../constants/designSystem';
 import { useTheme } from '../contexts/ThemeContext';
 
 interface ProfileAvatarProps {
@@ -61,5 +62,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 1,
   },
-  initial: { fontWeight: '700', letterSpacing: -0.2 },
+  initial: { fontFamily: DesignSystem.fonts.mainBold, letterSpacing: -0.2 },
 });

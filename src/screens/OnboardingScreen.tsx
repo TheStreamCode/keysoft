@@ -117,54 +117,55 @@ const OnboardingScreen: React.FC = () => {
         style={[styles.step, layout.isShortLandscape && styles.stepShortLandscape]}
       >
         <View style={styles.welcomeBody}>
-          <Reveal delay={60} style={styles.lockMark}>
-            <KeysoftMark size={82} />
-          </Reveal>
-          <Reveal delay={110}>
-            <Text style={[styles.eyebrow, { color: theme.colors.primary }]}>KEYSOFT</Text>
-            <Text style={[styles.heroTitle, { color: theme.colors.text }]}>
-              {t('onboarding_value_title')}
-            </Text>
-            <Text style={[styles.heroDescription, { color: theme.colors.textSecondary }]}>
-              {t('onboarding_value_description')}
-            </Text>
-          </Reveal>
+          <View style={[styles.lockMark, { backgroundColor: theme.colors.primaryContainer }]}>
+            <KeysoftMark size={76} />
+          </View>
+          <Text style={[styles.heroTitle, { color: theme.colors.text }]}>
+            {t('onboarding_value_title')}
+          </Text>
+          <Text style={[styles.heroDescription, { color: theme.colors.textSecondary }]}>
+            {t('onboarding_value_description')}
+          </Text>
 
           <View style={styles.features}>
-            {features.map((feature, index) => (
-              <Reveal key={feature.label} delay={170 + index * 45} style={styles.featureRow}>
-                <Ionicons
-                  name={feature.icon}
-                  size={DesignSystem.iconSizes.sm}
-                  color={theme.colors.primary}
-                />
+            {features.map((feature) => (
+              <View key={feature.label} style={styles.featureRow}>
+                <View
+                  style={[styles.featureIcon, { backgroundColor: theme.colors.primaryContainer }]}
+                >
+                  <Ionicons
+                    name={feature.icon}
+                    size={DesignSystem.iconSizes.xs}
+                    color={theme.colors.primary}
+                  />
+                </View>
                 <Text style={[styles.featureText, { color: theme.colors.text }]}>
                   {feature.label}
                 </Text>
-              </Reveal>
+              </View>
             ))}
           </View>
         </View>
 
-        <Reveal delay={340}>
+        <View>
           <MotionPressable
             accessibilityRole="button"
             onPress={handleNext}
-            style={[styles.primaryButton, { borderColor: theme.colors.primary }]}
+            style={[styles.primaryButton, { backgroundColor: theme.colors.primary }]}
           >
-            <Text style={[styles.primaryButtonText, { color: theme.colors.primary }]}>
+            <Text style={[styles.primaryButtonText, { color: theme.colors.onPrimary }]}>
               {t('onboarding_setup')}
             </Text>
             <Ionicons
               name="arrow-forward"
               size={DesignSystem.iconSizes.sm}
-              color={theme.colors.primary}
+              color={theme.colors.onPrimary}
             />
           </MotionPressable>
           <Text style={[styles.footerHint, { color: theme.colors.textTertiary }]}>
             {t('onboarding_setup_time')}
           </Text>
-        </Reveal>
+        </View>
       </Reveal>
     );
   }
@@ -187,6 +188,28 @@ const OnboardingScreen: React.FC = () => {
             color={theme.colors.textSecondary}
           />
         </MotionPressable>
+        <View
+          accessibilityLabel={t('onboarding_step_progress', {
+            current: stepNumber[step],
+            total: 3,
+          })}
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: 3, now: stepNumber[step] }}
+          style={styles.progressTrack}
+        >
+          {[1, 2, 3].map((index) => (
+            <View
+              key={index}
+              style={[
+                styles.progressSegment,
+                {
+                  backgroundColor:
+                    index <= stepNumber[step] ? theme.colors.primary : theme.colors.divider,
+                },
+              ]}
+            />
+          ))}
+        </View>
         <Text style={[styles.progressText, { color: theme.colors.textTertiary }]}>
           {t('onboarding_step_progress', { current: stepNumber[step], total: 3 })}
         </Text>
@@ -274,8 +297,9 @@ const OnboardingScreen: React.FC = () => {
           </View>
 
           <View
-            style={styles.pinDots}
             accessibilityLabel={t('pin_digits_entered', { count: value.length })}
+            accessibilityLiveRegion="polite"
+            style={styles.pinDots}
           >
             {Array.from({ length: 6 }).map((_, index) => (
               <View
@@ -289,7 +313,11 @@ const OnboardingScreen: React.FC = () => {
                           ? theme.colors.error
                           : theme.colors.primary
                         : 'transparent',
-                    borderColor: hasMismatch ? theme.colors.error : theme.colors.border,
+                    borderColor: hasMismatch
+                      ? theme.colors.error
+                      : index < value.length
+                        ? theme.colors.primary
+                        : theme.colors.borderStrong,
                   },
                 ]}
               />
@@ -332,19 +360,18 @@ const OnboardingScreen: React.FC = () => {
         style={[
           styles.primaryButton,
           {
-            borderColor: canProceed ? theme.colors.primary : theme.colors.border,
-            backgroundColor: canProceed ? theme.colors.chipBackground : 'transparent',
+            backgroundColor: canProceed ? theme.colors.primary : theme.colors.backgroundMuted,
           },
         ]}
       >
         {isProcessing ? (
-          <ActivityIndicator color={theme.colors.primary} size="small" />
+          <ActivityIndicator color={theme.colors.onPrimary} size="small" />
         ) : (
           <>
             <Text
               style={[
                 styles.primaryButtonText,
-                { color: canProceed ? theme.colors.primary : theme.colors.textTertiary },
+                { color: canProceed ? theme.colors.onPrimary : theme.colors.textTertiary },
               ]}
             >
               {t(isConfirmation ? 'onboarding_create_vault' : 'continue')}
@@ -352,7 +379,7 @@ const OnboardingScreen: React.FC = () => {
             <Ionicons
               name={isConfirmation ? 'checkmark' : 'arrow-forward'}
               size={DesignSystem.iconSizes.sm}
-              color={canProceed ? theme.colors.primary : theme.colors.textTertiary}
+              color={canProceed ? theme.colors.onPrimary : theme.colors.textTertiary}
             />
           </>
         )}
@@ -413,23 +440,25 @@ function createStyles(theme: Theme) {
       justifyContent: 'center',
       paddingBottom: DesignSystem.spacing.xxl,
     },
-    lockMark: { alignItems: 'center', marginBottom: DesignSystem.spacing.xxl },
-    eyebrow: {
-      ...DesignSystem.text('micro'),
-      fontWeight: '700',
-      textAlign: 'center',
-      marginBottom: DesignSystem.spacing.m,
+    lockMark: {
+      width: 108,
+      height: 108,
+      borderRadius: DesignSystem.radii.xxl,
+      alignItems: 'center',
+      justifyContent: 'center',
+      alignSelf: 'center',
+      marginBottom: DesignSystem.spacing.xxl,
     },
     heroTitle: {
       ...DesignSystem.text('display'),
       textAlign: 'center',
-      maxWidth: 300,
+      maxWidth: 320,
       alignSelf: 'center',
     },
     heroDescription: {
       ...DesignSystem.text('body'),
       textAlign: 'center',
-      maxWidth: 310,
+      maxWidth: 330,
       alignSelf: 'center',
       marginTop: DesignSystem.spacing.l,
     },
@@ -442,11 +471,17 @@ function createStyles(theme: Theme) {
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: theme.colors.divider,
     },
-    featureText: { ...DesignSystem.text('labelSmall') },
+    featureIcon: {
+      width: 32,
+      height: 32,
+      borderRadius: DesignSystem.radii.small,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    featureText: { ...DesignSystem.text('bodySmall'), flex: 1 },
     primaryButton: {
       minHeight: DesignSystem.layout.touchTarget.comfortable,
-      borderWidth: 1,
-      borderRadius: DesignSystem.radii.small,
+      borderRadius: DesignSystem.radii.medium,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -455,7 +490,7 @@ function createStyles(theme: Theme) {
     },
     primaryButtonText: { ...DesignSystem.text('button') },
     footerHint: {
-      ...DesignSystem.text('micro'),
+      ...DesignSystem.text('caption'),
       textAlign: 'center',
       marginTop: DesignSystem.spacing.m,
     },
@@ -463,9 +498,20 @@ function createStyles(theme: Theme) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      gap: DesignSystem.spacing.m,
     },
     iconButton: { alignItems: 'center', justifyContent: 'center' },
-    progressText: { ...DesignSystem.text('micro') },
+    progressTrack: {
+      flex: 1,
+      flexDirection: 'row',
+      gap: DesignSystem.spacing.xs,
+    },
+    progressSegment: {
+      flex: 1,
+      height: 4,
+      borderRadius: DesignSystem.radii.pill,
+    },
+    progressText: { ...DesignSystem.text('caption'), fontVariant: ['tabular-nums'] },
     questionBlock: {
       alignItems: 'center',
       marginTop: DesignSystem.spacing.xxxl,
@@ -474,7 +520,7 @@ function createStyles(theme: Theme) {
     smallMark: {
       width: DesignSystem.layout.touchTarget.comfortable,
       height: DesignSystem.layout.touchTarget.comfortable,
-      borderRadius: DesignSystem.radii.pill,
+      borderRadius: DesignSystem.radii.medium,
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: DesignSystem.spacing.l,
@@ -492,13 +538,13 @@ function createStyles(theme: Theme) {
       width: '100%',
       minHeight: 52,
       borderWidth: 1,
-      borderRadius: DesignSystem.radii.small,
+      borderRadius: DesignSystem.radii.medium,
       paddingHorizontal: DesignSystem.spacing.m,
       ...DesignSystem.text('body'),
       textAlign: 'center',
     },
     inputHint: {
-      ...DesignSystem.text('micro'),
+      ...DesignSystem.text('caption'),
       textAlign: 'center',
       marginTop: DesignSystem.spacing.m,
     },
@@ -509,14 +555,14 @@ function createStyles(theme: Theme) {
       marginBottom: DesignSystem.spacing.xxl,
     },
     pinDot: {
-      width: 10,
-      height: 10,
+      width: 12,
+      height: 12,
       borderRadius: DesignSystem.radii.pill,
-      borderWidth: 1,
+      borderWidth: 1.5,
     },
     pinGuidance: {
       minHeight: DesignSystem.layout.touchTarget.minimum,
-      ...DesignSystem.text('micro'),
+      ...DesignSystem.text('caption'),
       textAlign: 'center',
       marginTop: DesignSystem.spacing.l,
       paddingHorizontal: DesignSystem.spacing.l,

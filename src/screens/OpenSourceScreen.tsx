@@ -100,7 +100,6 @@ const OpenSourceScreen: React.FC<OpenSourceScreenProps> = ({ navigation }) => {
           />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('open_source')}</Text>
-        <View style={{ width: layout.minTouchTarget }} />
       </View>
 
       <ScrollView
@@ -144,9 +143,19 @@ const OpenSourceScreen: React.FC<OpenSourceScreenProps> = ({ navigation }) => {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t('open_source_license_title')}</Text>
             {licenseText ? (
-              <Text selectable style={styles.licenseText}>
-                {licenseText}
-              </Text>
+              <View
+                style={[
+                  styles.licensePanel,
+                  {
+                    backgroundColor: theme.colors.backgroundElevated,
+                    borderColor: theme.colors.divider,
+                  },
+                ]}
+              >
+                <Text selectable style={styles.licenseText}>
+                  {licenseText}
+                </Text>
+              </View>
             ) : (
               <Text style={styles.paragraph}>
                 {hasLicenseLoadError
@@ -175,7 +184,6 @@ function createStyles(theme: Theme) {
     backButton: { alignItems: 'center', justifyContent: 'center' },
     headerTitle: {
       flex: 1,
-      textAlign: 'center',
       ...DesignSystem.text('titleLarge', theme.colors.text),
     },
     scrollView: { flex: 1, backgroundColor: theme.colors.background },
@@ -183,11 +191,22 @@ function createStyles(theme: Theme) {
     content: { paddingVertical: DesignSystem.spacing.l, gap: DesignSystem.spacing.xl },
     section: { gap: DesignSystem.spacing.m },
     title: { ...DesignSystem.text('headline', theme.colors.text) },
-    sectionTitle: { ...DesignSystem.text('title', theme.colors.primary) },
+    sectionTitle: {
+      ...DesignSystem.text('subtitle', theme.colors.text),
+      marginTop: DesignSystem.spacing.l,
+      paddingTop: DesignSystem.spacing.l,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: theme.colors.divider,
+    },
     paragraph: { ...DesignSystem.text('body', theme.colors.text) },
     link: {
       ...DesignSystem.text('body', theme.colors.primary),
       textDecorationLine: 'underline',
+    },
+    licensePanel: {
+      borderWidth: StyleSheet.hairlineWidth,
+      borderRadius: DesignSystem.radii.medium,
+      padding: DesignSystem.spacing.m,
     },
     licenseText: {
       ...DesignSystem.text('caption', theme.colors.text),

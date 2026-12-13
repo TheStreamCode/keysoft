@@ -6,7 +6,8 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
+import { StrengthMeter } from '../components/ui/strength-meter';
 import { Switch as UISwitch } from '../components/ui/switch';
 import { DesignSystem } from '../constants/designSystem';
 import { useAlert } from '../contexts/AlertContext';
@@ -136,6 +137,9 @@ const PasswordGeneratorScreen: React.FC = () => {
     return poolSize > 0 ? Math.round(passwordLength * Math.log2(poolSize)) : 0;
   }, [includeLowercase, includeNumbers, includeSymbols, includeUppercase, passwordLength]);
 
+  const strengthScore =
+    passwordStrength.label === t('excellent') ? 4 : passwordStrength.label === t('medium') ? 2 : 1;
+
   function handleUsePassword() {
     if (onSelect) {
       onSelect(password);
@@ -203,58 +207,71 @@ const PasswordGeneratorScreen: React.FC = () => {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <Reveal>
-            <View
-              style={[styles.passwordPanel, { backgroundColor: theme.colors.backgroundElevated }]}
+          <View
+            style={[
+              styles.passwordPanel,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
+            <Text selectable style={[styles.passwordText, { color: theme.colors.text }]}>
+              {password}
+            </Text>
+            <StrengthMeter
+              label={passwordStrength.label}
+              score={strengthScore}
+              style={styles.strengthMeter}
+            />
+            <Text style={[styles.strengthText, { color: theme.colors.textSecondary }]}>
+              {t('password_strength_entropy', {
+                strength: passwordStrength.label,
+                bits: entropyBits,
+              })}
+            </Text>
+          </View>
+
+          <View style={styles.actions}>
+            <MotionPressable
+              accessibilityRole="button"
+              onPress={generatePassword}
+              style={[
+                styles.actionButton,
+                { backgroundColor: theme.colors.primaryContainer, borderColor: 'transparent' },
+              ]}
             >
-              <Reveal key={password}>
-                <Text selectable style={[styles.passwordText, { color: theme.colors.primary }]}>
-                  {password}
-                </Text>
-              </Reveal>
-              <View style={[styles.strengthTrack, { backgroundColor: theme.colors.divider }]}>
-                <View style={[styles.strengthFill, { backgroundColor: theme.colors.primary }]} />
-              </View>
-              <Text style={[styles.strengthText, { color: theme.colors.textSecondary }]}>
-                {t('password_strength_entropy', {
-                  strength: passwordStrength.label,
-                  bits: entropyBits,
-                })}
+              <Ionicons
+                name="refresh"
+                size={DesignSystem.iconSizes.xs}
+                color={theme.colors.primary}
+              />
+              <Text style={[styles.actionText, { color: theme.colors.primary }]}>
+                {t('regenerate')}
               </Text>
-            </View>
+            </MotionPressable>
+            <MotionPressable
+              accessibilityRole="button"
+              onPress={() => void handleCopyToClipboard()}
+              style={[
+                styles.actionButton,
+                {
+                  backgroundColor: theme.colors.backgroundElevated,
+                  borderColor: theme.colors.divider,
+                },
+              ]}
+            >
+              <Ionicons
+                name="copy-outline"
+                size={DesignSystem.iconSizes.xs}
+                color={theme.colors.textSecondary}
+              />
+              <Text style={[styles.actionText, { color: theme.colors.text }]}>{t('copy')}</Text>
+            </MotionPressable>
+          </View>
 
-            <View style={styles.actions}>
-              <MotionPressable
-                accessibilityRole="button"
-                onPress={generatePassword}
-                style={[styles.actionButton, { borderColor: theme.colors.primary }]}
-              >
-                <Ionicons
-                  name="refresh"
-                  size={DesignSystem.iconSizes.xs}
-                  color={theme.colors.primary}
-                />
-                <Text style={[styles.actionText, { color: theme.colors.primary }]}>
-                  {t('regenerate')}
-                </Text>
-              </MotionPressable>
-              <MotionPressable
-                accessibilityRole="button"
-                onPress={() => void handleCopyToClipboard()}
-                style={[styles.actionButton, { borderColor: theme.colors.border }]}
-              >
-                <Ionicons
-                  name="copy-outline"
-                  size={DesignSystem.iconSizes.xs}
-                  color={theme.colors.textSecondary}
-                />
-                <Text style={[styles.actionText, { color: theme.colors.text }]}>{t('copy')}</Text>
-              </MotionPressable>
-            </View>
-          </Reveal>
-
-          <Reveal delay={70} style={styles.options}>
-            <Text style={[styles.sectionLabel, { color: theme.colors.textTertiary }]}>
+          <View style={styles.options}>
+            <Text style={[styles.sectionLabel, { color: theme.colors.textSecondary }]}>
               {t('options')}
             </Text>
             <View style={[styles.lengthBlock, { borderBottomColor: theme.colors.divider }]}>
@@ -268,6 +285,7 @@ const PasswordGeneratorScreen: React.FC = () => {
               </View>
               <Slider
                 accessibilityLabel={t('password_length')}
+                accessibilityValue={{ min: 8, max: 32, now: passwordLength }}
                 maximumTrackTintColor={theme.colors.border}
                 maximumValue={32}
                 minimumTrackTintColor={theme.colors.primary}
@@ -297,15 +315,15 @@ const PasswordGeneratorScreen: React.FC = () => {
               setExcludeSimilarCharacters,
               true,
             )}
-          </Reveal>
+          </View>
 
           {onSelect ? (
             <MotionPressable
               accessibilityRole="button"
               onPress={handleUsePassword}
-              style={[styles.useButton, { borderColor: theme.colors.primary }]}
+              style={[styles.useButton, { backgroundColor: theme.colors.primary }]}
             >
-              <Text style={[styles.useButtonText, { color: theme.colors.primary }]}>
+              <Text style={[styles.useButtonText, { color: theme.colors.onPrimary }]}>
                 {t('use_this_password')}
               </Text>
             </MotionPressable>
@@ -332,24 +350,26 @@ const styles = StyleSheet.create({
   title: {
     ...DesignSystem.text('headline'),
   },
-  scrollContent: { paddingBottom: DesignSystem.spacing.xl },
+  scrollContent: { paddingBottom: DesignSystem.spacing.xxl },
   passwordPanel: {
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.large,
+    borderWidth: StyleSheet.hairlineWidth,
     padding: DesignSystem.spacing.l,
-    minHeight: 108,
+    minHeight: 136,
     alignItems: 'center',
     justifyContent: 'center',
   },
   passwordText: {
-    ...DesignSystem.text('body'),
+    ...DesignSystem.text('title'),
     fontFamily: DesignSystem.fonts.secure,
+    letterSpacing: 0,
     textAlign: 'center',
   },
-  strengthTrack: { width: '100%', height: 2, marginTop: DesignSystem.spacing.l },
-  strengthFill: { width: '100%', height: 2 },
+  strengthMeter: { width: '100%', marginTop: DesignSystem.spacing.l },
   strengthText: {
-    ...DesignSystem.text('micro'),
+    ...DesignSystem.text('caption'),
     marginTop: DesignSystem.spacing.s,
+    fontVariant: ['tabular-nums'],
   },
   actions: {
     flexDirection: 'row',
@@ -360,21 +380,18 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: DesignSystem.layout.touchTarget.minimum,
     borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.medium,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: DesignSystem.spacing.s,
   },
   actionText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('label'),
   },
   options: { marginTop: DesignSystem.spacing.xl },
   sectionLabel: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '700',
-    textTransform: 'uppercase',
+    ...DesignSystem.text('labelSmall'),
     marginBottom: DesignSystem.spacing.xs,
   },
   lengthBlock: {
@@ -383,12 +400,12 @@ const styles = StyleSheet.create({
   },
   lengthHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   optionLabel: {
-    ...DesignSystem.text('labelSmall'),
+    ...DesignSystem.text('label'),
     flex: 1,
   },
   lengthValue: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('title'),
+    fontVariant: ['tabular-nums'],
   },
   slider: { width: '100%', height: 34, marginTop: DesignSystem.spacing.xs },
   sliderLabels: {
@@ -397,7 +414,8 @@ const styles = StyleSheet.create({
     marginTop: -DesignSystem.spacing.xs,
   },
   sliderLabel: {
-    ...DesignSystem.text('micro'),
+    ...DesignSystem.text('caption'),
+    fontVariant: ['tabular-nums'],
   },
   optionRow: {
     minHeight: DesignSystem.layout.listItemMinHeight,
@@ -406,15 +424,13 @@ const styles = StyleSheet.create({
   },
   useButton: {
     minHeight: DesignSystem.layout.touchTarget.comfortable,
-    borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.medium,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: DesignSystem.spacing.l,
   },
   useButtonText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('button'),
   },
 });
 

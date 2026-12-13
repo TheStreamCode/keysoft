@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createBottomTabNavigator, BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +7,7 @@ import { useTheme } from '../contexts/ThemeContext';
 import { useResponsiveLayout } from '../utils/responsive';
 import { useLanguage } from '../contexts/LanguageContext';
 import { DesignSystem } from '../constants/designSystem';
+import { LAYOUT } from '../constants/layout';
 import type { RootStackParamList } from './index';
 import { MotionPressable } from '../components/ui/motion';
 
@@ -64,7 +65,7 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, navigation }) => {
   const insets = useSafeAreaInsets();
   const layout = useResponsiveLayout();
 
-  // Define manual tabs - all 4 tabs are now real tab screens
+  // Four real destinations. Adding a password is a distinct action, not a tab.
   const tabs = [
     {
       name: 'Home',
@@ -137,13 +138,15 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, navigation }) => {
     }
   };
 
+  const isHomeTab = state.index === 0;
+
   return (
     <View
       style={[
         styles.tabBarContainer,
         {
           paddingBottom: Math.max(insets.bottom, DesignSystem.spacing.s),
-          backgroundColor: theme.colors.background,
+          backgroundColor: theme.colors.backgroundElevated,
           borderTopColor: theme.colors.divider,
         },
       ]}
@@ -152,51 +155,60 @@ const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, navigation }) => {
         style={[
           styles.tabBar,
           {
-            backgroundColor: theme.colors.background,
             maxWidth: Math.min(layout.maxContentWidth, 720),
           },
         ]}
       >
-        {tabs.map((tab, index) => {
+        {isHomeTab ? (
+          <MotionPressable
+            accessibilityLabel={t('add_password')}
+            accessibilityRole="button"
+            onPress={handleAdd}
+            style={[styles.fab, { backgroundColor: theme.colors.primary }, theme.shadows.medium]}
+          >
+            <Ionicons name="add" size={26} color={theme.colors.onPrimary} />
+          </MotionPressable>
+        ) : null}
+
+        {tabs.map((tab) => {
           const isFocused = state.index === tab.routeIndex;
           const iconName = isFocused ? tab.icon : tab.iconOutline;
 
           return (
-            <React.Fragment key={tab.name}>
-              {index === 2 ? (
-                <MotionPressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('add_password')}
-                  onPress={handleAdd}
-                  style={[styles.tabItem, styles.addSlot]}
-                >
-                  <View style={[styles.addButton, { borderColor: theme.colors.primary }]}>
-                    <Ionicons
-                      name="add"
-                      color={theme.colors.primary}
-                      size={DesignSystem.iconSizes.md}
-                    />
-                  </View>
-                </MotionPressable>
-              ) : null}
-              <MotionPressable
-                accessibilityRole="tab"
-                accessibilityState={{ selected: isFocused }}
-                accessibilityLabel={tab.label}
-                onPress={() => handleTabPress(tab)}
-                style={styles.tabItem}
-                hitSlop={4}
+            <MotionPressable
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isFocused }}
+              accessibilityLabel={tab.label}
+              key={tab.name}
+              onPress={() => handleTabPress(tab)}
+              style={styles.tabItem}
+              hitSlop={4}
+            >
+              <View
+                style={[
+                  styles.iconWrap,
+                  isFocused && { backgroundColor: theme.colors.primaryContainer },
+                ]}
               >
                 <Ionicons
                   name={iconName as any}
                   size={DesignSystem.iconSizes.md}
                   color={isFocused ? theme.colors.primary : theme.colors.textSecondary}
                 />
-                {isFocused ? (
-                  <View style={[styles.activeRule, { backgroundColor: theme.colors.primary }]} />
-                ) : null}
-              </MotionPressable>
-            </React.Fragment>
+              </View>
+              <Text
+                numberOfLines={1}
+                style={[
+                  styles.tabLabel,
+                  {
+                    color: isFocused ? theme.colors.primary : theme.colors.textSecondary,
+                  },
+                  isFocused && { fontFamily: DesignSystem.fonts.mainSemiBold },
+                ]}
+              >
+                {tab.label}
+              </Text>
+            </MotionPressable>
           );
         })}
       </View>
@@ -226,13 +238,16 @@ const styles = StyleSheet.create({
   tabBarContainer: {
     borderTopWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
+    overflow: 'visible',
   },
   tabBar: {
     flexDirection: 'row',
-    minHeight: 56,
+    minHeight: LAYOUT.tabBarHeight,
     width: '100%',
     paddingHorizontal: DesignSystem.spacing.s,
+    paddingTop: DesignSystem.spacing.xs,
     alignItems: 'center',
+    position: 'relative',
   },
   tabItem: {
     flex: 1,
@@ -240,26 +255,30 @@ const styles = StyleSheet.create({
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: DesignSystem.spacing.xs,
-    position: 'relative',
+    paddingVertical: DesignSystem.spacing.xxs,
+    gap: DesignSystem.spacing.xxs,
   },
-  addSlot: {
-    paddingTop: DesignSystem.spacing.xxs,
-  },
-  addButton: {
-    width: 40,
-    height: 40,
+  iconWrap: {
+    width: 44,
+    height: 28,
     borderRadius: DesignSystem.radii.pill,
-    justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
+    justifyContent: 'center',
   },
-  activeRule: {
+  tabLabel: {
+    ...DesignSystem.text('caption'),
+    textAlign: 'center',
+  },
+  fab: {
     position: 'absolute',
-    top: 0,
-    width: 24,
-    height: 2,
+    top: -(LAYOUT.fabSize + DesignSystem.spacing.l),
+    right: DesignSystem.spacing.s,
+    width: LAYOUT.fabSize,
+    height: LAYOUT.fabSize,
     borderRadius: DesignSystem.radii.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: DesignSystem.zIndex.floatingAction,
   },
 });
 

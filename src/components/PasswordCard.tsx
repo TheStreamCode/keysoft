@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { DesignSystem } from '../constants/designSystem';
+import { getCategoryColor } from '../constants/categories';
 import { Password } from '../models/Password';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -11,6 +12,7 @@ import ClipboardService from '../services/utils/clipboardService';
 import Logger from '../utils/logger';
 import { calculatePasswordStrength } from '../utils/passwordUtils';
 import { MotionPressable } from './ui/motion';
+import { StrengthMeter } from './ui/strength-meter';
 
 interface PasswordCardProps {
   password: Password;
@@ -32,12 +34,16 @@ const categoryIcons: Record<string, keyof typeof Ionicons.glyphMap> = {
   other: 'key-outline',
 };
 
-const PasswordCard = React.memo(({ password, onPress }: PasswordCardProps) => {
+const PasswordCard = React.memo(({ password, onPress, categoryColor }: PasswordCardProps) => {
   const { theme } = useTheme();
   const { t } = useLanguage();
   const { notify } = useAlert();
   const strength = useMemo(() => calculatePasswordStrength(password.password), [password.password]);
   const icon = categoryIcons[password.category || 'other'] || categoryIcons.other;
+  const accent =
+    categoryColor ||
+    (password.category ? getCategoryColor(password.category) : theme.colors.primary);
+  const strengthLabel = strength.label ? t(strength.label) : t('strength');
 
   const handleCopyToClipboard = useCallback(async () => {
     try {
@@ -63,8 +69,9 @@ const PasswordCard = React.memo(({ password, onPress }: PasswordCardProps) => {
         },
       ]}
     >
+      <View style={[styles.categoryRule, { backgroundColor: accent }]} />
       <MotionPressable
-        accessibilityLabel={`${password.title}, ${password.username}`}
+        accessibilityLabel={`${password.title}, ${password.username}, ${t('strength')} ${strengthLabel}`}
         accessibilityRole="button"
         onPress={() => onPress(password.id)}
         style={styles.cardMain}
@@ -74,10 +81,7 @@ const PasswordCard = React.memo(({ password, onPress }: PasswordCardProps) => {
         </View>
 
         <View style={styles.copy}>
-          <Text
-            numberOfLines={1}
-            style={[DesignSystem.text('label'), styles.title, { color: theme.colors.text }]}
-          >
+          <Text numberOfLines={1} style={[styles.title, { color: theme.colors.text }]}>
             {password.title}
           </Text>
           <Text
@@ -88,10 +92,7 @@ const PasswordCard = React.memo(({ password, onPress }: PasswordCardProps) => {
           </Text>
         </View>
 
-        <View
-          accessibilityLabel={strength.label ? t(strength.label) : t('strength')}
-          style={[styles.strengthDot, { backgroundColor: strength.color }]}
-        />
+        <StrengthMeter label={strengthLabel} score={strength.score} variant="signal" />
       </MotionPressable>
       <MotionPressable
         accessibilityLabel={t('copy_password_card')}
@@ -102,7 +103,7 @@ const PasswordCard = React.memo(({ password, onPress }: PasswordCardProps) => {
         <Ionicons
           name="copy-outline"
           size={DesignSystem.iconSizes.sm}
-          color={theme.colors.textTertiary}
+          color={theme.colors.textSecondary}
         />
       </MotionPressable>
     </View>
@@ -113,18 +114,22 @@ PasswordCard.displayName = 'PasswordCard';
 
 const styles = StyleSheet.create({
   card: {
-    minHeight: 72,
-    borderWidth: 1,
+    minHeight: 76,
+    borderWidth: StyleSheet.hairlineWidth,
     borderRadius: DesignSystem.radii.large,
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: DesignSystem.spacing.s,
     overflow: 'hidden',
   },
+  categoryRule: {
+    alignSelf: 'stretch',
+    width: 4,
+  },
   cardMain: {
     flex: 1,
     minWidth: 0,
-    minHeight: 72,
+    minHeight: 76,
     paddingLeft: DesignSystem.spacing.m,
     paddingVertical: DesignSystem.spacing.m,
     flexDirection: 'row',
@@ -139,16 +144,10 @@ const styles = StyleSheet.create({
     marginRight: DesignSystem.spacing.m,
   },
   copy: { flex: 1, minWidth: 0 },
-  title: { fontWeight: '600' },
-  strengthDot: {
-    width: 6,
-    height: 6,
-    borderRadius: DesignSystem.radii.pill,
-    marginHorizontal: DesignSystem.spacing.s,
-  },
+  title: { ...DesignSystem.text('label'), fontFamily: DesignSystem.fonts.mainSemiBold },
   copyButton: {
-    width: DesignSystem.layout.touchTarget.comfortable,
-    height: DesignSystem.layout.touchTarget.comfortable,
+    width: DesignSystem.layout.touchTarget.minimum,
+    height: DesignSystem.layout.touchTarget.minimum,
     borderRadius: DesignSystem.radii.medium,
     alignItems: 'center',
     justifyContent: 'center',

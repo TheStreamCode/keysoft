@@ -1,4 +1,5 @@
 import React from 'react';
+import { View, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider } from './src/contexts/ThemeContext';
@@ -8,10 +9,17 @@ import { LanguageProvider } from './src/contexts/LanguageContext';
 import Navigation from './src/navigation';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import { useWebScrollFix } from './src/utils/webScrollFix';
+import { useAppFonts } from './src/hooks/useAppFonts';
 
 export default function App() {
   // Apply the global web scroll fixes
   useWebScrollFix();
+  const areFontsReady = useAppFonts();
+  const isDarkScheme = useColorScheme() === 'dark';
+
+  if (!areFontsReady) {
+    return <View style={{ flex: 1, backgroundColor: isDarkScheme ? '#0E1117' : '#F3F4F7' }} />;
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

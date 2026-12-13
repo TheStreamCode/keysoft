@@ -59,6 +59,12 @@ export class WebScrollFix {
         -webkit-user-select: text;
         user-select: text;
       }
+
+      /* Token-driven keyboard focus ring; ThemeProvider sets the variable. */
+      :focus-visible {
+        outline: 2px solid var(--keysoft-focus-ring, #2456d6) !important;
+        outline-offset: 2px;
+      }
     `;
 
     document.head.appendChild(style);

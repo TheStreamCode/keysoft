@@ -40,7 +40,7 @@ import {
 } from '../hooks/settings/useNotificationSettings';
 import { useProfileForm } from '../hooks/settings/useProfileForm';
 import { useExportImport } from '../hooks/settings/useExportImport';
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
 import { ProfileAvatar } from '../components/ProfileAvatar';
 import { Dialog } from '../components/ui/dialog';
 
@@ -698,7 +698,7 @@ const SettingsScreen: React.FC = () => {
         contentContainerStyle={styles.compactScrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Reveal>
+        <View>
           <MotionPressable
             accessibilityLabel={t('edit_profile')}
             accessibilityRole="button"
@@ -715,7 +715,7 @@ const SettingsScreen: React.FC = () => {
               <Text style={[styles.compactProfileName, { color: theme.colors.text }]}>
                 {preferences?.username || t('user')}
               </Text>
-              <Text style={[styles.compactProfileMeta, { color: theme.colors.textTertiary }]}>
+              <Text style={[styles.compactProfileMeta, { color: theme.colors.textSecondary }]}>
                 {t('edit_profile')}
               </Text>
             </View>
@@ -723,13 +723,21 @@ const SettingsScreen: React.FC = () => {
               {t('edit')}
             </Text>
           </MotionPressable>
-        </Reveal>
+        </View>
 
-        <Reveal delay={35}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('security')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               leftIcon="key-outline"
               title={t('change_pin')}
@@ -767,7 +775,7 @@ const SettingsScreen: React.FC = () => {
               onPress={() => setShowAutoLockOptions(true)}
               rightIcon={
                 <View style={styles.compactValueRow}>
-                  <Text style={[styles.compactValue, { color: theme.colors.textTertiary }]}>
+                  <Text style={[styles.compactValue, { color: theme.colors.textSecondary }]}>
                     {getAutoLockTimeoutText()}
                   </Text>
                   <Ionicons
@@ -785,7 +793,7 @@ const SettingsScreen: React.FC = () => {
               onPress={() => setShowClipboardOptions(true)}
               rightIcon={
                 <View style={styles.compactValueRow}>
-                  <Text style={[styles.compactValue, { color: theme.colors.textTertiary }]}>
+                  <Text style={[styles.compactValue, { color: theme.colors.textSecondary }]}>
                     {preferences?.clipboardClearTimeout === 0
                       ? t('clipboard_never')
                       : preferences?.clipboardClearTimeout === 60
@@ -801,23 +809,30 @@ const SettingsScreen: React.FC = () => {
                   />
                 </View>
               }
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={70}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('general')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               leftIcon={themeMode === 'light' ? 'sunny-outline' : 'moon-outline'}
               title={t('theme')}
               onPress={() => setShowThemeOptions(true)}
               rightIcon={
                 <View style={styles.compactValueRow}>
-                  <Text style={[styles.compactValue, { color: theme.colors.textTertiary }]}>
+                  <Text style={[styles.compactValue, { color: theme.colors.textSecondary }]}>
                     {getThemeText()}
                   </Text>
                   <Ionicons
@@ -835,7 +850,7 @@ const SettingsScreen: React.FC = () => {
               onPress={() => setShowLanguageOptions(true)}
               rightIcon={
                 <View style={styles.compactValueRow}>
-                  <Text style={[styles.compactValue, { color: theme.colors.textTertiary }]}>
+                  <Text style={[styles.compactValue, { color: theme.colors.textSecondary }]}>
                     {language === 'system'
                       ? t('language_system')
                       : language === 'it'
@@ -861,19 +876,27 @@ const SettingsScreen: React.FC = () => {
                   value={securityRemindersEnabled}
                 />
               }
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={105}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('data')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               leftIcon="download-outline"
               title={t('export_data')}
+              description={t('settings_export_description')}
               onPress={handleExportPasswords}
               rightIcon="chevron-forward"
               style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
@@ -881,23 +904,31 @@ const SettingsScreen: React.FC = () => {
             <ListItem
               leftIcon="push-outline"
               title={t('import_data')}
+              description={t('settings_import_description')}
               onPress={handleImportPasswords}
               rightIcon="chevron-forward"
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={140}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('information')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               leftIcon="information-circle-outline"
               title={t('version')}
               rightIcon={
-                <Text style={[styles.compactValue, { color: theme.colors.textTertiary }]}>
+                <Text style={[styles.compactValue, { color: theme.colors.textSecondary }]}>
                   {Constants.expoConfig?.version || packageJson.version}
                 </Text>
               }
@@ -929,36 +960,52 @@ const SettingsScreen: React.FC = () => {
               title={t('open_source')}
               onPress={() => navigation.navigate('OpenSource')}
               rightIcon="chevron-forward"
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={175}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('contribution')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               iconColor={theme.colors.primary}
               leftIcon="heart-outline"
               title={t('sponsor_github')}
               onPress={handleSponsorPress}
               rightIcon="open-outline"
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={210}>
-          <Text style={[styles.compactSectionLabel, { color: theme.colors.textTertiary }]}>
+        <View>
+          <Text style={[styles.compactSectionLabel, { color: theme.colors.textSecondary }]}>
             {t('account')}
           </Text>
-          <View style={styles.compactGroup}>
+          <View
+            style={[
+              styles.compactGroup,
+              {
+                backgroundColor: theme.colors.backgroundElevated,
+                borderColor: theme.colors.divider,
+              },
+            ]}
+          >
             <ListItem
               iconColor={theme.colors.error}
               leftIcon="log-out-outline"
               title={t('logout')}
+              titleColor={theme.colors.error}
+              description={t('settings_logout_description')}
               onPress={handleLogout}
               rightIcon="chevron-forward"
               style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
@@ -967,12 +1014,13 @@ const SettingsScreen: React.FC = () => {
               iconColor={theme.colors.error}
               leftIcon="trash-outline"
               title={t('reset_app')}
+              titleColor={theme.colors.error}
+              description={t('settings_reset_description')}
               onPress={() => setShowResetModal(true)}
               rightIcon="chevron-forward"
-              style={[styles.compactRow, { borderBottomColor: theme.colors.divider }]}
             />
           </View>
-        </Reveal>
+        </View>
       </ScrollView>
 
       {/* Change PIN - BottomSheet */}
@@ -1488,28 +1536,34 @@ const styles = StyleSheet.create({
     paddingBottom: DesignSystem.spacing.xl,
   },
   compactProfile: {
-    minHeight: 66,
-    borderRadius: DesignSystem.radii.small,
+    minHeight: 72,
+    borderRadius: DesignSystem.radii.medium,
+    borderWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: DesignSystem.spacing.m,
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: DesignSystem.spacing.s,
+    marginBottom: DesignSystem.spacing.m,
   },
   compactProfileCopy: { flex: 1, minWidth: 0, marginLeft: DesignSystem.spacing.s },
-  compactProfileName: { ...DesignSystem.text('label'), fontWeight: '600' },
-  compactProfileMeta: { ...DesignSystem.text('micro'), marginTop: DesignSystem.spacing.xxs },
-  compactEditText: { ...DesignSystem.text('micro'), fontWeight: '600' },
-  compactSectionLabel: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    marginTop: DesignSystem.spacing.m,
-    marginBottom: DesignSystem.spacing.xxs,
+  compactProfileName: {
+    ...DesignSystem.text('label'),
+    fontFamily: DesignSystem.fonts.mainSemiBold,
   },
-  compactGroup: { overflow: 'hidden' },
+  compactProfileMeta: { ...DesignSystem.text('caption'), marginTop: DesignSystem.spacing.xxs },
+  compactEditText: { ...DesignSystem.text('labelSmall') },
+  compactSectionLabel: {
+    ...DesignSystem.text('labelSmall'),
+    marginTop: DesignSystem.spacing.l,
+    marginBottom: DesignSystem.spacing.s,
+  },
+  compactGroup: {
+    overflow: 'hidden',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: DesignSystem.radii.large,
+  },
   compactRow: { borderBottomWidth: StyleSheet.hairlineWidth },
   compactValueRow: { flexDirection: 'row', alignItems: 'center', gap: DesignSystem.spacing.xs },
-  compactValue: { ...DesignSystem.text('micro') },
+  compactValue: { ...DesignSystem.text('caption'), fontVariant: ['tabular-nums'] },
   profileInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',

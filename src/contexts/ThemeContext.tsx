@@ -10,7 +10,7 @@ import React, {
 import { DarkTheme, LightTheme, Theme } from '../constants/theme';
 import * as SystemUI from 'expo-system-ui';
 import { NavigationBar } from 'expo-navigation-bar';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 import { Storage } from '../services';
 import { ThemeMode } from '../models/User';
 import Logger from '../utils/logger';
@@ -66,7 +66,11 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     Promise.resolve(SystemUI.setBackgroundColorAsync(theme.colors.background)).catch((error) => {
       Logger.error("Errore durante l'aggiornamento dell'aspetto dell'app:", error);
     });
-  }, [theme.colors.background]);
+
+    if (Platform.OS === 'web' && typeof document !== 'undefined') {
+      document.documentElement.style.setProperty('--keysoft-focus-ring', theme.colors.focusRing);
+    }
+  }, [theme.colors.background, theme.colors.focusRing]);
 
   // Change the theme mode
   const setThemeMode = useCallback(async (mode: ThemeMode) => {

@@ -11,4 +11,16 @@ Unless noted otherwise, these direct dependencies are licensed under the MIT Lic
 
 TypeScript is licensed under Apache-2.0.
 
+## Fonts
+
+The app bundles IBM Plex Sans and IBM Plex Mono as local font assets:
+
+- `assets/fonts/IBMPlexSans-Regular.ttf`, `IBMPlexSans-Medium.ttf`,
+  `IBMPlexSans-SemiBold.ttf`, `IBMPlexSans-Bold.ttf`
+- `assets/fonts/IBMPlexMono-Regular.ttf`, `IBMPlexMono-Medium.ttf`
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex". Licensed under the
+SIL Open Font License, Version 1.1. The full license text ships with the app in
+`assets/fonts/IBMPlexSans-OFL.txt` and `assets/fonts/IBMPlexMono-OFL.txt`.
+
 The authoritative versions are recorded in `bun.lock`. Each dependency's own package metadata and distributed license text control if this summary differs from the dependency distribution.

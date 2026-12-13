@@ -30,18 +30,7 @@ const mockLanguageContext = {
 };
 
 const mockThemeContext = {
-  theme: {
-    colors: {
-      background: '#ffffff',
-      text: '#000000',
-      primary: '#007aff',
-      success: '#34c759',
-      error: '#ff3b30',
-      backgroundElevated: '#f0f0f0',
-      border: '#e0e0e0',
-      textSecondary: '#8e8e93',
-    },
-  },
+  theme: jest.requireActual('../../constants/theme').LightTheme,
   isDarkMode: false,
 };
 

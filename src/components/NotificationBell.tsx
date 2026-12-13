@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  toolText: { ...DesignSystem.text('labelSmall'), fontWeight: '600' },
+  toolText: { ...DesignSystem.text('labelSmall'), fontFamily: DesignSystem.fonts.mainSemiBold },
   empty: {
     alignItems: 'center',
     paddingHorizontal: DesignSystem.spacing.xl,
@@ -372,7 +372,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   notificationCopy: { flex: 1, minWidth: 0 },
-  notificationTitle: { ...DesignSystem.text('bodySmall'), fontWeight: '600' },
+  notificationTitle: {
+    ...DesignSystem.text('bodySmall'),
+    fontFamily: DesignSystem.fonts.mainSemiBold,
+  },
   notificationBody: {
     ...DesignSystem.text('caption'),
     marginTop: DesignSystem.spacing.xxs,

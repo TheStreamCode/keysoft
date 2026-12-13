@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   },
   dialog: {
     width: '100%',
-    borderRadius: DesignSystem.radii.large,
+    borderRadius: DesignSystem.radii.xl,
     borderWidth: 1,
     overflow: 'hidden',
   },
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   icon: {
     width: 48,
     height: 48,
-    borderRadius: DesignSystem.radii.large,
+    borderRadius: DesignSystem.radii.medium,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

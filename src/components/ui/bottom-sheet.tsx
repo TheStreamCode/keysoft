@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
   },
   emojiIcon: { fontSize: 20, lineHeight: 24 },
   flagImage: { width: 28, height: 28, borderRadius: DesignSystem.radii.xs },
-  optionLabel: { flex: 1, fontWeight: '500' },
+  optionLabel: { flex: 1, fontFamily: DesignSystem.fonts.mainMedium },
   optionRight: {
     flexDirection: 'row',
     alignItems: 'center',

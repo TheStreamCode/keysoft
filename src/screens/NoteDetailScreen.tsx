@@ -6,7 +6,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
+import { BottomSheet, BottomSheetOption } from '../components/ui/bottom-sheet';
 import { DesignSystem } from '../constants/designSystem';
 import { useAlert } from '../contexts/AlertContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -208,25 +209,38 @@ const NoteDetailScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
         >
           {mode === 'view' ? (
-            <Reveal>
-              {isPinned ? (
-                <View style={styles.pinnedRow}>
+            <View>
+              <View style={styles.metaRow}>
+                <View
+                  style={[
+                    styles.colorChip,
+                    {
+                      backgroundColor: theme.colors.backgroundElevated,
+                      borderColor: theme.colors.divider,
+                    },
+                  ]}
+                >
                   <View
                     style={[
-                      styles.noteDot,
+                      styles.colorSwatch,
                       { backgroundColor: colors[selectedColorName] || theme.colors.primary },
                     ]}
                   />
+                  <Text style={[styles.colorChipText, { color: theme.colors.textSecondary }]}>
+                    {t(`note_color_${selectedColorName}`)}
+                  </Text>
+                </View>
+                {isPinned ? (
                   <View
-                    style={[styles.pinnedBadge, { backgroundColor: theme.colors.chipBackground }]}
+                    style={[styles.pinnedBadge, { backgroundColor: theme.colors.primaryContainer }]}
                   >
-                    <Ionicons name="pin-outline" size={11} color={theme.colors.primary} />
+                    <Ionicons name="pin-outline" size={12} color={theme.colors.primary} />
                     <Text style={[styles.pinnedText, { color: theme.colors.primary }]}>
                       {t('pinned')}
                     </Text>
                   </View>
-                </View>
-              ) : null}
+                ) : null}
+              </View>
               <Text selectable style={[styles.noteTitle, { color: theme.colors.text }]}>
                 {title}
               </Text>
@@ -239,18 +253,21 @@ const NoteDetailScreen: React.FC = () => {
                   created: dateFormatter.format(createdAt),
                 })}
               </Text>
-            </Reveal>
+            </View>
           ) : (
-            <Reveal>
+            <View>
               <View style={styles.editControls}>
                 <MotionPressable
                   accessibilityRole="button"
+                  accessibilityState={{ selected: isPinned }}
                   onPress={() => setIsPinned((value) => !value)}
                   style={[
                     styles.editChip,
                     {
-                      backgroundColor: isPinned ? theme.colors.chipBackground : 'transparent',
-                      borderColor: isPinned ? theme.colors.primary : theme.colors.border,
+                      backgroundColor: isPinned
+                        ? theme.colors.primaryContainer
+                        : theme.colors.backgroundElevated,
+                      borderColor: isPinned ? theme.colors.primary : theme.colors.divider,
                       minHeight: layout.minTouchTarget,
                     },
                   ]}
@@ -270,54 +287,26 @@ const NoteDetailScreen: React.FC = () => {
                   </Text>
                 </MotionPressable>
                 <MotionPressable
+                  accessibilityLabel={t('select_color')}
                   accessibilityRole="button"
-                  onPress={() => setShowColorPicker((value) => !value)}
+                  onPress={() => setShowColorPicker(true)}
                   style={[
                     styles.editChip,
-                    { borderColor: theme.colors.border, minHeight: layout.minTouchTarget },
+                    {
+                      backgroundColor: theme.colors.backgroundElevated,
+                      borderColor: theme.colors.divider,
+                      minHeight: layout.minTouchTarget,
+                    },
                   ]}
                 >
                   <View
                     style={[styles.colorSwatch, { backgroundColor: colors[selectedColorName] }]}
                   />
                   <Text style={[styles.editChipText, { color: theme.colors.textSecondary }]}>
-                    {t('color')}
+                    {t(`note_color_${selectedColorName}`)}
                   </Text>
                 </MotionPressable>
               </View>
-
-              {showColorPicker ? (
-                <View
-                  style={[styles.colorPicker, { backgroundColor: theme.colors.backgroundElevated }]}
-                >
-                  {(Object.keys(colors) as NoteColorName[]).map((colorName) => (
-                    <MotionPressable
-                      accessibilityLabel={colorName}
-                      key={colorName}
-                      onPress={() => {
-                        setSelectedColorName(colorName);
-                        setShowColorPicker(false);
-                      }}
-                      style={[
-                        styles.colorOption,
-                        { backgroundColor: colors[colorName] },
-                        selectedColorName === colorName && {
-                          borderColor: theme.colors.primary,
-                          borderWidth: 2,
-                        },
-                      ]}
-                    >
-                      {selectedColorName === colorName ? (
-                        <Ionicons
-                          name="checkmark"
-                          size={DesignSystem.iconSizes.xs}
-                          color={theme.colors.primary}
-                        />
-                      ) : null}
-                    </MotionPressable>
-                  ))}
-                </View>
-              ) : null}
 
               <TextInput
                 autoFocus={mode === 'create'}
@@ -353,10 +342,30 @@ const NoteDetailScreen: React.FC = () => {
                 textAlignVertical="top"
                 value={content}
               />
-            </Reveal>
+            </View>
           )}
         </KeyboardAwareScrollView>
       </View>
+
+      <BottomSheet
+        visible={showColorPicker}
+        onClose={() => setShowColorPicker(false)}
+        title={t('select_color')}
+      >
+        {(Object.keys(colors) as NoteColorName[]).map((colorName) => (
+          <BottomSheetOption
+            icon="ellipse"
+            iconColor={colorName === 'default' ? theme.colors.primary : colors[colorName]}
+            key={colorName}
+            label={t(`note_color_${colorName}`)}
+            onPress={() => {
+              setSelectedColorName(colorName);
+              setShowColorPicker(false);
+            }}
+            selected={selectedColorName === colorName}
+          />
+        ))}
+      </BottomSheet>
     </SafeAreaView>
   );
 };
@@ -383,44 +392,50 @@ const styles = StyleSheet.create({
   },
   headerSave: {
     ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    fontFamily: DesignSystem.fonts.mainSemiBold,
   },
   scrollContent: {
     paddingBottom: DesignSystem.spacing.xxl,
   },
-  pinnedRow: {
+  metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: DesignSystem.spacing.s,
-    marginTop: DesignSystem.spacing.l,
+    marginTop: DesignSystem.spacing.m,
     marginBottom: DesignSystem.spacing.m,
   },
-  noteDot: {
-    width: 6,
-    height: 6,
-    borderRadius: DesignSystem.radii.pill,
-  },
-  pinnedBadge: {
+  colorChip: {
+    minHeight: 28,
     flexDirection: 'row',
     alignItems: 'center',
     gap: DesignSystem.spacing.xs,
     paddingHorizontal: DesignSystem.spacing.s,
-    paddingVertical: DesignSystem.spacing.xxs,
-    borderRadius: DesignSystem.radii.xs,
+    borderRadius: DesignSystem.radii.pill,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  colorChipText: {
+    ...DesignSystem.text('caption'),
+  },
+  pinnedBadge: {
+    minHeight: 28,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: DesignSystem.spacing.xs,
+    paddingHorizontal: DesignSystem.spacing.s,
+    borderRadius: DesignSystem.radii.pill,
   },
   pinnedText: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '600',
+    ...DesignSystem.text('caption'),
   },
   noteTitle: {
     ...DesignSystem.text('headline'),
     marginBottom: DesignSystem.spacing.l,
   },
   noteBody: {
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
   },
   noteDates: {
-    ...DesignSystem.text('micro'),
+    ...DesignSystem.text('caption'),
     marginTop: DesignSystem.spacing.xl,
   },
   editControls: {
@@ -431,49 +446,33 @@ const styles = StyleSheet.create({
   },
   editChip: {
     borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.pill,
     flexDirection: 'row',
     alignItems: 'center',
     gap: DesignSystem.spacing.s,
     paddingHorizontal: DesignSystem.spacing.m,
   },
   editChipText: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '600',
+    ...DesignSystem.text('labelSmall'),
   },
   colorSwatch: {
     width: 10,
     height: 10,
     borderRadius: DesignSystem.radii.pill,
   },
-  colorPicker: {
-    borderRadius: DesignSystem.radii.small,
-    padding: DesignSystem.spacing.m,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: DesignSystem.spacing.m,
-    marginBottom: DesignSystem.spacing.l,
-  },
-  colorOption: {
-    width: 34,
-    height: 34,
-    borderRadius: DesignSystem.radii.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   titleInput: {
     ...DesignSystem.text('subtitle'),
     minHeight: DesignSystem.layout.touchTarget.comfortable,
     borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.medium,
     paddingHorizontal: DesignSystem.spacing.m,
     marginBottom: DesignSystem.spacing.m,
   },
   bodyInput: {
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
     minHeight: 320,
     borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.medium,
     padding: DesignSystem.spacing.m,
   },
 });

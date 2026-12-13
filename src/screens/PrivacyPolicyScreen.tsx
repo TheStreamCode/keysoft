@@ -136,7 +136,6 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
           />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>{t('privacy_policy')}</Text>
-        <View style={{ width: layout.minTouchTarget }} />
       </View>
 
       <ScrollView
@@ -178,7 +177,11 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
               <Text style={styles.companyName}>Mikesoft</Text>
               <Text style={styles.companyDetail}>{t('privacy_controller_by')}</Text>
               <Text style={styles.companyDetail}>{t('privacy_vat')}</Text>
-              <TouchableOpacity onPress={handleEmailPress}>
+              <TouchableOpacity
+                accessibilityRole="link"
+                accessibilityLabel={SUPPORT_EMAIL}
+                onPress={handleEmailPress}
+              >
                 <Text style={styles.companyLink}>
                   {t('email_label')}
                   {SUPPORT_EMAIL}
@@ -514,11 +517,19 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
             </Text>
             <Text style={styles.paragraph}>{t('privacy_section19_text')}</Text>
             <View style={styles.contactInfo}>
-              <TouchableOpacity onPress={handleEmailPress}>
-                <Text style={styles.contactLink}>📧 {SUPPORT_EMAIL}</Text>
+              <TouchableOpacity
+                accessibilityRole="link"
+                accessibilityLabel={SUPPORT_EMAIL}
+                onPress={handleEmailPress}
+              >
+                <Text style={styles.contactLink}>{SUPPORT_EMAIL}</Text>
               </TouchableOpacity>
-              <TouchableOpacity onPress={handleWebsitePress}>
-                <Text style={styles.contactLink}>🌐 {WEBSITE_HOST}</Text>
+              <TouchableOpacity
+                accessibilityRole="link"
+                accessibilityLabel={WEBSITE_HOST}
+                onPress={handleWebsitePress}
+              >
+                <Text style={styles.contactLink}>{WEBSITE_HOST}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -564,7 +575,6 @@ function createStyles(theme: Theme) {
     },
     headerTitle: {
       flex: 1,
-      textAlign: 'center',
       ...DesignSystem.text('titleLarge', theme.colors.text),
     },
     scrollView: {
@@ -590,18 +600,22 @@ function createStyles(theme: Theme) {
       ...DesignSystem.text('label', theme.colors.textSecondary),
     },
     sectionTitle: {
-      ...DesignSystem.text('title', theme.colors.primary),
-      marginTop: DesignSystem.spacing.s,
+      ...DesignSystem.text('subtitle', theme.colors.text),
+      marginTop: DesignSystem.spacing.l,
+      paddingTop: DesignSystem.spacing.l,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: theme.colors.divider,
     },
     subSectionTitle: {
-      ...DesignSystem.text('subtitle', theme.colors.text),
+      ...DesignSystem.text('label', theme.colors.text),
+      fontFamily: DesignSystem.fonts.mainSemiBold,
       marginTop: DesignSystem.spacing.s,
     },
     paragraph: {
       ...DesignSystem.text('body', theme.colors.text),
     },
     bold: {
-      fontWeight: '700',
+      fontFamily: DesignSystem.fonts.mainBold,
     },
     bulletList: {
       gap: DesignSystem.spacing.s,

@@ -15,7 +15,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import NotificationBell from '../components/NotificationBell';
 import PasswordCard from '../components/PasswordCard';
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
+import { SkeletonList } from '../components/ui/skeleton';
 import { getAdaptiveCategories } from '../constants/categories';
 import { DesignSystem } from '../constants/designSystem';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -101,7 +102,12 @@ const HomeScreen: React.FC = () => {
     >
       <StatusBar style={isDarkMode ? 'light' : 'dark'} />
       <View style={styles.content}>
-        <Reveal style={styles.header}>
+        <View
+          style={[
+            styles.header,
+            { minHeight: layout.isShortLandscape ? layout.minTouchTarget : layout.headerHeight },
+          ]}
+        >
           <Text style={[styles.headerTitle, { color: theme.colors.text }]}>{t('tab_vault')}</Text>
           <View style={styles.headerActions}>
             <NotificationBell />
@@ -112,94 +118,97 @@ const HomeScreen: React.FC = () => {
               uri={userPreferences?.avatar}
             />
           </View>
-        </Reveal>
+        </View>
 
-        <Reveal delay={45}>
-          <View
-            style={[
-              styles.search,
-              {
-                backgroundColor: theme.colors.inputBackground,
-                borderColor: theme.colors.inputBorder,
-              },
-            ]}
-          >
-            <Ionicons
-              name="search-outline"
-              size={DesignSystem.iconSizes.xs}
-              color={theme.colors.textTertiary}
-            />
-            <TextInput
-              accessibilityLabel={t('search_passwords')}
-              accessibilityRole="search"
-              maxLength={50}
-              onChangeText={setSearchQuery}
-              placeholder={t('search_passwords_and_notes')}
-              placeholderTextColor={theme.colors.textTertiary}
-              style={[styles.searchInput, { color: theme.colors.text }]}
-              value={searchQuery}
-            />
-            {searchQuery ? (
-              <MotionPressable
-                accessibilityLabel={t('clear_search')}
-                accessibilityRole="button"
-                onPress={() => setSearchQuery('')}
-                style={styles.searchClear}
-              >
-                <Ionicons
-                  name="close-circle"
-                  size={DesignSystem.iconSizes.xs}
-                  color={theme.colors.textTertiary}
-                />
-              </MotionPressable>
-            ) : null}
-          </View>
-        </Reveal>
+        <View
+          style={[
+            styles.search,
+            {
+              backgroundColor: theme.colors.inputBackground,
+              borderColor: theme.colors.inputBorder,
+            },
+          ]}
+        >
+          <Ionicons
+            name="search-outline"
+            size={DesignSystem.iconSizes.sm}
+            color={theme.colors.textTertiary}
+          />
+          <TextInput
+            accessibilityLabel={t('search_passwords')}
+            accessibilityRole="search"
+            maxLength={50}
+            onChangeText={setSearchQuery}
+            placeholder={t('search_passwords_and_notes')}
+            placeholderTextColor={theme.colors.textTertiary}
+            style={[styles.searchInput, { color: theme.colors.text }]}
+            value={searchQuery}
+          />
+          {searchQuery ? (
+            <MotionPressable
+              accessibilityLabel={t('clear_search')}
+              accessibilityRole="button"
+              onPress={() => setSearchQuery('')}
+              style={styles.searchClear}
+            >
+              <Ionicons
+                name="close-circle"
+                size={DesignSystem.iconSizes.sm}
+                color={theme.colors.textTertiary}
+              />
+            </MotionPressable>
+          ) : null}
+        </View>
 
-        <Reveal delay={90}>
-          <MotionPressable
-            accessibilityLabel={t('vault_health_title')}
-            accessibilityRole="button"
-            onPress={() => navigate('VaultHealth')}
-            style={[
-              styles.healthStrip,
-              {
-                backgroundColor: theme.colors.backgroundElevated,
-                borderColor: theme.colors.border,
-              },
-            ]}
-          >
+        <MotionPressable
+          accessibilityLabel={t('vault_health_title')}
+          accessibilityRole="button"
+          onPress={() => navigate('VaultHealth')}
+          style={[
+            styles.healthStrip,
+            {
+              backgroundColor: theme.colors.backgroundElevated,
+              borderColor: theme.colors.divider,
+            },
+          ]}
+        >
+          <View style={[styles.healthIcon, { backgroundColor: theme.colors.primaryContainer }]}>
             <Ionicons
               name="shield-checkmark-outline"
               size={DesignSystem.iconSizes.sm}
               color={theme.colors.primary}
             />
-            <View style={styles.healthCopy}>
-              <Text style={[styles.healthTitle, { color: theme.colors.text }]}>
-                {t('vault_health_title')}
-              </Text>
-              <Text
-                numberOfLines={1}
-                style={[styles.healthBody, { color: theme.colors.textSecondary }]}
-              >
-                {t('vault_health_local_only')}
-              </Text>
-            </View>
-            <Ionicons
-              name="chevron-forward"
-              size={DesignSystem.iconSizes.xs}
-              color={theme.colors.textTertiary}
-            />
-          </MotionPressable>
-        </Reveal>
+          </View>
+          <View style={styles.healthCopy}>
+            <Text style={[styles.healthTitle, { color: theme.colors.text }]}>
+              {t('vault_health_title')}
+            </Text>
+            <Text
+              numberOfLines={1}
+              style={[styles.healthBody, { color: theme.colors.textSecondary }]}
+            >
+              {t('vault_health_local_only')}
+            </Text>
+          </View>
+          <Ionicons
+            name="chevron-forward"
+            size={DesignSystem.iconSizes.xs}
+            color={theme.colors.textTertiary}
+          />
+        </MotionPressable>
 
         {hasUiError ? (
-          <View style={[styles.errorBanner, { backgroundColor: `${theme.colors.error}18` }]}>
+          <View
+            accessibilityLiveRegion="polite"
+            accessibilityRole="alert"
+            style={[styles.errorBanner, { backgroundColor: theme.colors.errorSoft }]}
+          >
             <Text style={[styles.errorText, { color: theme.colors.error }]}>
               {t('refresh_error')}
             </Text>
             <MotionPressable
               accessibilityLabel={t('refresh')}
+              accessibilityRole="button"
               onPress={handleRefresh}
               style={styles.retryButton}
             >
@@ -232,9 +241,9 @@ const HomeScreen: React.FC = () => {
                   styles.category,
                   {
                     backgroundColor: isSelected
-                      ? theme.colors.chipBackground
+                      ? theme.colors.primaryContainer
                       : theme.colors.backgroundElevated,
-                    borderColor: isSelected ? theme.colors.primary : theme.colors.border,
+                    borderColor: isSelected ? theme.colors.primary : theme.colors.divider,
                   },
                 ]}
               >
@@ -263,7 +272,7 @@ const HomeScreen: React.FC = () => {
         </ScrollView>
 
         <View style={styles.listHeading}>
-          <Text style={[styles.listLabel, { color: theme.colors.textTertiary }]}>
+          <Text style={[styles.listLabel, { color: theme.colors.textSecondary }]}>
             {searchQuery
               ? t('search_results_count', { count: displayedCount })
               : t('vault_items_count', { count: displayedCount })}
@@ -271,14 +280,14 @@ const HomeScreen: React.FC = () => {
         </View>
 
         {isLoading ? (
-          <View style={styles.centerState}>
-            <ActivityIndicator color={theme.colors.primary} size="large" />
+          <View style={styles.loadingState}>
+            <SkeletonList count={5} />
           </View>
         ) : passwords.length === 0 ? (
           <View style={styles.centerState}>
-            <View style={[styles.emptyIcon, { backgroundColor: theme.colors.chipBackground }]}>
+            <View style={[styles.emptyIcon, { backgroundColor: theme.colors.primaryContainer }]}>
               <Ionicons
-                name="key-outline"
+                name={searchQuery ? 'search-outline' : 'key-outline'}
                 size={DesignSystem.iconSizes.lg}
                 color={theme.colors.primary}
               />
@@ -289,6 +298,32 @@ const HomeScreen: React.FC = () => {
             <Text style={[styles.emptyBody, { color: theme.colors.textSecondary }]}>
               {t('vault_empty_hint')}
             </Text>
+            {searchQuery ? (
+              <MotionPressable
+                accessibilityRole="button"
+                onPress={() => setSearchQuery('')}
+                style={[styles.emptyButton, { borderColor: theme.colors.border }]}
+              >
+                <Text style={[styles.emptyButtonText, { color: theme.colors.text }]}>
+                  {t('clear_search')}
+                </Text>
+              </MotionPressable>
+            ) : (
+              <MotionPressable
+                accessibilityRole="button"
+                onPress={() => navigate('PasswordDetail', { mode: 'create' })}
+                style={[styles.emptyButton, { backgroundColor: theme.colors.primary }]}
+              >
+                <Ionicons
+                  name="add"
+                  size={DesignSystem.iconSizes.sm}
+                  color={theme.colors.onPrimary}
+                />
+                <Text style={[styles.emptyButtonText, { color: theme.colors.onPrimary }]}>
+                  {t('add_password')}
+                </Text>
+              </MotionPressable>
+            )}
           </View>
         ) : (
           <FlatList
@@ -330,11 +365,12 @@ const styles = StyleSheet.create({
   safeArea: { flex: 1 },
   content: { flex: 1 },
   header: {
-    minHeight: 56,
+    minHeight: DesignSystem.layout.touchTarget.large,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: DesignSystem.spacing.s,
+    paddingVertical: DesignSystem.spacing.s,
   },
   headerTitle: { ...DesignSystem.text('titleLarge'), flexShrink: 1 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: DesignSystem.spacing.s },
@@ -348,7 +384,7 @@ const styles = StyleSheet.create({
     marginBottom: DesignSystem.spacing.s,
   },
   searchInput: {
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
     flex: 1,
     minHeight: DesignSystem.layout.touchTarget.comfortable,
     paddingHorizontal: DesignSystem.spacing.s,
@@ -361,7 +397,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   healthStrip: {
-    minHeight: 68,
+    minHeight: 64,
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: DesignSystem.radii.medium,
     paddingHorizontal: DesignSystem.spacing.m,
@@ -369,8 +405,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     overflow: 'visible',
   },
-  healthCopy: { flex: 1, marginHorizontal: DesignSystem.spacing.s },
-  healthTitle: { ...DesignSystem.text('labelSmall'), fontWeight: '600' },
+  healthIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: DesignSystem.radii.small,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  healthCopy: { flex: 1, marginHorizontal: DesignSystem.spacing.m },
+  healthTitle: {
+    ...DesignSystem.text('labelSmall'),
+    fontFamily: DesignSystem.fonts.mainSemiBold,
+  },
   healthBody: { ...DesignSystem.text('caption'), marginTop: DesignSystem.spacing.xxs },
   errorBanner: {
     minHeight: DesignSystem.layout.touchTarget.comfortable,
@@ -394,9 +440,9 @@ const styles = StyleSheet.create({
     paddingRight: DesignSystem.spacing.s,
   },
   category: {
-    minHeight: 40,
+    minHeight: DesignSystem.layout.touchTarget.minimum,
     borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    borderRadius: DesignSystem.radii.pill,
     paddingHorizontal: DesignSystem.spacing.m,
     flexDirection: 'row',
     alignItems: 'center',
@@ -404,9 +450,9 @@ const styles = StyleSheet.create({
     gap: DesignSystem.spacing.s,
   },
   categoryIcon: {
-    width: 22,
-    height: 22,
-    borderRadius: DesignSystem.radii.xs,
+    width: 24,
+    height: 24,
+    borderRadius: DesignSystem.radii.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -417,26 +463,30 @@ const styles = StyleSheet.create({
     paddingHorizontal: DesignSystem.spacing.xxs,
   },
   listLabel: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '700',
-    letterSpacing: 1.1,
-    textTransform: 'uppercase',
+    ...DesignSystem.text('labelSmall'),
+    fontVariant: ['tabular-nums'],
   },
   list: { flex: 1 },
-  listContent: { paddingBottom: DesignSystem.spacing.m },
+  listContent: {
+    paddingBottom: DesignSystem.spacing.huge + DesignSystem.spacing.xxl,
+  },
   columnWrapper: {},
   gridItem: { flex: 1 },
+  loadingState: {
+    flex: 1,
+    paddingHorizontal: DesignSystem.spacing.xxs,
+  },
   centerState: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: DesignSystem.spacing.xxl,
-    paddingBottom: DesignSystem.spacing.huge,
+    paddingBottom: DesignSystem.spacing.huge + DesignSystem.spacing.xxl,
   },
   emptyIcon: {
     width: 56,
     height: 56,
-    borderRadius: DesignSystem.radii.xxl,
+    borderRadius: DesignSystem.radii.large,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: DesignSystem.spacing.l,
@@ -446,6 +496,21 @@ const styles = StyleSheet.create({
     ...DesignSystem.text('bodySmall'),
     textAlign: 'center',
     marginTop: DesignSystem.spacing.s,
+  },
+  emptyButton: {
+    minHeight: DesignSystem.layout.touchTarget.comfortable,
+    borderRadius: DesignSystem.radii.medium,
+    paddingHorizontal: DesignSystem.spacing.xl,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: DesignSystem.spacing.s,
+    borderWidth: 1,
+    borderColor: 'transparent',
+    marginTop: DesignSystem.spacing.xl,
+  },
+  emptyButtonText: {
+    ...DesignSystem.text('button'),
   },
   loadingMore: { height: 56, alignItems: 'center', justifyContent: 'center' },
 });

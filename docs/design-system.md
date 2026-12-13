@@ -1,7 +1,7 @@
 # Design System
 
-Keysoft uses a mobile-first design system ("Nocturne v2") for the Android app. It
-defines the visual language, the type and spacing scales, the responsive window
+Keysoft uses a mobile-first design system ("Nocturne Sharpened") for the Android app.
+It defines the visual language, the type and spacing scales, the responsive window
 classes and the rules that keep screens consistent across phones, foldables,
 split view, tablets and the development web target.
 
@@ -10,18 +10,20 @@ primitives instead of hard-coded sizes, colors or per-screen breakpoints.
 
 ## Files
 
-| File                               | Responsibility                                                        |
-| ---------------------------------- | --------------------------------------------------------------------- |
-| `src/constants/layout.ts`          | Window size classes, gutters, content widths, touch targets.          |
-| `src/constants/theme.ts`           | Semantic light/dark themes, type scale, spacing, radii, elevation.     |
-| `src/constants/designSystem.ts`    | Consumer-facing token bundle and the `DesignSystem.text()` helper.     |
-| `src/utils/responsive.ts`          | `resolveLayout()` and `useResponsiveLayout()` for responsive screens.  |
-| `src/components/ScreenWrapper.tsx` | Owns the horizontal gutter, centered content width and lateral insets. |
-| `src/components/ui/*`              | Shared Dialog, BottomSheet, Toast, ListItem, keypad and motion rules.  |
+| File                               | Responsibility                                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/constants/layout.ts`          | Window size classes, gutters, content widths, touch targets.                                    |
+| `src/constants/theme.ts`           | Semantic light/dark themes, type scale, spacing, radii, elevation.                              |
+| `src/constants/fonts.ts`           | Bundled IBM Plex families, weights and asset map.                                               |
+| `src/constants/designSystem.ts`    | Consumer-facing token bundle and the `DesignSystem.text()` helper.                              |
+| `src/hooks/useAppFonts.ts`         | Loads the bundled families before first render.                                                 |
+| `src/utils/responsive.ts`          | `resolveLayout()` and `useResponsiveLayout()` for responsive screens.                           |
+| `src/components/ScreenWrapper.tsx` | Owns the horizontal gutter, centered content width and lateral insets.                          |
+| `src/components/ui/*`              | Shared Dialog, BottomSheet, Toast, ListItem, keypad, strength meter, skeleton and motion rules. |
 
 ## Principles
 
-1. **Content first.** Calm neutral surfaces, one blue accent and generous
+1. **Content first.** Calm neutral surfaces, one cobalt accent and generous
    spacing; no decorative layers that compete with credentials or PIN entry.
 2. **Mobile-first, adaptive.** Layouts scale by window size class, not by
    device brand. Touch, typography and spacing stay comfortable on compact
@@ -29,15 +31,19 @@ primitives instead of hard-coded sizes, colors or per-screen breakpoints.
 3. **Semantic tokens.** A screen asks for `textSecondary` or `error`, never for
    a literal hex value. Both themes keep the same token names.
 4. **Accessible by default.** Interactive targets are at least 44pt (48pt for
-   primary controls), text pairs meet WCAG AA contrast and motion honors the
-   reduced-motion preference.
+   primary controls), text pairs meet WCAG AA contrast, state is never conveyed
+   by color alone, and motion honors the reduced-motion preference.
 5. **One primitive per job.** Dialogs, bottom sheets and toasts come from
    `src/components/ui`; screens do not build parallel modal implementations.
+6. **Quiet precision.** Hairlines and tonal surfaces separate content; shadows
+   are reserved for dialogs, sheets and the add action. Sentence case replaces
+   decorative uppercase overlines.
 
 ## Colors
 
-`theme.colors` exposes semantic roles in both light and dark mode. The palette
-is validated by unit tests (`src/__tests__/design-system`):
+`theme.colors` exposes semantic roles in both light and dark mode. The palette is
+cobalt on porcelain (light) or ink (dark), validated by unit tests
+(`src/__tests__/design-system`):
 
 - Text: `text`, `textSecondary`, `textTertiary` (all ≥ 4.5:1 on the app
   background), `textDisabled` and `textLight`/`textDark` for fixed surfaces.
@@ -54,9 +60,24 @@ is validated by unit tests (`src/__tests__/design-system`):
 - Lines and controls: `border`, `borderStrong`, `divider`, `inputBackground`,
   `inputBorder`, `inputText`, `chip*`, `switch*`, `focusRing`.
 
+Core values:
+
+| Role            | Light     | Dark      |
+| --------------- | --------- | --------- |
+| `background`    | `#F3F4F7` | `#0E1117` |
+| `card`/elevated | `#FFFFFF` | `#161A22` |
+| `primary`       | `#2456D6` | `#7FA3FF` |
+| `onPrimary`     | `#FFFFFF` | `#0A1020` |
+| `text`          | `#141821` | `#ECEEF3` |
+| `textSecondary` | `#565E6C` | `#A6ADBA` |
+| `textTertiary`  | `#646C7A` | `#8B93A1` |
+| `border`        | `#D8DDE6` | `#2E3541` |
+| `divider`       | `#E3E7ED` | `#262D38` |
+
 Do not add literal colors in screens. Domain palettes (category colors, note
-colors, password-strength colors) are data, not UI chrome, and stay in their
-constants modules.
+colors, password-strength levels) are data, not UI chrome, and stay in their
+constants modules. Strength colors are mapped back to `success`/`info`/
+`warning`/`error` tokens before rendering.
 
 ## Typography
 
@@ -64,37 +85,46 @@ constants modules.
 It is the only supported way to consume the type scale; the raw token stores
 `size`/`weight` and must not be spread into styles.
 
-| Variant      | Size / line height | Weight | Typical use                          |
-| ------------ | ------------------ | ------ | ------------------------------------ |
-| `display`    | 32 / 40            | 700    | Empty states and hero numbers.       |
-| `headline`   | 26 / 32            | 600    | Auth welcome, large section titles.  |
-| `titleLarge` | 22 / 28            | 600    | Screen headers.                      |
-| `title`      | 20 / 28            | 600    | Dialog and sheet titles.             |
-| `subtitle`   | 18 / 24            | 600    | Card headings, empty-state title.    |
-| `body`       | 16 / 24            | 400    | Long-form body text.                 |
-| `bodySmall`  | 14 / 20            | 400    | Dense lists and secondary content.   |
-| `label`      | 14 / 20            | 500    | Form labels, list titles.            |
-| `labelSmall` | 12 / 16            | 500    | Chips and compact metadata labels.   |
-| `caption`    | 12 / 16            | 400    | Helper text, timestamps.             |
-| `micro`      | 11 / 14            | 500    | Uppercase overlines and legal meta.  |
-| `button`     | 15 / 20            | 600    | Primary/secondary button labels.     |
+The UI family is **IBM Plex Sans** (400/500/600/700) and the secret family is
+**IBM Plex Mono** (400/500). Both are bundled locally and loaded with
+`expo-font` before the first screen renders; each weight is registered as its
+own family so Android does not synthesize bold. `textStyle` maps the token
+weight to that family and does not emit `fontWeight`. `DesignSystem.fonts.main`
+is the regular UI family, `DesignSystem.fonts.secure` is IBM Plex Mono, and
+`DesignSystem.fonts.fallback` documents the platform fallback.
 
-`DesignSystem.fonts.secure` stays available for secret/password rendering and
-`DesignSystem.fonts.main` is the system UI family.
+| Variant      | Size / line height | Weight | Typical use                         |
+| ------------ | ------------------ | ------ | ----------------------------------- |
+| `display`    | 34 / 42            | 700    | Empty states and hero numbers.      |
+| `headline`   | 26 / 32            | 600    | Auth welcome, large section titles. |
+| `titleLarge` | 22 / 28            | 600    | Screen headers.                     |
+| `title`      | 20 / 28            | 600    | Dialog and sheet titles.            |
+| `subtitle`   | 18 / 24            | 600    | Card headings, empty-state title.   |
+| `body`       | 16 / 24            | 400    | Long-form body text.                |
+| `bodySmall`  | 14 / 20            | 400    | Dense lists and secondary content.  |
+| `label`      | 14 / 20            | 500    | Form labels, list titles.           |
+| `labelSmall` | 12 / 16            | 500    | Chips and compact metadata labels.  |
+| `caption`    | 12 / 16            | 400    | Helper text, timestamps.            |
+| `micro`      | 11 / 14            | 500    | Legal/meta only; never an overline. |
+| `button`     | 15 / 20            | 600    | Primary/secondary button labels.    |
+
+Do not apply `textTransform: 'uppercase'` to labels or overlines. Use sentence
+case from the dictionaries and the `labelSmall`/`caption` variants.
 
 ## Spacing, Radii, Elevation, Motion
 
 - **Spacing** is a 4pt grid: `xxs 2`, `xs 4`, `s 8`, `m 12`, `l 16`, `xl 24`,
   `xxl 32`, `xxxl 48`, `huge 64`. Use `none` for explicit zero.
 - **Radii**: `xs 6`, `small 8`, `medium 12`, `large 16`, `xl 20`, `xxl 28`,
-  `pill 999`. Cards use `large`, sheets use `xxl` on the top edge, controls use
-  `medium`.
+  `pill 999`. Cards use `medium`/`large`, inputs use `medium`, dialogs use `xl`,
+  sheets use `xxl` on the top edge, controls use `medium`.
 - **Elevation**: `theme.shadows.small|medium|large` (plus the `elevation`
-  alias) for cards, sheets and dialogs. Prefer borders and tonal surfaces over
-  heavy shadows.
+  alias). Shadows are reserved for dialogs, sheets, toasts and the add action;
+  ordinary cards use a hairline border and a tonal surface.
 - **Motion**: `DesignSystem.motion.durations` (`fastest 80` … `long 320`) and
   `DesignSystem.motion.easing`. All entering/exiting motion must be skipped or
-  reduced when `usePrefersReducedMotion()` is true.
+  reduced when `usePrefersReducedMotion()` is true. Content screens do not add
+  per-section fade-ups; keep entering motion for onboarding, dialogs and sheets.
 
 ## Layout And Responsiveness
 
@@ -147,19 +177,30 @@ code uses the resolved layout fields.
   (`DesignSystem.layout.touchTarget`). Icon-only controls always carry an
   `accessibilityLabel` and an `accessibilityRole`.
 - `Dialog` is the only confirmation/blocking-loading surface; it is responsive
-  (420–600 wide by class), uses `onPrimary` text and 48pt actions. Its header is
-  stacked: icon above the title, with title and description centered and
-  wrapping the full dialog width; the close control is a 48pt button pinned to
-  the top-right corner.
+  (420–600 wide by class), uses `onPrimary` text and 48pt actions, and a 20pt
+  radius. Its header is stacked: icon above the title, with title and description
+  centered and wrapping the full dialog width; the close control is a 48pt button
+  pinned to the top-right corner.
 - `BottomSheet` is the only selection/contextual surface; it centers at 560–680
-  width on larger windows and uses a modal `accessibilityViewIsModal` layer.
-  Close a sheet before opening a dialog (no competing native modals).
+  width on larger windows, uses a 28pt top radius and a modal
+  `accessibilityViewIsModal` layer. Close a sheet before opening a dialog (no
+  competing native modals).
 - `Toast` is for transient success/info feedback; it never blocks and stays
   pointer-transparent through `style.pointerEvents`.
 - `ListItem` is a 56pt row; `card` variant uses the `large` radius and the
-  elevated surface.
-- `PasswordCard` is a 72pt tile with a 48pt clipboard action and a strength
-  dot; grids keep `gridGap` spacing.
+  elevated surface. Settings groups rows inside a hairline card and omits the
+  separator on the last row.
+- `PasswordCard` is a 76pt tile with a 4pt category accent rule, a 48pt clipboard
+  action and the `StrengthMeter` signal variant.
+- `StrengthMeter` renders four segments. `signal` (cards) uses ascending bars so
+  the filled count communicates strength without color; `bar` (detail and
+  generator) adds a translated label. Screens pass token colors, never the raw
+  strength palette.
+- `SkeletonBlock`/`SkeletonRow`/`SkeletonList` are the loading placeholders. They
+  are hidden from assistive technology and stop pulsing under reduced motion.
+- The tab bar has four labelled destinations and a separate filled add action
+  above the bar on Vault. Lists reserve bottom padding for the bar and action.
+- Category chips are 44pt pills with an `accessibilityState.selected` flag.
 - Use the shared `src/components/ui/switch` wrapper instead of importing
   React Native's `Switch` directly: it applies the theme track/thumb colors and
   the web `activeThumbColor` override consistently.
@@ -170,20 +211,26 @@ code uses the resolved layout fields.
 
 - Text contrast target: 4.5:1 for normal text, 3:1 for large text and icons.
   The color tokens are unit-tested against these targets.
+- State is never conveyed by color alone: strength uses segment count plus a
+  label, note color uses a tint plus a named option, selected chips/tabs expose
+  `accessibilityState.selected`.
+- Errors use `accessibilityRole="alert"`/`accessibilityLiveRegion` and a reserved
+  slot so they do not overlap the PIN dots.
 - Do not hard-code `fontSize`; the type scale plus platform font scaling keeps
   Dynamic Type usable. Dense chrome may cap scaling with
   `maxFontSizeMultiplier` from `DesignSystem.accessibility`.
 - All motion must respect reduced motion. Animations use opacity/transform only.
-- Selection, disabled and pressed states must be exposed through
-  `accessibilityState`.
 - Verify layouts at compact phone, short landscape, medium split view and
   expanded/tablet widths, in light and dark mode.
 
 ## Testing
 
 - `src/__tests__/design-system/DesignSystem.test.ts` checks token completeness,
-  spacing/radius scales, contrast ratios, type scale and layout metrics.
+  spacing/radius scales, contrast ratios, type scale, font-family mapping and
+  layout metrics.
 - `src/__tests__/design-system/ResponsiveLayout.test.ts` checks
   `resolveLayout()` for every window class, landscape variants and text scale.
+- `src/__tests__/i18n/Translations.test.ts` keeps IT/EN keys, placeholders and
+  referenced keys aligned.
 - `src/__tests__/compatibility/Responsive.test.tsx` keeps the legacy helper
   behavior covered.

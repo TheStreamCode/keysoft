@@ -4,6 +4,31 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+### UI/UX
+
+- Applies the Nocturne Sharpened refinement: cobalt/porcelain/ink palette, IBM Plex Sans
+  for UI and IBM Plex Mono for secrets, sentence-case hierarchy, hairline groups and a
+  quieter elevation model.
+- Adds labelled tabs with a clear selected state and moves "add password" to a separate
+  filled action above the bar.
+- Strengthens onboarding with a filled primary CTA and segmented progress, and removes the
+  hidden authentication test controls from production while reserving an alert slot for PIN
+  errors.
+- Adds non-color-only strength indicators, tinted note cards with named colors, 44dp
+  category chips, empty-state CTAs, skeleton loading, a segmented vault-health gauge and
+  grouped settings cards.
+- Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
+  and the design-system documentation. The support address is unchanged.
+- Adds `docs/design/ui-ux-review.md` with the findings, before/after screenshot matrix,
+  contrast evidence and deferred items.
+
+### Verification
+
+- `bun run verify` passed: Prettier, TypeScript, ESLint, 38 Jest suites / 268 tests and
+  Expo Doctor 20/20.
+- Android and iOS exports passed; the six bundled IBM Plex files are present in both
+  asset sets. `git diff --check` passed.
+
 ## [3.3.4] - 2026-12-13
 
 ### Release

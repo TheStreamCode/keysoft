@@ -23,6 +23,7 @@ interface ListItemProps {
   accessibilityLabel?: string;
   selected?: boolean;
   variant?: 'default' | 'card';
+  titleColor?: string;
 }
 
 export function ListItem({
@@ -40,6 +41,7 @@ export function ListItem({
   accessibilityLabel,
   selected,
   variant = 'default',
+  titleColor,
 }: ListItemProps) {
   const { theme } = useTheme();
   const Container = onPress ? TouchableOpacity : View;
@@ -104,7 +106,14 @@ export function ListItem({
       <View style={styles.leftSection}>
         {renderLeftIcon()}
         <View style={styles.textContainer}>
-          <Text numberOfLines={1} style={[styles.title, selected && styles.titleSelected]}>
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.title,
+              titleColor ? { color: titleColor } : null,
+              selected && styles.titleSelected,
+            ]}
+          >
             {title}
           </Text>
           {description ? (
@@ -170,10 +179,10 @@ const createStyles = (theme: Theme) =>
     },
     title: {
       ...DesignSystem.text('bodySmall', theme.colors.text),
-      fontWeight: '500',
+      fontFamily: DesignSystem.fonts.mainMedium,
     },
     titleSelected: {
-      fontWeight: '600',
+      fontFamily: DesignSystem.fonts.mainSemiBold,
       color: theme.colors.text,
     },
     description: {

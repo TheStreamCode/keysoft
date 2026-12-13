@@ -267,7 +267,7 @@ const AuthScreen: React.FC = () => {
           ]}
         >
           <Reveal style={styles.identity}>
-            <View style={styles.avatarSpacing}>
+            <View style={[styles.avatarRing, { backgroundColor: theme.colors.primaryContainer }]}>
               <ProfileAvatar
                 name={username}
                 size={avatarSize}
@@ -286,6 +286,7 @@ const AuthScreen: React.FC = () => {
           <Reveal delay={80} style={styles.pinArea}>
             <View
               accessibilityLabel={t('pin_digits_entered', { count: password.length })}
+              accessibilityLiveRegion="polite"
               style={styles.pinDots}
             >
               {Array.from({ length: 6 }).map((_, index) => (
@@ -296,30 +297,47 @@ const AuthScreen: React.FC = () => {
                     {
                       backgroundColor:
                         index < password.length ? theme.colors.primary : 'transparent',
-                      borderColor: error ? theme.colors.error : theme.colors.border,
+                      borderColor: error
+                        ? theme.colors.error
+                        : index < password.length
+                          ? theme.colors.primary
+                          : theme.colors.borderStrong,
                     },
                   ]}
                 />
               ))}
             </View>
 
-            {error ? (
-              <Text style={[styles.errorText, { color: theme.colors.error }]}>{error}</Text>
-            ) : null}
+            <View style={styles.errorSlot}>
+              {error ? (
+                <Text
+                  accessibilityLiveRegion="assertive"
+                  accessibilityRole="alert"
+                  style={[styles.errorText, { color: theme.colors.error }]}
+                >
+                  {error}
+                </Text>
+              ) : isLoading ? (
+                <ActivityIndicator color={theme.colors.primary} size="small" />
+              ) : null}
+            </View>
 
-            <TextInput
-              accessible={false}
-              keyboardType="numeric"
-              maxLength={6}
-              onChangeText={(value) => setPassword(value.replace(/[^0-9]/g, '').slice(0, 6))}
-              style={styles.testInput}
-              testID="auth-pin-input"
-              value={password}
-            />
+            {__DEV__ ? (
+              <TextInput
+                accessible={false}
+                keyboardType="numeric"
+                maxLength={6}
+                onChangeText={(value) => setPassword(value.replace(/[^0-9]/g, '').slice(0, 6))}
+                style={styles.testInput}
+                testID="auth-pin-input"
+                value={password}
+              />
+            ) : null}
 
             <PinKeypad
               backspaceLabel={t('backspace')}
               biometricLabel={t('use_biometrics')}
+              biometricTestID="auth-biometric-button"
               disabled={isLoading}
               onBiometricPress={
                 isBiometricsAvailable && biometricsEnabled ? handleBiometricAuth : undefined
@@ -332,26 +350,15 @@ const AuthScreen: React.FC = () => {
               value={password}
             />
 
-            <MotionPressable
-              accessible={false}
-              disabled={isLoading}
-              onPress={() => void handleLogin()}
-              style={styles.testLoginButton}
-              testID="auth-login-button"
-            >
-              <Text>{t('login')}</Text>
-            </MotionPressable>
-
-            {isBiometricsAvailable && biometricsEnabled ? (
+            {__DEV__ ? (
               <MotionPressable
-                accessibilityLabel={t('use_biometrics')}
-                accessibilityRole="button"
+                accessible={false}
                 disabled={isLoading}
-                onPress={handleBiometricAuth}
-                style={styles.testBiometricButton}
-                testID="auth-biometric-button"
+                onPress={() => void handleLogin()}
+                style={styles.testLoginButton}
+                testID="auth-login-button"
               >
-                <Text style={{ color: theme.colors.primary }}>{t('use_biometrics')}</Text>
+                <Text>{t('login')}</Text>
               </MotionPressable>
             ) : null}
           </Reveal>
@@ -369,12 +376,6 @@ const AuthScreen: React.FC = () => {
           </Reveal>
         </View>
       </ScrollView>
-
-      {isLoading ? (
-        <View style={[styles.loadingIndicator, { pointerEvents: 'none' }]}>
-          <ActivityIndicator color={theme.colors.primary} size="small" />
-        </View>
-      ) : null}
     </SafeAreaView>
   );
 };
@@ -449,7 +450,11 @@ const styles = StyleSheet.create({
     gap: DesignSystem.spacing.xxl,
   },
   identity: { alignItems: 'center' },
-  avatarSpacing: { marginBottom: DesignSystem.spacing.xl },
+  avatarRing: {
+    padding: DesignSystem.spacing.xs,
+    borderRadius: DesignSystem.radii.pill,
+    marginBottom: DesignSystem.spacing.xl,
+  },
   title: {
     ...DesignSystem.text('headline'),
     textAlign: 'center',
@@ -464,36 +469,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     gap: DesignSystem.spacing.m,
-    marginBottom: DesignSystem.spacing.xl,
+    marginBottom: DesignSystem.spacing.s,
   },
   pinDot: {
-    width: 10,
-    height: 10,
+    width: 12,
+    height: 12,
     borderRadius: DesignSystem.radii.pill,
-    borderWidth: 1,
+    borderWidth: 1.5,
+  },
+  errorSlot: {
+    minHeight: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: DesignSystem.spacing.s,
   },
   errorText: {
     ...DesignSystem.text('caption'),
-    position: 'absolute',
-    top: DesignSystem.spacing.xxl,
-    left: 0,
-    right: 0,
     textAlign: 'center',
   },
   testInput: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   testLoginButton: { position: 'absolute', width: 1, height: 1, opacity: 0 },
-  testBiometricButton: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   forgotButton: {
     minHeight: DesignSystem.layout.touchTarget.minimum,
     alignItems: 'center',
     justifyContent: 'center',
   },
   forgotText: { ...DesignSystem.text('caption') },
-  loadingIndicator: {
-    position: 'absolute',
-    top: DesignSystem.spacing.xl,
-    alignSelf: 'center',
-  },
 });
 
 export default AuthScreen;

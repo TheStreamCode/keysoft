@@ -11,6 +11,7 @@ interface PinKeypadProps {
   onChange: (value: string) => void;
   onBiometricPress?: () => void;
   biometricLabel: string;
+  biometricTestID?: string;
   backspaceLabel: string;
   disabled?: boolean;
   maxLength?: number;
@@ -28,6 +29,7 @@ export function PinKeypad({
   onChange,
   onBiometricPress,
   biometricLabel,
+  biometricTestID,
   backspaceLabel,
   disabled = false,
   maxLength = 6,
@@ -71,8 +73,8 @@ export function PinKeypad({
                 styles.key,
                 {
                   minHeight: keyHeight,
-                  backgroundColor: theme.colors.background,
-                  borderColor: theme.colors.border,
+                  backgroundColor: theme.colors.backgroundElevated,
+                  borderColor: theme.colors.divider,
                 },
               ]}
             >
@@ -88,9 +90,19 @@ export function PinKeypad({
         <MotionPressable
           accessibilityRole="button"
           accessibilityLabel={biometricLabel}
+          accessibilityState={{ disabled: disabled || !onBiometricPress }}
           disabled={disabled || !onBiometricPress}
           onPress={onBiometricPress}
-          style={[styles.utilityKey, { minHeight: keyHeight }]}
+          testID={biometricTestID}
+          style={[
+            styles.utilityKey,
+            {
+              minHeight: keyHeight,
+              backgroundColor: onBiometricPress
+                ? theme.colors.primaryContainer
+                : theme.colors.backgroundElevated,
+            },
+          ]}
         >
           <Ionicons
             name="finger-print-outline"
@@ -108,8 +120,8 @@ export function PinKeypad({
             styles.key,
             {
               minHeight: keyHeight,
-              backgroundColor: theme.colors.background,
-              borderColor: theme.colors.border,
+              backgroundColor: theme.colors.backgroundElevated,
+              borderColor: theme.colors.divider,
             },
           ]}
         >
@@ -147,14 +159,14 @@ const styles = StyleSheet.create({
   },
   key: {
     flex: 1,
-    borderRadius: DesignSystem.radii.medium,
+    borderRadius: DesignSystem.radii.large,
     borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
   utilityKey: {
     flex: 1,
-    borderRadius: DesignSystem.radii.medium,
+    borderRadius: DesignSystem.radii.large,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,19 +1,12 @@
 import React, { useCallback, useDeferredValue, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Platform,
-  SectionList,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { Platform, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { MotionPressable, Reveal } from '../components/ui/motion';
+import { MotionPressable } from '../components/ui/motion';
+import { SkeletonList } from '../components/ui/skeleton';
 import { DesignSystem } from '../constants/designSystem';
 import { useAlert } from '../contexts/AlertContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -87,16 +80,25 @@ const NotesScreen: React.FC = () => {
     ({ item }: { item: Note }) => {
       const colorName = (item.color as NoteColorName) || 'default';
       const resolvedColor = isDarkMode ? NOTE_COLORS.dark[colorName] : NOTE_COLORS.light[colorName];
-      const dotColor = colorName === 'default' ? theme.colors.primary : resolvedColor;
+      const barColor = colorName === 'default' ? theme.colors.primary : resolvedColor;
+      const colorLabel = t(`note_color_${colorName}`);
+      const tintedBackground =
+        colorName === 'default' ? theme.colors.backgroundElevated : `${resolvedColor}14`;
 
       return (
         <MotionPressable
-          accessibilityLabel={item.title}
+          accessibilityLabel={`${item.title}, ${colorLabel}${item.isPinned ? `, ${t('pinned')}` : ''}`}
           accessibilityRole="button"
           onPress={() => navigation.navigate('NoteDetail', { noteId: item.id, mode: 'view' })}
-          style={[styles.noteRow, { borderBottomColor: theme.colors.divider }]}
+          style={[
+            styles.noteCard,
+            {
+              backgroundColor: tintedBackground,
+              borderColor: theme.colors.divider,
+            },
+          ]}
         >
-          <View style={[styles.noteDot, { backgroundColor: dotColor }]} />
+          <View style={[styles.noteColorBar, { backgroundColor: barColor }]} />
           <View style={styles.noteCopy}>
             <View style={styles.noteTitleRow}>
               <Text numberOfLines={1} style={[styles.noteTitle, { color: theme.colors.text }]}>
@@ -112,14 +114,19 @@ const NotesScreen: React.FC = () => {
             >
               {item.content}
             </Text>
-            <Text style={[styles.noteDate, { color: theme.colors.textTertiary }]}>
-              {dateFormatter.format(item.updatedAt)}
-            </Text>
+            <View style={styles.noteMeta}>
+              <Text style={[styles.noteDate, { color: theme.colors.textTertiary }]}>
+                {dateFormatter.format(item.updatedAt)}
+              </Text>
+              <Text style={[styles.noteColorName, { color: theme.colors.textTertiary }]}>
+                {colorLabel}
+              </Text>
+            </View>
           </View>
         </MotionPressable>
       );
     },
-    [dateFormatter, isDarkMode, navigation, theme],
+    [dateFormatter, isDarkMode, navigation, t, theme],
   );
 
   return (
@@ -128,7 +135,7 @@ const NotesScreen: React.FC = () => {
       edges={['top']}
     >
       <View style={styles.content}>
-        <Reveal
+        <View
           style={[
             styles.header,
             { minHeight: layout.isShortLandscape ? layout.minTouchTarget : layout.headerHeight },
@@ -142,61 +149,60 @@ const NotesScreen: React.FC = () => {
             style={[
               styles.addButton,
               {
-                borderColor: theme.colors.primary,
+                backgroundColor: theme.colors.primary,
                 width: layout.minTouchTarget,
                 height: layout.minTouchTarget,
               },
             ]}
           >
-            <Ionicons name="add" size={DesignSystem.iconSizes.md} color={theme.colors.primary} />
+            <Ionicons name="add" size={DesignSystem.iconSizes.md} color={theme.colors.onPrimary} />
           </MotionPressable>
-        </Reveal>
+        </View>
 
-        <Reveal delay={45}>
-          <View
-            style={[
-              styles.search,
-              {
-                backgroundColor: theme.colors.inputBackground,
-                borderColor: theme.colors.inputBorder,
-              },
-            ]}
-          >
-            <Ionicons
-              name="search-outline"
-              size={DesignSystem.iconSizes.sm}
-              color={theme.colors.textTertiary}
-            />
-            <TextInput
-              accessibilityLabel={t('search_notes')}
-              onChangeText={setSearchQuery}
-              placeholder={t('search_notes')}
-              placeholderTextColor={theme.colors.textTertiary}
-              style={[styles.searchInput, { color: theme.colors.text }]}
-              value={searchQuery}
-            />
-            {searchQuery ? (
-              <MotionPressable
-                accessibilityLabel={t('clear_search')}
-                onPress={() => setSearchQuery('')}
-                style={[
-                  styles.clearButton,
-                  { width: layout.minTouchTarget, height: layout.minTouchTarget },
-                ]}
-              >
-                <Ionicons
-                  name="close-circle"
-                  size={DesignSystem.iconSizes.sm}
-                  color={theme.colors.textTertiary}
-                />
-              </MotionPressable>
-            ) : null}
-          </View>
-        </Reveal>
+        <View
+          style={[
+            styles.search,
+            {
+              backgroundColor: theme.colors.inputBackground,
+              borderColor: theme.colors.inputBorder,
+            },
+          ]}
+        >
+          <Ionicons
+            name="search-outline"
+            size={DesignSystem.iconSizes.sm}
+            color={theme.colors.textTertiary}
+          />
+          <TextInput
+            accessibilityLabel={t('search_notes')}
+            onChangeText={setSearchQuery}
+            placeholder={t('search_notes')}
+            placeholderTextColor={theme.colors.textTertiary}
+            style={[styles.searchInput, { color: theme.colors.text }]}
+            value={searchQuery}
+          />
+          {searchQuery ? (
+            <MotionPressable
+              accessibilityLabel={t('clear_search')}
+              accessibilityRole="button"
+              onPress={() => setSearchQuery('')}
+              style={[
+                styles.clearButton,
+                { width: layout.minTouchTarget, height: layout.minTouchTarget },
+              ]}
+            >
+              <Ionicons
+                name="close-circle"
+                size={DesignSystem.iconSizes.sm}
+                color={theme.colors.textTertiary}
+              />
+            </MotionPressable>
+          ) : null}
+        </View>
 
         {isLoading ? (
-          <View style={styles.centerState}>
-            <ActivityIndicator color={theme.colors.primary} size="large" />
+          <View style={styles.loadingState}>
+            <SkeletonList count={4} />
           </View>
         ) : (
           <SectionList
@@ -204,9 +210,11 @@ const NotesScreen: React.FC = () => {
             keyExtractor={(item) => item.id}
             ListEmptyComponent={
               <View style={styles.emptyState}>
-                <View style={[styles.emptyIcon, { backgroundColor: theme.colors.chipBackground }]}>
+                <View
+                  style={[styles.emptyIcon, { backgroundColor: theme.colors.primaryContainer }]}
+                >
                   <Ionicons
-                    name="document-text-outline"
+                    name={searchQuery ? 'search-outline' : 'document-text-outline'}
                     size={DesignSystem.iconSizes.lg}
                     color={theme.colors.primary}
                   />
@@ -216,10 +224,16 @@ const NotesScreen: React.FC = () => {
                 </Text>
                 {!searchQuery ? (
                   <MotionPressable
+                    accessibilityRole="button"
                     onPress={() => navigation.navigate('NoteDetail', { mode: 'create' })}
-                    style={[styles.emptyButton, { borderColor: theme.colors.primary }]}
+                    style={[styles.emptyButton, { backgroundColor: theme.colors.primary }]}
                   >
-                    <Text style={[styles.emptyButtonText, { color: theme.colors.primary }]}>
+                    <Ionicons
+                      name="add"
+                      size={DesignSystem.iconSizes.sm}
+                      color={theme.colors.onPrimary}
+                    />
+                    <Text style={[styles.emptyButtonText, { color: theme.colors.onPrimary }]}>
                       {t('create_first_note')}
                     </Text>
                   </MotionPressable>
@@ -229,7 +243,7 @@ const NotesScreen: React.FC = () => {
             removeClippedSubviews={Platform.OS === 'android'}
             renderItem={renderNote}
             renderSectionHeader={({ section }) => (
-              <Text style={[styles.sectionLabel, { color: theme.colors.textTertiary }]}>
+              <Text style={[styles.sectionLabel, { color: theme.colors.textSecondary }]}>
                 {section.title}
               </Text>
             )}
@@ -252,11 +266,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    ...DesignSystem.text('headline'),
+    ...DesignSystem.text('titleLarge'),
   },
   addButton: {
     borderRadius: DesignSystem.radii.medium,
-    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -270,7 +283,7 @@ const styles = StyleSheet.create({
     marginBottom: DesignSystem.spacing.s,
   },
   searchInput: {
-    ...DesignSystem.text('bodySmall'),
+    ...DesignSystem.text('body'),
     flex: 1,
     minHeight: DesignSystem.layout.touchTarget.comfortable,
     paddingHorizontal: DesignSystem.spacing.s,
@@ -283,26 +296,25 @@ const styles = StyleSheet.create({
   listContent: { paddingBottom: DesignSystem.spacing.xl },
   emptyListContent: { flexGrow: 1 },
   sectionLabel: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    marginTop: DesignSystem.spacing.s,
-    marginBottom: DesignSystem.spacing.xxs,
+    ...DesignSystem.text('labelSmall'),
+    marginTop: DesignSystem.spacing.l,
+    marginBottom: DesignSystem.spacing.s,
   },
-  noteRow: {
+  noteCard: {
     minHeight: 82,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: DesignSystem.radii.medium,
     flexDirection: 'row',
-    paddingVertical: DesignSystem.spacing.m,
+    paddingRight: DesignSystem.spacing.m,
+    marginBottom: DesignSystem.spacing.s,
+    overflow: 'hidden',
   },
-  noteDot: {
-    width: 6,
-    height: 6,
-    borderRadius: DesignSystem.radii.pill,
-    marginTop: DesignSystem.spacing.s,
+  noteColorBar: {
+    width: 4,
+    alignSelf: 'stretch',
     marginRight: DesignSystem.spacing.m,
   },
-  noteCopy: { flex: 1, minWidth: 0 },
+  noteCopy: { flex: 1, minWidth: 0, paddingVertical: DesignSystem.spacing.m },
   noteTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -310,18 +322,26 @@ const styles = StyleSheet.create({
   },
   noteTitle: {
     ...DesignSystem.text('label'),
-    fontWeight: '600',
+    fontFamily: DesignSystem.fonts.mainSemiBold,
     maxWidth: '88%',
   },
   notePreview: {
-    ...DesignSystem.text('micro'),
-    fontWeight: '400',
+    ...DesignSystem.text('bodySmall'),
+    marginTop: DesignSystem.spacing.xs,
+  },
+  noteMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: DesignSystem.spacing.s,
     marginTop: DesignSystem.spacing.xs,
   },
   noteDate: {
-    ...DesignSystem.text('micro'),
-    marginTop: DesignSystem.spacing.xs,
+    ...DesignSystem.text('caption'),
   },
+  noteColorName: {
+    ...DesignSystem.text('caption'),
+  },
+  loadingState: { flex: 1, paddingTop: DesignSystem.spacing.s },
   centerState: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   emptyState: {
     flex: 1,
@@ -330,9 +350,9 @@ const styles = StyleSheet.create({
     paddingBottom: DesignSystem.spacing.huge,
   },
   emptyIcon: {
-    width: 54,
-    height: 54,
-    borderRadius: DesignSystem.radii.pill,
+    width: 56,
+    height: 56,
+    borderRadius: DesignSystem.radii.large,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: DesignSystem.spacing.l,
@@ -342,17 +362,17 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   emptyButton: {
-    minHeight: DesignSystem.layout.touchTarget.minimum,
-    borderWidth: 1,
-    borderRadius: DesignSystem.radii.small,
+    minHeight: DesignSystem.layout.touchTarget.comfortable,
+    borderRadius: DesignSystem.radii.medium,
     paddingHorizontal: DesignSystem.spacing.xl,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: DesignSystem.spacing.l,
+    gap: DesignSystem.spacing.s,
+    marginTop: DesignSystem.spacing.xl,
   },
   emptyButtonText: {
-    ...DesignSystem.text('labelSmall'),
-    fontWeight: '600',
+    ...DesignSystem.text('button'),
   },
 });
 

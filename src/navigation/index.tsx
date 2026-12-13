@@ -175,10 +175,10 @@ export const Navigation: React.FC = () => {
             notification: theme.colors.accent,
           },
           fonts: {
-            regular: { fontFamily: 'System', fontWeight: '400' as const },
-            medium: { fontFamily: 'System', fontWeight: '500' as const },
-            bold: { fontFamily: 'System', fontWeight: '700' as const },
-            heavy: { fontFamily: 'System', fontWeight: '900' as const },
+            regular: { fontFamily: DesignSystem.fonts.main, fontWeight: '400' as const },
+            medium: { fontFamily: DesignSystem.fonts.mainMedium, fontWeight: '400' as const },
+            bold: { fontFamily: DesignSystem.fonts.mainBold, fontWeight: '400' as const },
+            heavy: { fontFamily: DesignSystem.fonts.mainBold, fontWeight: '400' as const },
           },
         }}
       >
