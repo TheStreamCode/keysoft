@@ -16,7 +16,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAlert } from '../contexts/AlertContext';
 import { DesignSystem } from '../constants/designSystem';
 import { Theme } from '../constants/theme';
-import { PRIVACY_EMAIL, WEBSITE_HOST, WEBSITE_URL } from '../constants/contact';
+import { PRIVACY_EMAIL, PRIVACY_POLICY_URL, WEBSITE_HOST, WEBSITE_URL } from '../constants/contact';
 import { copyPlainTextWithFeedback } from '../utils/clipboardUtils';
 import { useResponsiveLayout } from '../utils/responsive';
 import { useWebScrollFix } from '../utils/webScrollFix';
@@ -113,6 +113,15 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
       await Linking.openURL(WEBSITE_URL);
     } catch (error) {
       Logger.warn('PrivacyPolicyScreen: unable to open the website', error);
+      notify(t('external_link_error'), 'error');
+    }
+  };
+
+  const handlePolicyOnlinePress = async () => {
+    try {
+      await Linking.openURL(PRIVACY_POLICY_URL);
+    } catch (error) {
+      Logger.warn('PrivacyPolicyScreen: unable to open the online policy', error);
       notify(t('external_link_error'), 'error');
     }
   };
@@ -541,6 +550,13 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
                 onPress={handleWebsitePress}
               >
                 <Text style={styles.contactLink}>{WEBSITE_HOST}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                accessibilityRole="link"
+                accessibilityLabel={t('privacy_online_link')}
+                onPress={handlePolicyOnlinePress}
+              >
+                <Text style={styles.contactLink}>{t('privacy_online_link')}</Text>
               </TouchableOpacity>
             </View>
           </View>

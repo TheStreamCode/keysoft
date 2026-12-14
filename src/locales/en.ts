@@ -618,7 +618,7 @@ export const en = {
   privacy_section6_text:
     'Vault secrets, including passwords, credentials, and notes, are stored and processed locally and are not transmitted by KeySoft. Network connectivity is used exclusively by Expo Updates (u.expo.dev / expo.dev) to check for and download compatible updates.',
   privacy_section6_text2:
-    "For that purpose, Expo Updates may receive the device operating system/platform, randomized tokens used to determine update downloads, app/build and runtime versions, and ordinary technical request or service data such as IP address, request headers, errors, performance metrics, and update interactions. Passwords, credentials, notes, and other vault secrets are not sent. Expo (650 Industries, Inc., United States) processes this technical data to provide the update service under its own privacy policy (expo.dev/privacy, last updated 10 November 2026); the transfer to the United States is covered by Expo's participation in the EU-U.S. Data Privacy Framework. Expo retains data for as long as reasonably necessary for the purposes described in its privacy policy. The app makes no other network requests. External links (the Mikesoft website, the GitHub repository, the sponsorship page, the support email address) are opened only when the user taps them, through the device browser or email app.",
+    "For that purpose, Expo Updates may receive the device operating system/platform, randomized tokens used to determine update downloads, app/build and runtime versions, and ordinary technical request or service data such as IP address, request headers, errors, performance metrics, and update interactions. Passwords, credentials, notes, and other vault secrets are not sent. Expo (650 Industries, Inc., United States) processes this technical data to provide the update service under its own privacy policy (expo.dev/privacy, last updated 10 November 2026); the transfer to the United States is covered by Expo's participation in the EU-U.S. Data Privacy Framework. Expo retains data for as long as reasonably necessary for the purposes described in its privacy policy. The app makes no other network requests. External links (the Mikesoft website, the GitHub repository, the sponsorship page, the support email address) are opened only when the user taps them, through the device browser or email app. KeySoft does not sell, rent or share personal data with third parties for advertising or marketing purposes.",
   privacy_section7_title: 'Data Retention',
   privacy_section7_text: "Personal data is retained on the user's device until:",
   privacy_section7_bullet1: '• The user uninstalls the application',
@@ -734,7 +734,8 @@ export const en = {
   privacy_section16_text:
     'This application is designed around the principles of the General Data Protection Regulation (EU) 2016/679:',
   privacy_gdpr_design: 'Privacy by design',
-  privacy_gdpr_design_desc: 'An architecture that collects no external data',
+  privacy_gdpr_design_desc:
+    'A local architecture with no account or profiling; the only technical data is Expo Updates service data (§6)',
   privacy_gdpr_default: 'Privacy by default',
   privacy_gdpr_default_desc:
     'Protective defaults: encrypted vault, no account, no tracking, automatic lock after 60 seconds in the background; additional features (biometrics, screenshot protection) are optional and off by default',
@@ -758,6 +759,7 @@ export const en = {
   privacy_section19_title: 'Contacts',
   privacy_section19_text:
     'For any questions regarding this Privacy Policy or personal data processing:',
+  privacy_online_link: 'View the online policy',
   privacy_version_text: 'Document version: 3.2',
   email_label: 'Email: ',
   tel_label: 'Tel: ',

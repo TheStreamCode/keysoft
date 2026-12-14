@@ -627,7 +627,7 @@ export const it = {
   privacy_section6_text:
     'I segreti del vault, incluse password, credenziali e note, sono memorizzati ed elaborati localmente e non vengono trasmessi da KeySoft. La connessione di rete è usata esclusivamente da Expo Updates (u.expo.dev / expo.dev) per verificare e scaricare aggiornamenti compatibili.',
   privacy_section6_text2:
-    "A tale scopo, Expo Updates può ricevere sistema operativo/piattaforma, token casuali usati per determinare il download degli aggiornamenti, versione dell'app/build e del runtime e normali dati tecnici della richiesta o del servizio, quali indirizzo IP, intestazioni, errori, metriche di prestazione e interazioni con gli aggiornamenti. Password, credenziali, note e altri segreti del vault non vengono inviati. Expo (650 Industries, Inc., Stati Uniti) tratta questi dati tecnici per fornire il servizio di aggiornamento secondo la propria informativa privacy (expo.dev/privacy, aggiornata al 10 novembre 2026); il trasferimento verso gli Stati Uniti è coperto dall'adesione di Expo all'EU-U.S. Data Privacy Framework. Expo conserva i dati per il tempo ragionevolmente necessario alle finalità descritte nella propria informativa. L'app non effettua altre richieste di rete. L'apertura di link esterni (sito Mikesoft, repository GitHub, pagina di sponsorizzazione, indirizzo email di supporto) avviene solo su azione dell'utente tramite il browser o l'app di posta del dispositivo.",
+    "A tale scopo, Expo Updates può ricevere sistema operativo/piattaforma, token casuali usati per determinare il download degli aggiornamenti, versione dell'app/build e del runtime e normali dati tecnici della richiesta o del servizio, quali indirizzo IP, intestazioni, errori, metriche di prestazione e interazioni con gli aggiornamenti. Password, credenziali, note e altri segreti del vault non vengono inviati. Expo (650 Industries, Inc., Stati Uniti) tratta questi dati tecnici per fornire il servizio di aggiornamento secondo la propria informativa privacy (expo.dev/privacy, aggiornata al 10 novembre 2026); il trasferimento verso gli Stati Uniti è coperto dall'adesione di Expo all'EU-U.S. Data Privacy Framework. Expo conserva i dati per il tempo ragionevolmente necessario alle finalità descritte nella propria informativa. L'app non effettua altre richieste di rete. L'apertura di link esterni (sito Mikesoft, repository GitHub, pagina di sponsorizzazione, indirizzo email di supporto) avviene solo su azione dell'utente tramite il browser o l'app di posta del dispositivo. KeySoft non vende, non affitta e non condivide dati personali con terzi per finalità pubblicitarie o di marketing.",
   privacy_section7_title: 'Conservazione dei Dati',
   privacy_section7_text:
     "I dati personali sono conservati sul dispositivo dell'utente fino a quando:",
@@ -749,7 +749,8 @@ export const it = {
   privacy_section16_text:
     'Questa applicazione è progettata secondo i principi del Regolamento Generale sulla Protezione dei Dati (UE) 2016/679:',
   privacy_gdpr_design: 'Privacy by design',
-  privacy_gdpr_design_desc: 'Architettura senza raccolta di dati esterni',
+  privacy_gdpr_design_desc:
+    'Architettura locale senza account né profilazione; gli unici dati tecnici sono quelli di servizio di Expo Updates (§6)',
   privacy_gdpr_default: 'Privacy by default',
   privacy_gdpr_default_desc:
     'Impostazioni protettive predefinite: vault cifrato, nessun account, nessun tracciamento, blocco automatico dopo 60 secondi in background; le funzioni aggiuntive (biometria, protezione screenshot) sono facoltative e disattivate per impostazione predefinita',
@@ -773,6 +774,7 @@ export const it = {
   privacy_section19_title: 'Contatti',
   privacy_section19_text:
     'Per qualsiasi domanda relativa a questa Informativa sulla privacy o al trattamento dei dati personali:',
+  privacy_online_link: "Visualizza l'informativa online",
   privacy_version_text: 'Versione documento: 3.2',
 
   // Notes

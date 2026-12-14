@@ -32,6 +32,8 @@ Before preparing a release:
 - Backup import/export still works with encrypted payloads.
 - Biometric login behavior is verified on a physical Android device when possible.
 - Privacy text discloses that `INTERNET` is used for Expo/EAS updates only, not vault sync.
+- The public privacy policy URL registered in Play Console returns HTTP 200 over HTTPS without login; the canonical page is `https://mikesoft.it/keysoft-policy/`. Verify the URL before every submission: the site is deployed separately from this repository.
+- The in-app notice is reachable at Settings > Privacy Policy and links to the public policy; it discloses that KeySoft does not sell or share personal data for advertising or marketing, and matches the Data safety declarations.
 - The in-app and public Mikesoft Keysoft policies show the same fixed effective date, dedicated `info@mikesoft.it` privacy contact (with `support@mikesoft.it` for support), implemented permissions/features, Android release status, and iOS simulator-only boundary.
 - The published policy carries the same data-deletion section as the in-app notice. Google Play mandates a deletion path only for apps that create accounts, which Keysoft does not, so this disclosure is voluntary and easy to drop by accident.
 - Reset app removes Keysoft-owned AsyncStorage keys including the notification history, persisted custom profile avatar files, and SecureStore keys.
@@ -222,8 +224,14 @@ These are manual Play Console steps and cannot be verified from the repository:
   metrics and update interactions. Evaluate and declare "Device or other IDs" and "App info
   and performance" (diagnostics) for Expo Updates as applicable, together with the local-only
   vault and no-account model.
-- **Privacy policy:** keep the in-app notice and the public policy aligned with the implemented
-  permissions and update behavior.
+- **Privacy policy:** Google Play requires an active, publicly accessible HTTPS page without
+  login, linked both from the store listing and from within the app. The canonical public URL
+  is `https://mikesoft.it/keysoft-policy/` (`PRIVACY_POLICY_URL` in `src/constants/contact.ts`).
+  Keep the URL registered in Play Console pointed at a reachable page (the old
+  `https://mikesoft.it/en/keysoft-policy/` path is no longer served), keep the in-app notice
+  and public policy aligned with implemented permissions and update behavior, and keep the
+  text consistent with the Data safety form and User Data policy: no sale of personal data,
+  accurate disclosure of Expo Updates technical data, no misleading claims.
 - **App access:** all functionality is available after the local PIN is created; there is no
   account or login service to provide to reviewers. Describe the local unlock flow in the
   declaration.

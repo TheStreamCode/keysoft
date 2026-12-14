@@ -84,7 +84,7 @@ data uses the versioned KS1 envelope with AES-256-CBC encryption and HMAC-SHA256
 verification; keys are derived with Argon2id in native builds, with a documented PBKDF2
 fallback in Expo Go. A forgotten master PIN cannot be recovered by design, because no
 server-side recovery material exists. Read the [security architecture](docs/security.md) for
-the full model and the accepted trade-offs, the [privacy policy](https://mikesoft.it/en/keysoft-policy/)
+the full model and the accepted trade-offs, the [privacy policy](https://mikesoft.it/keysoft-policy/)
 for data handling, and `SECURITY.md` to report a vulnerability privately.
 
 ## Troubleshooting

@@ -54,9 +54,14 @@ describe('Apache legal notices', () => {
     // constants are checked instead and every other file must go through them.
     expect(contactConstants).toContain("SUPPORT_EMAIL = 'support@mikesoft.it'");
     expect(contactConstants).toContain("PRIVACY_EMAIL = 'info@mikesoft.it'");
+    expect(contactConstants).toContain(
+      "PRIVACY_POLICY_URL = 'https://mikesoft.it/keysoft-policy/'",
+    );
     expect(contactConstants).toContain("WEBSITE_HOST = 'www.mikesoft.it'");
     expect(privacyScreen).toContain("from '../constants/contact'");
     expect(privacyScreen).toContain('PRIVACY_EMAIL');
+    expect(privacyScreen).toContain('PRIVACY_POLICY_URL');
+    expect(privacyScreen).toContain("t('privacy_online_link')");
     expect(privacyScreen).not.toContain('SUPPORT_EMAIL');
     expect(settingsScreen).toContain("import { SUPPORT_EMAIL } from '../constants/contact'");
     for (const source of [privacyScreen, settingsScreen, italian, english]) {
@@ -106,6 +111,8 @@ describe('Apache legal notices', () => {
     expect(italian).toContain('cronologia delle notifiche');
     expect(italian).toContain('KS1-PW1');
     expect(italian).toContain('Limitazione');
+    expect(italian).toContain('non vende');
+    expect(italian).toContain('Architettura locale senza account');
     expect(english).toContain('randomized tokens');
     expect(english).toContain('performance metrics');
     expect(english).toContain('14 December 2026');
@@ -117,5 +124,7 @@ describe('Apache legal notices', () => {
     expect(english).toContain('notification history');
     expect(english).toContain('KS1-PW1');
     expect(english).toContain('Restriction');
+    expect(english).toContain('does not sell');
+    expect(english).toContain('local architecture with no account');
   });
 });

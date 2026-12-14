@@ -16,6 +16,10 @@ All notable project changes are documented here.
   restriction, optional screenshot protection, clipboard handling, KS1-PW1 backups,
   privacy by default wording, and the dedicated `info@mikesoft.it` privacy contact
   while the support address remains `support@mikesoft.it`.
+- Aligns the privacy documentation with Google Play User Data and privacy policy
+  requirements: canonical public URL `https://mikesoft.it/keysoft-policy/` in README and
+  app, an explicit no-sale statement, an accurate privacy-by-design description, and an
+  in-app link to the online policy.
 
 ## [3.3.4] - 2026-12-13
 

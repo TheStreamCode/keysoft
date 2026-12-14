@@ -12,3 +12,6 @@ export const PRIVACY_EMAIL = 'info@mikesoft.it';
 export const WEBSITE_HOST = 'www.mikesoft.it';
 
 export const WEBSITE_URL = `https://${WEBSITE_HOST}`;
+
+/** Canonical public privacy policy page linked from the in-app notice. */
+export const PRIVACY_POLICY_URL = 'https://mikesoft.it/keysoft-policy/';
