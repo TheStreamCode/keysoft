@@ -54,7 +54,7 @@ preference and is limited to opacity and transform effects.
 
 The compact Settings layout is the single settings surface. It keeps email support, the in-app privacy notice, open-source notices, and GitHub Sponsors directly reachable; regression tests verify those public actions in the rendered source tree.
 
-Contact details live in `src/constants/contact.ts` and are the only definition of the support address and the Mikesoft site. Support opens a `mailto:` intent and falls back to copying the address, so no screen or dictionary repeats either value.
+Contact details live in `src/constants/contact.ts` and are the only definition of the support address, the privacy address and the Mikesoft site. Support opens a `mailto:` intent and falls back to copying the address, so no screen or dictionary repeats any of these values.
 
 ### Overlay Model
 

@@ -53,8 +53,11 @@ describe('Apache legal notices', () => {
     // address would keep passing with a stale copy of it hardcoded in the markup, so the
     // constants are checked instead and every other file must go through them.
     expect(contactConstants).toContain("SUPPORT_EMAIL = 'support@mikesoft.it'");
+    expect(contactConstants).toContain("PRIVACY_EMAIL = 'info@mikesoft.it'");
     expect(contactConstants).toContain("WEBSITE_HOST = 'www.mikesoft.it'");
     expect(privacyScreen).toContain("from '../constants/contact'");
+    expect(privacyScreen).toContain('PRIVACY_EMAIL');
+    expect(privacyScreen).not.toContain('SUPPORT_EMAIL');
     expect(settingsScreen).toContain("import { SUPPORT_EMAIL } from '../constants/contact'");
     for (const source of [privacyScreen, settingsScreen, italian, english]) {
       expect(source).not.toMatch(/mikesoft\.it/);
@@ -63,6 +66,10 @@ describe('Apache legal notices', () => {
     expect(privacyScreen).not.toContain('new Date()');
     expect(privacyScreen).toContain("t('privacy_section13_5_title')");
     expect(privacyScreen).toContain("t('privacy_section13_6_title')");
+    expect(privacyScreen).toContain("t('privacy_rights_restriction')");
+    expect(privacyScreen).toContain("t('privacy_section3_1_bullet8')");
+    expect(privacyScreen).toContain("t('privacy_section10_bullet9')");
+    expect(privacyScreen).toContain("t('privacy_section12_expo_updates')");
 
     // Section 9 covers data deletion and must stay present: the policy published on
     // mikesoft.it carries it. Google Play only mandates a deletion path for apps that
@@ -90,9 +97,25 @@ describe('Apache legal notices', () => {
 
     expect(italian).toContain('token casuali');
     expect(italian).toContain('metriche di prestazione');
-    expect(italian).toContain('25 luglio 2026');
+    expect(italian).toContain('14 dicembre 2026');
+    expect(italian).toContain('legittimo interesse');
+    expect(italian).toContain('650 Industries');
+    expect(italian).toContain('EU-U.S. Data Privacy Framework');
+    expect(italian).toContain('Android 7.0 (livello API 24)');
+    expect(italian).toContain('avatar predefinito');
+    expect(italian).toContain('cronologia delle notifiche');
+    expect(italian).toContain('KS1-PW1');
+    expect(italian).toContain('Limitazione');
     expect(english).toContain('randomized tokens');
     expect(english).toContain('performance metrics');
-    expect(english).toContain('July 25, 2026');
+    expect(english).toContain('14 December 2026');
+    expect(english).toContain('legitimate interest');
+    expect(english).toContain('650 Industries');
+    expect(english).toContain('EU-U.S. Data Privacy Framework');
+    expect(english).toContain('Android 7.0 (API level 24)');
+    expect(english).toContain('default avatar');
+    expect(english).toContain('notification history');
+    expect(english).toContain('KS1-PW1');
+    expect(english).toContain('Restriction');
   });
 });

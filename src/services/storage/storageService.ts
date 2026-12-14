@@ -7,6 +7,7 @@ import { NotificationType } from '../../services/utils/notificationService';
 import * as CryptoService from '../../services/crypto/cryptoService';
 import Logger from '../../utils/logger';
 import { bytesToHex, getRandomBytes } from '../../utils/cryptoRandom';
+import { deletePersistedProfileAvatars } from '../../utils/avatarFiles';
 import { translate } from '../../utils/translation';
 
 // Storage Keys
@@ -15,6 +16,7 @@ const STORAGE_KEYS = {
   PASSWORDS: 'keysoft_passwords',
   CATEGORIES: 'keysoft_categories',
   NOTES: 'keysoft_notes',
+  NOTIFICATIONS: 'keysoft_notifications',
   MASTER_KEY_INFO_SECURE: 'keysoft_master_key_info',
 };
 
@@ -23,6 +25,7 @@ const ASYNC_STORAGE_KEYS = [
   STORAGE_KEYS.PASSWORDS,
   STORAGE_KEYS.CATEGORIES,
   STORAGE_KEYS.NOTES,
+  STORAGE_KEYS.NOTIFICATIONS,
 ];
 
 // Limits
@@ -770,6 +773,7 @@ export const clearAllData = async (): Promise<void> => {
       await SecureStore.deleteItemAsync(STORAGE_KEYS.MASTER_KEY_INFO_SECURE);
       await SecureStore.deleteItemAsync(PENDING_MASTER_KEY_MIGRATION_SECURE);
       await SecureStore.deleteItemAsync(BIOMETRIC_KEY_STORAGE);
+      await deletePersistedProfileAvatars();
 
       // Reset cache
       cache.passwords = [];

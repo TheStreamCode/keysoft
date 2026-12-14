@@ -185,10 +185,10 @@ export const it = {
   clipboard_timeout_description: 'Svuota gli appunti automaticamente',
   language: 'Lingua',
   privacy_policy_data_collection:
-    "Gli indirizzi email inseriti come parte di una credenziale restano nel vault locale e non sono accessibili allo sviluppatore. I backup sono creati solo su iniziativa dell'utente.",
-  privacy_section3_3_title: 'Sicurezza dei dati e delle email',
+    "Gli indirizzi email inseriti come parte di una credenziale restano nel vault locale e non sono accessibili allo sviluppatore. I segreti del vault sono crittografati in archivio. I backup sono creati solo su iniziativa dell'utente.",
+  privacy_section3_3_title: 'Sicurezza dei dati e degli indirizzi email',
   privacy_policy_data_security:
-    "I segreti del vault sono crittografati in archivio. Un backup esportato è crittografato quando l'utente sceglie di proteggerlo con una password; Keysoft non invia i backup a server esterni.",
+    "L'esportazione è crittografata con una password per impostazione predefinita; l'utente può scegliere di esportare in chiaro, assumendosene la responsabilità. Il file viene creato nella memoria privata dell'app e consegnato solo all'app scelta dall'utente tramite il selettore di condivisione di Android; KeySoft non invia i backup a server esterni.",
   notification_types: 'Tipi di notifiche',
   notification_types_description: 'Gestisci quali notifiche vuoi ricevere',
   data: 'Dati',
@@ -578,69 +578,77 @@ export const it = {
   // Privacy Policy
   back: 'Indietro',
   privacy_title: 'Informativa sulla privacy - Keysoft',
-  privacy_last_updated: 'Ultimo aggiornamento: 25 luglio 2026',
+  privacy_last_updated: 'Ultimo aggiornamento: 14 dicembre 2026',
   privacy_section1_title: 'Titolare del Trattamento',
   privacy_section1_text: 'Il Titolare del trattamento dei dati personali è:',
   privacy_controller_by: 'di Michael Gasperini',
   privacy_vat: 'P.IVA: 02693140465',
   privacy_section2_title: "Natura dell'Applicazione",
   privacy_section2_text:
-    'Keysoft è un gestore di password per Android. Il codice è predisposto anche per test su simulatori cloud iPhone e iPad, ma Keysoft non è pubblicato su Apple App Store. L\'applicazione è progettata con un approccio "privacy by design" e "offline first": i segreti del vault rimangono sul dispositivo dell\'utente.',
+    'KeySoft è un gestore di password per Android. Richiede Android 7.0 (livello API 24) o versioni successive. Il codice è predisposto anche per test su simulatori cloud iPhone e iPad, ma KeySoft non è pubblicato su Apple App Store. È progettato secondo i principi di "privacy by design" e "offline first": i segreti del vault rimangono sul dispositivo dell\'utente.',
   privacy_section3_title: 'Categorie di Dati Trattati',
   privacy_section3_1_title: 'Dati memorizzati localmente',
-  privacy_section3_1_text: "L'applicazione memorizza esclusivamente sul dispositivo dell'utente:",
-  privacy_section3_1_bullet1: '• Nome utente personalizzato (facoltativo)',
-  privacy_section3_1_bullet2: '• Password e credenziali di accesso ai servizi web',
-  privacy_section3_1_bullet3:
-    '• Metadati di verifica e derivazione della Master Password; la Master Password non viene memorizzata',
+  privacy_section3_1_text:
+    "Le credenziali, le note e gli altri segreti del vault inseriti dall'utente sono memorizzati esclusivamente sul suo dispositivo. In particolare l'applicazione salva sul dispositivo:",
+  privacy_section3_1_bullet1: '• Nome utente personalizzato, facoltativo',
+  privacy_section3_1_bullet2:
+    "• Immagine del profilo personalizzata, facoltativa (l'avatar predefinito è incluso nell'app; l'immagine scelta è salvata nella memoria privata dell'app e può essere rimossa)",
+  privacy_section3_1_bullet3: '• Password e credenziali di accesso ai servizi web',
   privacy_section3_1_bullet4:
-    "• Preferenze dell'applicazione (tema, lingua, impostazioni di sicurezza)",
+    '• Metadati di verifica e derivazione della Master Password; la Master Password non viene mai memorizzata',
   privacy_section3_1_bullet5:
-    '• Preferenza di autenticazione biometrica e, solo se abilitata, chiave vault protetta da SecureStore del dispositivo',
-  privacy_section3_1_bullet6: '• Categorie e note associate alle password',
+    "• Preferenze dell'applicazione: tema, lingua, impostazioni di sicurezza",
+  privacy_section3_1_bullet6:
+    '• Preferenza di autenticazione biometrica e, solo se abilitata, la chiave del vault protetta dal SecureStore del dispositivo',
+  privacy_section3_1_bullet7: '• Categorie e note associate alle password',
+  privacy_section3_1_bullet8:
+    '• Cronologia locale delle notifiche di sicurezza (titolo, messaggio, tipo, data/ora e stato di lettura)',
   privacy_section3_2_title: 'Dati tecnici',
-  privacy_section3_2_text: "L'applicazione può accedere a:",
-  privacy_section3_2_bullet1: '• Sensore biometrico del dispositivo (solo per autenticazione)',
+  privacy_section3_2_text:
+    "L'applicazione può usare informazioni tecniche del sistema Android o, nelle build di test per simulatore, della piattaforma Apple necessarie al funzionamento, ma non le raccoglie per finalità statistiche o di profilazione. Nello specifico può accedere a:",
+  privacy_section3_2_bullet1: "• Sensore biometrico del dispositivo, solo per l'autenticazione",
   privacy_section3_2_bullet2:
-    '• Appunti del sistema (per copiare password, con cancellazione automatica)',
-  privacy_section3_2_bullet3: '• Notifiche locali (per avvisi di sicurezza)',
-  privacy_section3_2_bullet4: "• Stato dell'applicazione (per il blocco automatico)",
+    "• Appunti di sistema, per copiare una password, con cancellazione automatica dopo un intervallo configurabile (60 secondi per impostazione predefinita; l'utente può anche scegliere di non cancellarla mai)",
+  privacy_section3_2_bullet3: '• Notifiche locali, per gli avvisi di sicurezza',
+  privacy_section3_2_bullet4: "• Stato dell'applicazione, per il blocco automatico",
   privacy_section4_title: 'Base Giuridica del Trattamento',
   privacy_section4_text:
-    "Il trattamento dei dati personali si basa sul consenso dell'interessato (Art. 6, comma 1, lett. a) GDPR) e sull'esecuzione del contratto di utilizzo dell'applicazione (Art. 6, comma 1, lett. b) GDPR).",
+    "I segreti del vault, le credenziali, le note e le preferenze restano sul dispositivo dell'utente e non sono trattati dal Titolare: l'utente li gestisce direttamente tramite l'app. L'unico trattamento riferibile al Titolare riguarda i dati tecnici che Expo Updates riceve per verificare e scaricare gli aggiornamenti, trattati per il legittimo interesse del Titolare a mantenere l'app aggiornata e sicura (Art. 6, comma 1, lett. f) GDPR), e gli eventuali dati di contatto che l'utente invia volontariamente via email al Titolare, trattati per rispondere alla richiesta (Art. 6, comma 1, lett. b) e f) GDPR).",
   privacy_section5_title: 'Finalità del Trattamento',
   privacy_section5_text: 'I dati personali sono trattati esclusivamente per:',
   privacy_section5_bullet1: '• Fornire il servizio di gestione sicura delle password',
   privacy_section5_bullet2: "• Garantire l'autenticazione dell'utente",
   privacy_section5_bullet3: "• Personalizzare l'esperienza d'uso dell'applicazione",
   privacy_section5_bullet4:
-    '• Implementare misure di sicurezza (blocco automatico, protezione screenshot)',
-  privacy_section5_bullet5: '• Inviare notifiche di sicurezza locali',
+    '• Applicare misure di sicurezza come il blocco automatico e la protezione dagli screenshot, facoltativa e attivabile dalle impostazioni',
+  privacy_section5_bullet5: '• Mostrare notifiche di sicurezza locali',
   privacy_section6_title: 'Condivisione e Trasferimento dei Dati',
   privacy_section6_caps: 'I SEGRETI DEL VAULT NON VENGONO TRASMESSI DA KEYSOFT',
   privacy_section6_text:
-    'Password, credenziali e note sono memorizzate ed elaborate localmente. La connettività di rete è usata esclusivamente da Expo Updates per verificare e scaricare aggiornamenti compatibili.',
+    'I segreti del vault, incluse password, credenziali e note, sono memorizzati ed elaborati localmente e non vengono trasmessi da KeySoft. La connessione di rete è usata esclusivamente da Expo Updates (u.expo.dev / expo.dev) per verificare e scaricare aggiornamenti compatibili.',
   privacy_section6_text2:
-    "Per questo scopo Expo Updates può ricevere sistema operativo/piattaforma, token casuali per determinare il download degli aggiornamenti, versione dell'app/build e del runtime e normali dati tecnici della richiesta o del servizio, come indirizzo IP, intestazioni, errori, metriche di prestazione e interazioni con gli aggiornamenti. Non riceve i segreti del vault.",
+    "A tale scopo, Expo Updates può ricevere sistema operativo/piattaforma, token casuali usati per determinare il download degli aggiornamenti, versione dell'app/build e del runtime e normali dati tecnici della richiesta o del servizio, quali indirizzo IP, intestazioni, errori, metriche di prestazione e interazioni con gli aggiornamenti. Password, credenziali, note e altri segreti del vault non vengono inviati. Expo (650 Industries, Inc., Stati Uniti) tratta questi dati tecnici per fornire il servizio di aggiornamento secondo la propria informativa privacy (expo.dev/privacy, aggiornata al 10 novembre 2026); il trasferimento verso gli Stati Uniti è coperto dall'adesione di Expo all'EU-U.S. Data Privacy Framework. Expo conserva i dati per il tempo ragionevolmente necessario alle finalità descritte nella propria informativa. L'app non effettua altre richieste di rete. L'apertura di link esterni (sito Mikesoft, repository GitHub, pagina di sponsorizzazione, indirizzo email di supporto) avviene solo su azione dell'utente tramite il browser o l'app di posta del dispositivo.",
   privacy_section7_title: 'Conservazione dei Dati',
   privacy_section7_text:
     "I dati personali sono conservati sul dispositivo dell'utente fino a quando:",
   privacy_section7_bullet1: "• L'utente disinstalla l'applicazione",
   privacy_section7_bullet2: "• L'utente elimina manualmente i dati dall'applicazione",
-  privacy_section7_bullet3: "• L'utente cancella i dati del dispositivo",
+  privacy_section7_bullet3: "• L'utente resetta i dati del dispositivo",
   privacy_section7_text2:
     "Non esistono backup automatici su server esterni. La responsabilità del backup dei dati spetta esclusivamente all'utente.",
   privacy_section8_title: "Diritti dell'Interessato",
-  privacy_section8_text: "Ai sensi del GDPR, l'utente ha diritto a:",
+  privacy_section8_text:
+    "Ai sensi del GDPR l'utente esercita i propri diritti direttamente tramite le funzionalità dell'app:",
   privacy_rights_access: 'Accesso',
   privacy_rights_access_desc: "visualizzare tutti i dati tramite l'interfaccia dell'app",
   privacy_rights_rectification: 'Rettifica',
   privacy_rights_rectification_desc: "modificare i dati direttamente nell'applicazione",
   privacy_rights_erasure: 'Cancellazione',
-  privacy_rights_erasure_desc:
-    "eliminare i dati disinstallando l'app o usando la funzione di ripristino",
+  privacy_rights_erasure_desc: "eliminare i dati con la funzione di reset o disinstallando l'app",
   privacy_rights_portability: 'Portabilità',
   privacy_rights_portability_desc: "esportare i dati tramite le funzioni di esportazione dell'app",
+  privacy_rights_restriction: 'Limitazione',
+  privacy_rights_restriction_desc: "limitare il trattamento dei dati che riguardano l'utente",
   privacy_rights_objection: 'Opposizione',
   privacy_rights_objection_desc: "interrompere l'uso dell'applicazione",
   privacy_contact_text: 'Per questioni relative alla privacy, contattare: ',
@@ -648,7 +656,7 @@ export const it = {
   privacy_section9_text: 'Puoi eliminare i tuoi dati in uno dei seguenti modi:',
   privacy_section9_method1_title: 'Metodo 1: Reimposta app (Consigliato)',
   privacy_section9_method1_text:
-    "Apri Impostazioni → Account → Reimposta app: l'operazione elimina password, note, categorie, preferenze e le chiavi salvate nell'archivio sicuro del dispositivo.",
+    "Dalle impostazioni dell'app, seleziona l'opzione di reset/cancellazione dati: elimina password, note, categorie, preferenze, avatar personalizzato, cronologia delle notifiche e chiavi sicure.",
   privacy_section9_method1_warning:
     '⚠️ Nota: questa operazione è irreversibile. Assicurati di aver esportato eventuali password importanti prima di procedere.',
   privacy_section9_method2_title: "Metodo 2: Disinstallazione dell'app",
@@ -663,51 +671,64 @@ export const it = {
   privacy_section9_post_deletion:
     'Una volta eliminati i dati non sarà possibile recuperarli in alcun modo, poiché non ne esiste copia su nostri server.',
   privacy_section10_title: 'Misure di Sicurezza',
-  privacy_section10_text: "L'applicazione implementa elevate misure di sicurezza:",
+  privacy_section10_text: "L'applicazione protegge il vault locale con le seguenti misure:",
   privacy_section10_bullet1:
-    '• Formato KS1 con crittografia AES-256-CBC e integrità HMAC-SHA256 per i dati sensibili',
+    '• Formato KS1 con crittografia AES-256-CBC e verifica di integrità HMAC-SHA256',
   privacy_section10_bullet2:
-    '• Derivazione della chiave con Argon2id nelle build native e fallback PBKDF2 dove Argon2id non è disponibile',
-  privacy_section10_bullet3: '• Autenticazione biometrica (quando disponibile)',
-  privacy_section10_bullet4: "• Blocco automatico dell'applicazione",
-  privacy_section10_bullet5: '• Protezione da screenshot e registrazione schermo',
+    '• Derivazione della chiave dalla Master Password con Argon2id nelle build native, con PBKDF2 come fallback dove Argon2id non è disponibile',
+  privacy_section10_bullet3:
+    '• Salt e vettori di inizializzazione generati da un generatore di numeri casuali crittograficamente sicuro',
+  privacy_section10_bullet4:
+    "• Autenticazione biometrica opzionale, con la chiave del vault custodita nel SecureStore del dispositivo e protetta dall'autenticazione dello stesso",
+  privacy_section10_bullet5: "• Blocco automatico dell'applicazione",
+  privacy_section10_bullet6:
+    '• Protezione facoltativa da screenshot e registrazione dello schermo, attivabile nelle impostazioni e disattivata per impostazione predefinita',
+  privacy_section10_bullet7:
+    "• I segreti copiati negli appunti sono contrassegnati come sensibili su Android (nasconde l'anteprima degli appunti su Android 13+) e come solo locali su iOS",
+  privacy_section10_bullet8:
+    "• Esclusione dell'app dal backup automatico di Android: i dati del vault non finiscono nel backup cloud del dispositivo",
+  privacy_section10_bullet9:
+    '• I backup protetti da password usano il formato KS1-PW1 con derivazione PBKDF2-SHA1 e salt casuale',
   privacy_section11_title: 'Trattamento Dati di Minori',
   privacy_section11_text:
-    "L'applicazione non è destinata a minori di 16 anni. Non raccogliamo consapevolmente dati personali di minori di 16 anni. Se un genitore o tutore scopre che il proprio figlio minore di 16 anni ha fornito dati personali, può contattarci per la loro rimozione.",
+    "L'applicazione non è destinata a minori di 16 anni. Non raccogliamo consapevolmente dati personali di minori di 16 anni.",
   privacy_section12_title: 'Servizi di Terze Parti',
   privacy_section12_text:
-    "Keysoft NON utilizza servizi di analisi di terze parti, reti pubblicitarie o strumenti di tracciamento. L'applicazione non integra:",
-  privacy_section12_bullet1: '• Google Analytics o servizi di analisi similari',
-  privacy_section12_bullet2: '• SDK pubblicitari (AdMob, Facebook Ads, ecc.)',
-  privacy_section12_bullet3: '• Strumenti di crash reporting (Firebase Crashlytics, Sentry, ecc.)',
+    "KeySoft NON utilizza servizi di analisi di terze parti, reti pubblicitarie o strumenti di tracciamento. In particolare l'applicazione non integra:",
+  privacy_section12_bullet1: '• Google Analytics o servizi di analisi equivalenti',
+  privacy_section12_bullet2: '• SDK pubblicitari, per esempio AdMob o Facebook Ads',
+  privacy_section12_bullet3:
+    '• Strumenti di crash reporting, per esempio Firebase Crashlytics o Sentry',
   privacy_section12_bullet4: '• Servizi di notifiche push',
   privacy_section12_bullet5: '• SDK di social media',
   privacy_section12_bullet6: '• Servizi di archiviazione cloud',
   privacy_section12_text2:
     'Tutte le notifiche sono SOLO LOCALI e generate direttamente dal dispositivo. Nessun dato viene inviato a servizi di notifica esterni.',
-  privacy_section13_title: "Permessi e Funzionalità dell'Applicazione",
-  privacy_section13_text: 'Keysoft può usare i seguenti permessi e servizi del dispositivo:',
-  privacy_section13_1_title: 'Autenticazione Biometrica (Opzionale)',
+  privacy_section12_expo_updates:
+    "Expo Updates (by Expo / EAS): l'app utilizza questo servizio per verificare e scaricare aggiornamenti over-the-air compatibili. A questo scopo può ricevere il sistema operativo/piattaforma Android o, per le build di test su simulatore, iOS, token casuali usati per determinare il download degli aggiornamenti, versione dell'app/build e del runtime e normali dati tecnici della richiesta o del servizio, quali indirizzo IP, intestazioni, errori, metriche di prestazione e interazioni con gli aggiornamenti. Non riceve password, credenziali, note o altri segreti del vault. Privacy policy Expo: expo.dev/privacy",
+  privacy_section13_title: 'Permessi e Funzionalità Specifiche',
+  privacy_section13_text: "L'applicazione può usare i seguenti permessi e servizi del dispositivo:",
+  privacy_section13_1_title: 'Autenticazione Biometrica',
   privacy_section13_1_text:
-    'Necessario per: Accedere tramite impronta digitale o altra autenticazione biometrica supportata da una build installata. Utilizzo dei dati: Keysoft non salva dati biometrici, PIN o Master Password. Se abiliti la biometria, la chiave del vault viene salvata in SecureStore con autenticazione richiesta e resta vincolata al dispositivo. Il sistema operativo gestisce i dati biometrici.',
-  privacy_section13_2_title: 'Notifiche (Opzionale)',
+    "Scopo: Abilitare lo sblocco tramite impronta digitale o altra autenticazione biometrica supportata da una build installata, in alternativa alla Master Password. Il comportamento biometrico su hardware Apple reale non rientra negli attuali test cloud su simulatore. Utilizzo dati: I dati biometrici e i relativi template sono gestiti esclusivamente dal dispositivo e dal sistema operativo. KeySoft non acquisisce, non memorizza e non trasmette dati, template o hash biometrici. L'autenticazione biometrica è facoltativa e disattivata per impostazione predefinita; la chiave è salvata in SecureStore solo se l'utente attiva la biometria ed è protetta dall'autenticazione del dispositivo.",
+  privacy_section13_2_title: 'Notifiche Locali',
   privacy_section13_2_text:
-    'Necessario per: Visualizzare avvisi di sicurezza locali (password deboli, avvisi di blocco automatico, promemoria di backup). Utilizzo dei dati: Tutte le notifiche sono generate e visualizzate localmente. Nessun dato viene inviato a server esterni.',
-  privacy_section13_3_title: 'Accesso al File System (Opzionale)',
+    'Scopo: Visualizzare avvisi di sicurezza locali (password deboli, avvisi di blocco automatico, promemoria backup). Utilizzo dati: Tutte le notifiche sono generate e visualizzate localmente. Nessun dato viene inviato a server esterni.',
+  privacy_section13_3_title: 'Accesso File/Storage',
   privacy_section13_3_text:
-    "Necessario per: Importare/esportare file di backup delle password. Utilizzo dei dati: L'app accede solo ai file che l'utente seleziona esplicitamente. I file esportati sono crittografati se l'utente sceglie di proteggerli con password.",
-  privacy_section13_4_title: 'Prevenzione Screenshot (Opzionale)',
+    "Scopo: Necessario per le funzionalità di Backup e Ripristino (Import/Export). Utilizzo dati: L'app accede solo ai file che l'utente seleziona esplicitamente. L'esportazione è crittografata con una password per impostazione predefinita; l'utente può scegliere di esportare in chiaro, assumendosene la responsabilità.",
+  privacy_section13_4_title: 'Protezione Schermo (Flag Secure)',
   privacy_section13_4_text:
-    "Funzionalità usata per proteggere informazioni sensibili da screenshot e registrazioni dello schermo. Non accede né memorizza dati; chiede al sistema operativo di non catturare il contenuto quando l'app è attiva.",
-  privacy_section13_5_title: 'Fotocamera e Selettore Foto (Opzionale)',
+    "Scopo: Proteggere informazioni sensibili da screenshot e registrazioni dello schermo. Utilizzo dati: Funzionalità facoltativa, attivabile dalle impostazioni e disattivata per impostazione predefinita. Non accede né memorizza alcun dato; chiede al sistema operativo di non catturare il contenuto dello schermo quando l'app è attiva.",
+  privacy_section13_5_title: 'Fotocamera e Galleria Fotografica',
   privacy_section13_5_text:
-    "Necessario per: Scegliere un'immagine del profilo tramite fotocamera o selettore foto di sistema. Utilizzo dei dati: Keysoft accede solo all'immagine scelta esplicitamente, la salva localmente come avatar e non la trasmette a server esterni.",
-  privacy_section13_6_title: 'Appunti di Sistema (Opzionale)',
+    "Scopo: Consentire all'utente di scegliere un'immagine del profilo personale dalla galleria o dalla fotocamera. Utilizzo dati: L'app include un avatar predefinito; l'utente può sostituirlo con un'immagine selezionata esplicitamente dalla galleria o dalla fotocamera. L'immagine viene salvata localmente nella memoria privata dell'app come avatar del profilo, può essere rimossa in qualsiasi momento (tornando all'avatar predefinito) e non viene trasmessa a server esterni.",
+  privacy_section13_6_title: 'Appunti (Clipboard)',
   privacy_section13_6_text:
-    "Necessario per: Copiare una password negli appunti. Utilizzo dei dati: il valore viene copiato su richiesta dell'utente e Keysoft tenta di cancellarlo automaticamente dopo il tempo configurato. L'app non legge gli appunti di altre applicazioni.",
+    "Scopo: Copiare negli appunti password e altri dati su richiesta dell'utente. Utilizzo dati: La password viene copiata temporaneamente e cancellata automaticamente dopo un intervallo configurabile: 60 secondi per impostazione predefinita, 30 secondi per la copia rapida dalla lista, 1 o 5 minuti a scelta, oppure mai. Su Android la cancellazione avviene solo se gli appunti contengono ancora il valore copiato: alla scadenza l'app rilegge gli appunti solo per questo confronto e non ne conserva né trasmette il contenuto. I segreti copiati sono contrassegnati come sensibili su Android (nessuna anteprima su Android 13+) e come solo locali su iOS. I testi non segreti (ad esempio l'indirizzo email di supporto) possono essere copiati su richiesta senza cancellazione automatica.",
   privacy_network_permission: 'Permesso di Rete:',
   privacy_network_permission_text:
-    ' Keysoft funziona offline per la gestione del vault. Il permesso Internet è usato solo per servizi di piattaforma come aggiornamenti Expo/EAS e non per sincronizzare, caricare o inviare password, note, PIN, master password o chiavi di cifratura.',
+    ' La connettività di rete è utilizzata esclusivamente da Expo Updates per verificare e scaricare aggiornamenti automatici compatibili. Tramite la rete non vengono trasmessi password, credenziali, note o altri segreti del vault; Expo Updates può ricevere solo le informazioni tecniche e i normali dati della richiesta di rete descritti sopra.',
   privacy_section14_title: "Responsabilità dell'Utente",
   privacy_section14_text:
     "Data la natura offline e locale dell'applicazione, l'utente è l'unico responsabile per:",
@@ -721,22 +742,23 @@ export const it = {
   privacy_important: 'Importante:',
   privacy_section14_important_text:
     ' Lo sviluppatore non può recuperare dati persi o dimenticati, poiché non esiste alcuna copia su server esterni.',
-  privacy_section15_title: 'Cookie e Tecnologie di Tracciamento',
+  privacy_section15_title: 'Cookie e Tracciamento',
   privacy_section15_text:
-    "Keysoft NON utilizza cookie, web beacon, pixel o altre tecnologie di tracciamento. L'applicazione non raccoglie dati di telemetria, analytics o statistiche di utilizzo.",
+    "KeySoft NON utilizza cookie, web beacon, pixel o altre tecnologie di tracciamento. L'applicazione non integra strumenti di telemetria, analytics o statistiche di utilizzo; gli unici dati tecnici di servizio sono quelli di Expo Updates descritti al §6.",
   privacy_section16_title: 'Conformità GDPR',
   privacy_section16_text:
     'Questa applicazione è progettata secondo i principi del Regolamento Generale sulla Protezione dei Dati (UE) 2016/679:',
-  privacy_gdpr_design: 'Privacy fin dalla progettazione',
-  privacy_gdpr_design_desc: 'Architettura senza raccolta dati esterni',
-  privacy_gdpr_default: 'Privacy come impostazione predefinita',
-  privacy_gdpr_default_desc: 'Impostazioni di massima sicurezza abilitate di default',
-  privacy_gdpr_minimization: 'Minimizzazione dei Dati',
+  privacy_gdpr_design: 'Privacy by design',
+  privacy_gdpr_design_desc: 'Architettura senza raccolta di dati esterni',
+  privacy_gdpr_default: 'Privacy by default',
+  privacy_gdpr_default_desc:
+    'Impostazioni protettive predefinite: vault cifrato, nessun account, nessun tracciamento, blocco automatico dopo 60 secondi in background; le funzioni aggiuntive (biometria, protezione screenshot) sono facoltative e disattivate per impostazione predefinita',
+  privacy_gdpr_minimization: 'Minimizzazione dei dati',
   privacy_gdpr_minimization_desc: 'Vengono memorizzati solo i dati strettamente necessari',
-  privacy_gdpr_control: "Controllo dell'Utente",
-  privacy_gdpr_control_desc: 'Controllo totale su tutti i dati',
-  privacy_gdpr_profiling: 'Nessuna Profilazione',
-  privacy_gdpr_profiling_desc: 'Nessuna decisione automatizzata o profilazione',
+  privacy_gdpr_control: "Controllo dell'utente",
+  privacy_gdpr_control_desc: "Controllo totale sui propri dati dall'interfaccia dell'app",
+  privacy_gdpr_profiling: 'Nessuna profilazione',
+  privacy_gdpr_profiling_desc: 'Nessuna decisione automatizzata e nessuna profilazione',
   privacy_section17_title: 'Diritto di Reclamo',
   privacy_section17_text:
     "Gli utenti hanno il diritto di presentare un reclamo all'autorità di controllo se ritengono che i loro diritti sulla protezione dei dati siano stati violati.",
@@ -751,7 +773,7 @@ export const it = {
   privacy_section19_title: 'Contatti',
   privacy_section19_text:
     'Per qualsiasi domanda relativa a questa Informativa sulla privacy o al trattamento dei dati personali:',
-  privacy_version_text: 'Versione documento: 3.1',
+  privacy_version_text: 'Versione documento: 3.2',
 
   // Notes
   personal_notes: 'Note personali',

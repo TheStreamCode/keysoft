@@ -1,5 +1,6 @@
 import * as StorageService from '../../services/storage/storageService';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { File } from 'expo-file-system';
 import * as SecureStore from 'expo-secure-store';
 import { Password } from '../../models/Password';
 import { Note } from '../../models/Note';
@@ -503,7 +504,14 @@ describe('StorageService', () => {
   });
 
   describe('Data reset', () => {
-    it('removes only Keysoft-owned AsyncStorage records', async () => {
+    it('removes only Keysoft-owned AsyncStorage records, including notification history', async () => {
+      const stored = new Map<string, string>([
+        ['keysoft_notifications', JSON.stringify([{ id: 'notification-1', read: false }])],
+      ]);
+      (AsyncStorage.multiRemove as jest.Mock).mockImplementation(async (keys: string[]) => {
+        keys.forEach((key) => stored.delete(key));
+      });
+
       await StorageService.clearAllData();
 
       expect(AsyncStorage.multiRemove).toHaveBeenCalledWith(
@@ -512,9 +520,28 @@ describe('StorageService', () => {
           'keysoft_passwords',
           'keysoft_categories',
           'keysoft_notes',
+          'keysoft_notifications',
         ]),
       );
       expect(AsyncStorage.clear).not.toHaveBeenCalled();
+      expect(stored.size).toBe(0);
+    });
+
+    it('deletes every persisted custom avatar file during reset', async () => {
+      const deleteSpy = jest.spyOn(File.prototype, 'delete');
+
+      await StorageService.clearAllData();
+
+      expect(deleteSpy).toHaveBeenCalledTimes(5);
+    });
+
+    it('still clears the remaining avatar files when one deletion fails', async () => {
+      const deleteSpy = jest.spyOn(File.prototype, 'delete').mockImplementationOnce(() => {
+        throw new Error('avatar file is busy');
+      });
+
+      await expect(StorageService.clearAllData()).resolves.toBeUndefined();
+      expect(deleteSpy).toHaveBeenCalledTimes(5);
     });
   });
 

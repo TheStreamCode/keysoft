@@ -4,6 +4,19 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Reset app now also removes the local security-notification history
+  (`keysoft_notifications`) and every persisted custom profile avatar file
+  (`keysoft-profile-avatar.*`) from the app's private storage, so a reset leaves no
+  user data behind.
+- Synchronizes the in-app privacy notice (document version 3.2, 14 December 2026) with
+  the policy published on mikesoft.it: Android 7.0 minimum, custom avatar and
+  notification history, Expo Updates legal basis and processor details, right to
+  restriction, optional screenshot protection, clipboard handling, KS1-PW1 backups,
+  privacy by default wording, and the dedicated `info@mikesoft.it` privacy contact
+  while the support address remains `support@mikesoft.it`.
+
 ## [3.3.4] - 2026-12-13
 
 ### Release

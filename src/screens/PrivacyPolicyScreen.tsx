@@ -16,7 +16,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAlert } from '../contexts/AlertContext';
 import { DesignSystem } from '../constants/designSystem';
 import { Theme } from '../constants/theme';
-import { SUPPORT_EMAIL, WEBSITE_HOST, WEBSITE_URL } from '../constants/contact';
+import { PRIVACY_EMAIL, WEBSITE_HOST, WEBSITE_URL } from '../constants/contact';
 import { copyPlainTextWithFeedback } from '../utils/clipboardUtils';
 import { useResponsiveLayout } from '../utils/responsive';
 import { useWebScrollFix } from '../utils/webScrollFix';
@@ -102,7 +102,7 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
   useWebScrollFix();
 
   const handleEmailPress = async () => {
-    await copyPlainTextWithFeedback(SUPPORT_EMAIL, notify, {
+    await copyPlainTextWithFeedback(PRIVACY_EMAIL, notify, {
       successMessage: t('support_email_copied'),
       errorMessage: t('copy_error_message'),
     });
@@ -179,12 +179,12 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
               <Text style={styles.companyDetail}>{t('privacy_vat')}</Text>
               <TouchableOpacity
                 accessibilityRole="link"
-                accessibilityLabel={SUPPORT_EMAIL}
+                accessibilityLabel={PRIVACY_EMAIL}
                 onPress={handleEmailPress}
               >
                 <Text style={styles.companyLink}>
                   {t('email_label')}
-                  {SUPPORT_EMAIL}
+                  {PRIVACY_EMAIL}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -215,6 +215,8 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
               <Text style={styles.bulletPoint}>{t('privacy_section3_1_bullet4')}</Text>
               <Text style={styles.bulletPoint}>{t('privacy_section3_1_bullet5')}</Text>
               <Text style={styles.bulletPoint}>{t('privacy_section3_1_bullet6')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section3_1_bullet7')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section3_1_bullet8')}</Text>
             </View>
 
             <Text style={styles.subSectionTitle}>
@@ -311,6 +313,10 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
                 {t('privacy_rights_portability_desc')}
               </Text>
               <Text style={styles.bulletPoint}>
+                • <Text style={styles.bold}>{t('privacy_rights_restriction')}</Text>:{' '}
+                {t('privacy_rights_restriction_desc')}
+              </Text>
+              <Text style={styles.bulletPoint}>
                 • <Text style={styles.bold}>{t('privacy_rights_objection')}</Text>:{' '}
                 {t('privacy_rights_objection_desc')}
               </Text>
@@ -318,7 +324,7 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
             <Text style={styles.paragraph}>
               {t('privacy_contact_text')}
               <TouchableOpacity onPress={handleEmailPress} style={styles.inlineLink}>
-                <Text style={styles.linkText}>{SUPPORT_EMAIL}</Text>
+                <Text style={styles.linkText}>{PRIVACY_EMAIL}</Text>
               </TouchableOpacity>
             </Text>
           </View>
@@ -358,6 +364,10 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
               <Text style={styles.bulletPoint}>{t('privacy_section10_bullet3')}</Text>
               <Text style={styles.bulletPoint}>{t('privacy_section10_bullet4')}</Text>
               <Text style={styles.bulletPoint}>{t('privacy_section10_bullet5')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section10_bullet6')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section10_bullet7')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section10_bullet8')}</Text>
+              <Text style={styles.bulletPoint}>{t('privacy_section10_bullet9')}</Text>
             </View>
           </View>
 
@@ -384,6 +394,7 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
               <Text style={styles.bulletPoint}>{t('privacy_section12_bullet6')}</Text>
             </View>
             <Text style={styles.paragraph}>{t('privacy_section12_text2')}</Text>
+            <Text style={styles.paragraph}>{t('privacy_section12_expo_updates')}</Text>
           </View>
 
           {/* Permessi dell'App */}
@@ -519,10 +530,10 @@ const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ navigation })
             <View style={styles.contactInfo}>
               <TouchableOpacity
                 accessibilityRole="link"
-                accessibilityLabel={SUPPORT_EMAIL}
+                accessibilityLabel={PRIVACY_EMAIL}
                 onPress={handleEmailPress}
               >
-                <Text style={styles.contactLink}>{SUPPORT_EMAIL}</Text>
+                <Text style={styles.contactLink}>{PRIVACY_EMAIL}</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 accessibilityRole="link"

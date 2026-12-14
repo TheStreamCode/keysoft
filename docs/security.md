@@ -145,7 +145,7 @@ Expected behavior:
 - Clearing a password or note collection requires an active vault key and is blocked after a decryption error.
 - Master-key verifier metadata is written to SecureStore before its in-memory cache is updated. A failed SecureStore write leaves the previously persisted and cached verifier unchanged.
 - Initial PIN setup refuses to replace existing verifier metadata. If first-time database initialization fails after saving a new verifier, that verifier is removed and authentication/key state is cleared before setup reports failure.
-- Reset removes only Keysoft-owned AsyncStorage keys; it must not call the process-wide `AsyncStorage.clear()` API.
+- Reset removes only Keysoft-owned AsyncStorage keys (including `keysoft_notifications`), persisted custom profile avatar files, and SecureStore keys; it must not call the process-wide `AsyncStorage.clear()` API.
 
 ## Randomness
 

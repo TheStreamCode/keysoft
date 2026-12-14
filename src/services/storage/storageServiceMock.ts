@@ -10,6 +10,7 @@ const STORAGE_KEYS = {
   PASSWORDS: 'keysoft_mock_passwords',
   CATEGORIES: 'keysoft_mock_categories',
   NOTES: 'keysoft_mock_notes',
+  NOTIFICATIONS: 'keysoft_notifications',
   MASTER_KEY_INFO: 'keysoft_mock_master_key_info',
   BIOMETRIC_KEY: 'keysoft_mock_biometric_key',
 };
