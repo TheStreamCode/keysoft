@@ -1,0 +1,1 @@
+Questa versione migliora la privacy e la gestione dei dati: il ripristino dell'app elimina anche la cronologia delle notifiche e l'avatar personalizzato, e l'informativa sulla privacy è stata aggiornata e resa più chiara.

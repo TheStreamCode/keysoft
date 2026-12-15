@@ -2,14 +2,15 @@
 
 ## Release Readiness Checklist
 
-Current source release: Keysoft 3.3.4, Android build target versionCode 136. Play Console
+Current source release: Keysoft 3.3.5, Android build target versionCode 137. Play Console
 remains authoritative for the current production version; verify it before submitting. EAS
-remote versioning remains authoritative for Android builds. This source release aligns the
-toolchain to Expo SDK 58.1.3 and React Native 0.88.2, hardens clipboard, backup-import and i18n
-behavior, applies the Nocturne Sharpened UI/UX overhaul with locally bundled IBM Plex Sans and
-IBM Plex Mono fonts and a bundled default avatar, and keeps the Android 16 / 16 KB Play release
-gates documented. iOS remains a cloud-simulator compatibility target and is not an App Store
-release target.
+remote versioning remains authoritative for Android builds. This source release completes the
+privacy and Google Play alignment: reset removes notification history and custom avatar files,
+the in-app notice is synchronized with the public policy (document version 3.2, 14 December
+2026) and links to `https://mikesoft.it/keysoft-policy/`, the policy explicitly states that no
+personal data is sold or shared for advertising or marketing, and README/release links use the
+working canonical policy URL. iOS remains a cloud-simulator compatibility target and is not an
+App Store release target.
 
 Before preparing a release:
 
@@ -53,11 +54,11 @@ Application version data is maintained in:
 - `app.config.js`
 - Android native configuration where applicable
 
-For the 3.3.4 source release, `app.config.js` uses `version: "3.3.4"`,
-`android.versionCode: 136`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
+For the 3.3.5 source release, `app.config.js` uses `version: "3.3.5"`,
+`android.versionCode: 137`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
 value mirrors the target for manifest visibility but does not control the EAS counter. Because
-EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.4. The
-3.3.4 build targets remote versionCode 136. Play Console remains authoritative for the current
+EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.5. The
+3.3.5 build targets remote versionCode 137. Play Console remains authoritative for the current
 production version; verify it before submitting. The production workflow increments the remote
 Android value on every build and submits the matching app bundle to Google Play.
 

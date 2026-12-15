@@ -1,0 +1,1 @@
+This release improves privacy and data handling: resetting the app now also clears the notification history and custom avatar, and the privacy policy has been updated for clarity.

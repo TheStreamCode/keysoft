@@ -4,6 +4,12 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+## [3.3.5] - 2026-12-15
+
+### Release
+
+- Bumps the app version to 3.3.5 and the Android production target to versionCode 137.
+
 ### Fixed
 
 - Reset app now also removes the local security-notification history
