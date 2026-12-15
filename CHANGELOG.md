@@ -4,6 +4,14 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+## [3.3.6] - 2026-12-15
+
+### Release
+
+- Bumps the app version to 3.3.6 and the Android production target to versionCode 138.
+- Keeps the Expo SDK 58 patch set aligned, updates React Navigation, Babel tooling, Prettier
+  and globals, and extends the Dependabot ignore rules for Expo-pinned packages.
+
 ### Fixed
 
 - Corrects the in-app privacy notice to document version 3.3 dated 15 December 2026: exports
@@ -21,7 +29,7 @@ All notable project changes are documented here.
   navigation and default avatar, AGP 9.2.1, privacy contact details, iOS PIN testing and
   historical review records.
 - Replaces the README product screenshots with current Nocturne Sharpened UI captures
-  (Italian, light theme, 390x844) and updates the third-party notices inventory for 3.3.5.
+  (Italian, light theme, 390x844) and refreshes the third-party notices inventory.
 
 ## [3.3.5] - 2026-12-15
 
