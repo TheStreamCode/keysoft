@@ -39,7 +39,7 @@ Run the core workflow in both light and dark appearance, English and Italian, an
 
 Verify:
 
-1. First launch, master-password setup, lock, password login, incorrect-password handling, and auto-lock.
+1. First launch, six-digit master PIN setup, lock, PIN login, incorrect-PIN handling, and auto-lock.
 2. Create, view, edit, search, copy, and delete credentials; create and edit secure notes.
 3. Vault-health weak, reused, and expired findings without revealing secret values.
 4. Backup export/import using synthetic vault data and user-selected files.

@@ -3,9 +3,11 @@
 Original review date: 2026-06-17
 Latest update: 2026-10-23
 
-Current source release target: Keysoft 3.3.2, Android versionCode 131. Google Play remains on
-Keysoft 3.3.1, versionCode 130, until the new production bundle is submitted manually. iOS
-simulator readiness remains outside the App Store release scope.
+> Historical audit trail through 2026-10-23. This document records the former pre-build
+> security and UI review findings and status at that date; it is not a current release or
+> Google Play status statement. Current records live in
+> [`releases/3.3.5.md`](releases/3.3.5.md), [`release.md`](release.md),
+> [`security.md`](security.md), and [`design/ui-ux-review.md`](design/ui-ux-review.md).
 
 ## Executive Summary
 

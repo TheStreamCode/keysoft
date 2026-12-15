@@ -97,7 +97,7 @@ The i18n regression test in `src/__tests__/i18n` verifies:
 
 - Italian and English dictionaries contain the same keys.
 - Translation keys are not duplicated.
-- Statically referenced `t('key')` and `this.t('key')` calls exist in both dictionaries.
+- Statically referenced `t('key')`, `this.t('key')` and `translate('key')` calls exist in both dictionaries.
 - Interpolation placeholders such as `{count}` and `{daysAgo}` match across languages.
 - Known user-facing fallback strings do not return as hardcoded UI text.
 
@@ -146,6 +146,12 @@ bun run verify
 Dependabot uses the Bun ecosystem on a weekly schedule and must update both
 `package.json` and `bun.lock`. CI never relaxes the lockfile check for automation:
 all actors run `bun install --frozen-lockfile`.
+
+Dependabot patch and minor updates can auto-merge after the required checks pass; major
+updates stay manual. Expo-pinned packages and `@testing-library/react-native` majors are
+ignored. Since 2 December 2026 GitHub blocks `pull_request_target` by default in public
+repositories, so the repository Actions policy "Allow pull_request_target for Dependabot
+auto-merge" allows it only for `.github/workflows/dependabot-auto-merge.yml`.
 
 Keep Expo-native packages on the versions selected by `expo install`. Major upgrades of Expo, React Native, React, Jest, ESLint, or TypeScript require a coordinated migration and must not be forced through transitive overrides. Remove a direct dependency only after confirming it has no source, configuration, script, or native-plugin consumer and completing the full verification plus Android export.
 

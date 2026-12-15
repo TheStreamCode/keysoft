@@ -4,6 +4,25 @@ All notable project changes are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Corrects the in-app privacy notice to document version 3.3 dated 15 December 2026: exports
+  are always password-encrypted in the KS1-PW1 format and the app offers no plaintext export
+  option. The 3.3.5 notice (document version 3.2) incorrectly described plaintext export as an
+  available choice; the public policy is updated to the same revision.
+- Aligns the 3.3.4 and 3.3.5 release notes with the published GitHub Releases, including EAS
+  production build and tag-workflow Google Play submission and promotion outcomes.
+
+### Documentation
+
+- Updates governance, branch-protection and Dependabot auto-merge documentation to match the
+  current repository settings.
+- Corrects stale technical documentation for React Native 0.88.2, Nocturne Sharpened
+  navigation and default avatar, AGP 9.2.1, privacy contact details, iOS PIN testing and
+  historical review records.
+- Replaces the README product screenshots with current Nocturne Sharpened UI captures
+  (Italian, light theme, 390x844) and updates the third-party notices inventory for 3.3.5.
+
 ## [3.3.5] - 2026-12-15
 
 ### Release

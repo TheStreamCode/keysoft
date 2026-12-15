@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Keysoft includes open-source dependencies. The inventory below records the direct runtime dependencies resolved for Keysoft 3.3.2. Transitive packages and their license files remain available in the package distribution and lockfile.
+Keysoft includes open-source dependencies. The inventory below records the direct runtime dependencies resolved for Keysoft 3.3.5. Transitive packages and their license files remain available in the package distribution and lockfile.
 
 Unless noted otherwise, these direct dependencies are licensed under the MIT License:
 
@@ -9,7 +9,7 @@ Unless noted otherwise, these direct dependencies are licensed under the MIT Lic
 - Navigation and UI: `@react-navigation/native`, `@react-navigation/native-stack`, `@react-navigation/stack`, `@react-navigation/bottom-tabs`, and `@react-native-community/slider`.
 - Storage and utilities: `@react-native-async-storage/async-storage`, `crypto-js`, and `zod`.
 
-TypeScript is licensed under Apache-2.0.
+`typescript` is licensed under Apache-2.0.
 
 ## Fonts
 

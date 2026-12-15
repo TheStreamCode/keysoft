@@ -188,7 +188,7 @@ export const it = {
     "Gli indirizzi email inseriti come parte di una credenziale restano nel vault locale e non sono accessibili allo sviluppatore. I segreti del vault sono crittografati in archivio. I backup sono creati solo su iniziativa dell'utente.",
   privacy_section3_3_title: 'Sicurezza dei dati e degli indirizzi email',
   privacy_policy_data_security:
-    "L'esportazione è crittografata con una password per impostazione predefinita; l'utente può scegliere di esportare in chiaro, assumendosene la responsabilità. Il file viene creato nella memoria privata dell'app e consegnato solo all'app scelta dall'utente tramite il selettore di condivisione di Android; KeySoft non invia i backup a server esterni.",
+    'L’esportazione è sempre crittografata con una password nel formato KS1-PW1; l’app non offre alcuna opzione per esportare in chiaro. Il file viene creato nella memoria privata dell’app e consegnato solo all’app scelta dall’utente tramite il selettore di condivisione di Android; KeySoft non invia i backup a server esterni.',
   notification_types: 'Tipi di notifiche',
   notification_types_description: 'Gestisci quali notifiche vuoi ricevere',
   data: 'Dati',
@@ -578,7 +578,7 @@ export const it = {
   // Privacy Policy
   back: 'Indietro',
   privacy_title: 'Informativa sulla privacy - Keysoft',
-  privacy_last_updated: 'Ultimo aggiornamento: 14 dicembre 2026',
+  privacy_last_updated: 'Ultimo aggiornamento: 15 dicembre 2026',
   privacy_section1_title: 'Titolare del Trattamento',
   privacy_section1_text: 'Il Titolare del trattamento dei dati personali è:',
   privacy_controller_by: 'di Michael Gasperini',
@@ -716,7 +716,7 @@ export const it = {
     'Scopo: Visualizzare avvisi di sicurezza locali (password deboli, avvisi di blocco automatico, promemoria backup). Utilizzo dati: Tutte le notifiche sono generate e visualizzate localmente. Nessun dato viene inviato a server esterni.',
   privacy_section13_3_title: 'Accesso File/Storage',
   privacy_section13_3_text:
-    "Scopo: Necessario per le funzionalità di Backup e Ripristino (Import/Export). Utilizzo dati: L'app accede solo ai file che l'utente seleziona esplicitamente. L'esportazione è crittografata con una password per impostazione predefinita; l'utente può scegliere di esportare in chiaro, assumendosene la responsabilità.",
+    'Scopo: Necessario per le funzionalità di Backup e Ripristino (Import/Export). Utilizzo dati: L’app accede solo ai file che l’utente seleziona esplicitamente. L’esportazione è sempre crittografata con una password nel formato KS1-PW1; l’app non offre alcuna opzione per esportare in chiaro.',
   privacy_section13_4_title: 'Protezione Schermo (Flag Secure)',
   privacy_section13_4_text:
     "Scopo: Proteggere informazioni sensibili da screenshot e registrazioni dello schermo. Utilizzo dati: Funzionalità facoltativa, attivabile dalle impostazioni e disattivata per impostazione predefinita. Non accede né memorizza alcun dato; chiede al sistema operativo di non catturare il contenuto dello schermo quando l'app è attiva.",
@@ -775,7 +775,7 @@ export const it = {
   privacy_section19_text:
     'Per qualsiasi domanda relativa a questa Informativa sulla privacy o al trattamento dei dati personali:',
   privacy_online_link: "Visualizza l'informativa online",
-  privacy_version_text: 'Versione documento: 3.2',
+  privacy_version_text: 'Versione documento: 3.3',
 
   // Notes
   personal_notes: 'Note personali',

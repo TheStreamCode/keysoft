@@ -93,6 +93,7 @@ describe('Apache legal notices', () => {
       const documentVersion = /privacy_version_text:\s*'([^']*)'/.exec(translations)?.[1];
       expect(documentVersion).toBeTruthy();
       expect(documentVersion).not.toMatch(/\d+\.\d+\.\d+/);
+      expect(documentVersion).toContain('3.3');
 
       // Section numbering is rendered by PrivacyPolicyScreen from the order of its
       // heading list, which is what keeps inserting a section from renumbering both
@@ -102,7 +103,15 @@ describe('Apache legal notices', () => {
 
     expect(italian).toContain('token casuali');
     expect(italian).toContain('metriche di prestazione');
-    expect(italian).toContain('14 dicembre 2026');
+    expect(italian).toContain('15 dicembre 2026');
+    expect(italian).toContain(
+      'L’esportazione è sempre crittografata con una password nel formato KS1-PW1; l’app non offre alcuna opzione per esportare in chiaro.',
+    );
+    expect(italian).toContain(
+      'L’app accede solo ai file che l’utente seleziona esplicitamente. L’esportazione è sempre crittografata con una password nel formato KS1-PW1; l’app non offre alcuna opzione per esportare in chiaro.',
+    );
+    expect(italian).not.toContain('esportare in chiaro, assumendosene');
+    expect(italian).not.toContain('crittografata con una password per impostazione predefinita');
     expect(italian).toContain('legittimo interesse');
     expect(italian).toContain('650 Industries');
     expect(italian).toContain('EU-U.S. Data Privacy Framework');
@@ -115,7 +124,15 @@ describe('Apache legal notices', () => {
     expect(italian).toContain('Architettura locale senza account');
     expect(english).toContain('randomized tokens');
     expect(english).toContain('performance metrics');
-    expect(english).toContain('14 December 2026');
+    expect(english).toContain('15 December 2026');
+    expect(english).toContain(
+      'Exports are always password-encrypted in the KS1-PW1 format; the app offers no unencrypted (plaintext) export option.',
+    );
+    expect(english).toContain(
+      'The app accesses only files explicitly selected by the user. Exports are always password-encrypted in the KS1-PW1 format; the app offers no unencrypted (plaintext) export option.',
+    );
+    expect(english).not.toContain('choose an unencrypted export');
+    expect(english).not.toContain('encrypted by default');
     expect(english).toContain('legitimate interest');
     expect(english).toContain('650 Industries');
     expect(english).toContain('EU-U.S. Data Privacy Framework');
