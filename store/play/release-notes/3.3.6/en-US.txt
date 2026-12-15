@@ -1,0 +1,1 @@
+This version updates the privacy notice to describe precisely how backups are protected: exports are always password-encrypted. We also kept the app's libraries up to date.

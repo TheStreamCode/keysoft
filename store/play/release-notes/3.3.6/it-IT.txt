@@ -1,0 +1,1 @@
+Questa versione aggiorna l'informativa sulla privacy per descrivere con precisione come vengono protetti i backup: le esportazioni sono sempre cifrate con password. Abbiamo inoltre mantenuto aggiornate le librerie dell'app.

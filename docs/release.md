@@ -2,20 +2,19 @@
 
 ## Release Readiness Checklist
 
-Current source release: Keysoft 3.3.5, Android build target versionCode 137. Play Console
+Current source release: Keysoft 3.3.6, Android build target versionCode 138. Play Console
 remains authoritative for the current production version; verify it before submitting. EAS
 remote versioning remains authoritative for Android builds.
 
-The latest published release, Keysoft 3.3.5 (versionCode 137), shipped privacy notice document
-version 3.2 and completed the privacy and Google Play alignment (reset removes notification
-history and custom avatar files). Current `main` keeps package version 3.3.5 while preparing
-the corrected privacy notice, document version 3.3 dated 15 December 2026: exports are always
-password-encrypted in the KS1-PW1 format and the app offers no plaintext export option. The
-in-app notice is synchronized with the public policy at `https://mikesoft.it/keysoft-policy/`;
-the English policy at `https://mikesoft.it/en/keysoft-policy/` is also live (both verified
-HTTP 200). The policy explicitly states that no personal data is sold or shared for
-advertising or marketing, and README/release links use the canonical policy URL. iOS remains a
-cloud-simulator compatibility target and is not an App Store release target.
+Keysoft 3.3.6 ships the corrected privacy notice, document version 3.3 dated 15 December
+2026: exports are always password-encrypted in the KS1-PW1 format and the app offers no
+plaintext export option. The in-app notice is synchronized with the public policy at
+`https://mikesoft.it/keysoft-policy/`; the English policy at
+`https://mikesoft.it/en/keysoft-policy/` is also live (both verified HTTP 200). The policy
+explicitly states that no personal data is sold or shared for advertising or marketing, and
+README/release links use the canonical policy URL. The release also keeps the Expo SDK 58 patch
+set aligned and includes maintenance dependency updates. iOS remains a cloud-simulator
+compatibility target and is not an App Store release target.
 
 Before preparing a release:
 
@@ -59,11 +58,11 @@ Application version data is maintained in:
 - `app.config.js`
 - Android native configuration where applicable
 
-For the 3.3.5 source release, `app.config.js` uses `version: "3.3.5"`,
-`android.versionCode: 137`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
+For the 3.3.6 source release, `app.config.js` uses `version: "3.3.6"`,
+`android.versionCode: 138`, and an iOS simulator baseline of `ios.buildNumber: "1"`. The local
 value mirrors the target for manifest visibility but does not control the EAS counter. Because
-EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.5. The
-3.3.5 build targets remote versionCode 137. Play Console remains authoritative for the current
+EAS Update uses the `appVersion` runtime policy, this release uses native runtime 3.3.6. The
+3.3.6 build targets remote versionCode 138. Play Console remains authoritative for the current
 production version; verify it before submitting. The production workflow increments the remote
 Android value on every build and submits the matching app bundle to Google Play.
 
