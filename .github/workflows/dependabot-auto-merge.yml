@@ -18,6 +18,10 @@ name: Dependabot auto-merge
 # out and runs the pull request's code, because untrusted code would inherit those
 # permissions — this workflow never checks out the PR, it only reads metadata and
 # calls the API.
+#
+# Since 2 December 2026 GitHub blocks pull_request_target by default in public
+# repositories. The repository Actions policy "Allow pull_request_target for
+# Dependabot auto-merge" explicitly allows the event for this workflow file only.
 
 on: pull_request_target
 

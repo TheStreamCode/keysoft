@@ -60,6 +60,10 @@ updates:
       # Babel 8 is a breaking major for the Jest transform; migrate deliberately.
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
+      # @testing-library/react-native 14 made render/renderHook async; every
+      # screen test needs a deliberate migration before that major.
+      - dependency-name: "@testing-library/react-native"
+        update-types: ["version-update:semver-major"]
       # ESLint 10 has no support in eslint-plugin-react yet.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
