@@ -50,13 +50,17 @@ updates:
       - dependency-name: "react-native-safe-area-context"
       - dependency-name: "react-native-worklets"
       - dependency-name: "@react-native-community/slider"
+      - dependency-name: "@react-native-async-storage/async-storage"
+      # Reanimated, Screens, and Web are versioned by the Expo SDK, and the
+      # React Native Jest preset must match the installed react-native.
+      - dependency-name: "react-native-reanimated"
+      - dependency-name: "react-native-screens"
+      - dependency-name: "react-native-web"
+      - dependency-name: "@react-native/jest-preset"
       # Babel 8 is a breaking major for the Jest transform; migrate deliberately.
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
       # ESLint 10 has no support in eslint-plugin-react yet.
       - dependency-name: "eslint"
-        update-types: ["version-update:semver-major"]
-      # AsyncStorage 3 removed multiGet/multiSet; migrate deliberately.
-      - dependency-name: "@react-native-async-storage/async-storage"
         update-types: ["version-update:semver-major"]
 
