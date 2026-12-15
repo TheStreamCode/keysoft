@@ -372,13 +372,15 @@ residual risk.
 - Sentence case replaces decorative uppercase overlines.
 - New IT/EN keys: note color names, export/import descriptions, logout/reset
   descriptions. Parity and placeholder tests stay green.
-- `support@mikesoft.it` and the contact constants were not modified.
+- The support address stayed `support@mikesoft.it`. Keysoft 3.3.5 later extended
+  `src/constants/contact.ts` with `info@mikesoft.it` and `PRIVACY_POLICY_URL` for the privacy
+  notice and public policy link.
 
 ## Verification
 
-- `bun run verify` passed: Prettier check, TypeScript, ESLint, 38 Jest suites / 268 tests
-  (including the design-system contrast/responsive tests and IT/EN parity) and Expo
-  Doctor 20/20.
+- Final combined verification: `bun run verify` passed with Prettier check, TypeScript,
+  ESLint, 39 Jest suites / 277 tests (including the design-system contrast/responsive tests
+  and IT/EN parity) and Expo Doctor 20/20.
 - `bun x expo export --platform android` and `--platform ios` passed; the six IBM Plex
   files are present in both export asset sets.
 - Web checks: the token focus ring is visible (`2px solid #2456D6`, offset 2px) and

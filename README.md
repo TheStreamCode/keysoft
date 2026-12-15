@@ -49,7 +49,7 @@ through EAS; see the [release guide](docs/release.md).
 
 ### Product tour
 
-The screenshots below are taken from the production Android listing on Google Play.
+The screenshots below are current Nocturne Sharpened UI captures (Italian, light theme, 390x844).
 
 | Quick entry | Password generator | Secure notes | Encrypted backups |
 | --- | --- | --- | --- |

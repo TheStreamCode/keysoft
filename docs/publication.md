@@ -22,7 +22,7 @@ publicly reviewable.
 - Review `README.md`, `LICENSE`, `COPYRIGHT.md`, `TRADEMARKS.md`,
   `SECURITY.md`, and `CONTRIBUTING.md`.
 - Confirm the README leads with a clear product promise, a working store call to action,
-  current production screenshots, and links to privacy, security, and the latest release.
+  current UI screenshots, and links to privacy, security, and the latest release.
 - Keep exact test/dependency snapshots in dated audits or releases instead of duplicating
   fast-stale counters in the product overview.
 - Configure a repository social preview using a first-party image of at least 640x320 and
@@ -86,11 +86,12 @@ The public repository is `TheStreamCode/keysoft` and uses `main` as the default
 branch. The current branch protection policy requires:
 
 - the `Validate` CI status check to pass;
-- one approving pull request review;
-- stale reviews to be dismissed after new commits;
+- approving reviews are not required by the current protection (required
+  approving review count is 0), though reviews are welcome;
+- stale reviews are dismissed after new commits;
 - conversation resolution before merge;
 - linear history;
-- force pushes and branch deletion to remain disabled.
+- force pushes and branch deletion are disabled.
 
 GitHub personal repositories do not support user/team push restrictions in the
 classic branch protection API. The repository is therefore configured with

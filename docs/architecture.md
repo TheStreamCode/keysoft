@@ -9,7 +9,7 @@ Keysoft is an offline-first React Native application built with Expo. The archit
 | Layer           | Technology                         |
 | --------------- | ---------------------------------- |
 | App framework   | Expo SDK 58                        |
-| UI runtime      | React Native 0.88.1                |
+| UI runtime      | React Native 0.88.2                |
 | Language        | TypeScript, strict mode            |
 | Navigation      | React Navigation v7                |
 | Package manager | Bun                                |
@@ -42,7 +42,8 @@ Screens own presentation state and user interactions. They should not implement 
 The presentation layer follows the Nocturne design system, documented in
 [design-system.md](design-system.md): semantic light/dark color tokens, a 4pt spacing
 grid, a shared type scale, compact outlined controls, bounded responsive content,
-a flat five-slot tab bar, and copy-first read views separated from edit forms.
+four labelled tabs with a separate filled add action above the bar, and copy-first read
+views separated from edit forms.
 `src/constants/layout.ts` defines the compact/medium/expanded/large window classes
 and `useResponsiveLayout` resolves columns, gutters, content widths and landscape
 states from them. `ScreenWrapper` owns the horizontal gutter and centered content
@@ -50,7 +51,11 @@ width. Shared dialog, bottom-sheet, toast, motion, and PIN-keypad primitives liv
 under `src/components/ui`; motion honors the operating-system reduced-motion
 preference and is limited to opacity and transform effects.
 
-`ProfileAvatar` owns photo rendering and the initial-based fallback across unlock, vault, and settings surfaces. `KeysoftMark` renders the canonical shield-and-eye asset in onboarding, matching the launcher, adaptive, splash, and web artwork configured in `app.config.js`.
+`ProfileAvatar` owns photo rendering across unlock, vault, and settings surfaces. It renders the
+bundled neon default `assets/default-avatar.png` when no custom URI is set or a stored image
+cannot be decoded, keeping the letter initial only as a last-resort fallback. `KeysoftMark`
+renders the canonical shield-and-eye asset in onboarding, matching the launcher, adaptive,
+splash, and web artwork configured in `app.config.js`.
 
 The compact Settings layout is the single settings surface. It keeps email support, the in-app privacy notice, open-source notices, and GitHub Sponsors directly reachable; regression tests verify those public actions in the rendered source tree.
 
@@ -134,11 +139,12 @@ A top-level error boundary (`src/components/ErrorBoundary.tsx`) wraps the naviga
 
 ## Storage Boundaries
 
-| Storage      | Contents                                                                                             |
-| ------------ | ---------------------------------------------------------------------------------------------------- |
-| AsyncStorage | Encrypted passwords, encrypted notes, categories, preferences, and the saved profile-image reference |
-| SecureStore  | Master key verifier metadata; optional biometric vault key protected by device authentication        |
-| Memory only  | Active vault key and decrypted vault cache                                                           |
+| Storage          | Contents                                                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| AsyncStorage     | Encrypted passwords, encrypted notes, categories, preferences, notification history (`keysoft_notifications`), and the saved profile-image reference |
+| SecureStore      | Master key verifier metadata; optional biometric vault key protected by device authentication                           |
+| App-private files | Persisted custom profile avatar files under `Paths.document`                                                           |
+| Memory only      | Active vault key and decrypted vault cache                                                                              |
 
 The active vault key must never be written to AsyncStorage or logs. The only persistence exception is biometric unlock: when the user enables biometrics from an authenticated session, `StorageService` stores the current vault key in SecureStore with `requireAuthentication` and device-only keychain accessibility. If that SecureStore item is missing, invalidated, or stale, biometric login disables biometrics and the user must log in with PIN before re-enabling it.
 
@@ -150,7 +156,8 @@ Failure reasons must not contain PINs, vault keys, password values, note content
 
 ## Import and Export
 
-Exports are user-initiated. Encrypted exports use `KS1-PW1`, which wraps:
+Exports are user-initiated and always encrypted in the `KS1-PW1` format; the app offers no
+plaintext export option. The `KS1-PW1` payload wraps:
 
 - KDF salt and parameters.
 - KS1 ciphertext.

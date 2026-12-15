@@ -99,7 +99,7 @@
 
 - Keep `bun.lock` committed and frozen in normal CI runs.
 - Pin third-party GitHub Actions to full commit SHAs and keep workflow permissions minimal.
-- Do not weaken the required `Validate` branch-protection check or bypass human review for dependency updates.
+- Keep the required `Validate` branch-protection check and the Dependabot ignore rules intact. Major Dependabot updates stay manual; minor and patch Dependabot updates may auto-merge only after the required checks pass.
 - Do not modify design, icons, or visual assets unless the task explicitly requests it. Lossless size optimization must preserve format, proportions, transparency, and visual quality.
 - Never run EAS build, submit, deployment, tag, push, or release commands without explicit approval; these create external changes or consume cloud resources.
 

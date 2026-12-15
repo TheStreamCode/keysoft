@@ -4,13 +4,18 @@
 
 Current source release: Keysoft 3.3.5, Android build target versionCode 137. Play Console
 remains authoritative for the current production version; verify it before submitting. EAS
-remote versioning remains authoritative for Android builds. This source release completes the
-privacy and Google Play alignment: reset removes notification history and custom avatar files,
-the in-app notice is synchronized with the public policy (document version 3.2, 14 December
-2026) and links to `https://mikesoft.it/keysoft-policy/`, the policy explicitly states that no
-personal data is sold or shared for advertising or marketing, and README/release links use the
-working canonical policy URL. iOS remains a cloud-simulator compatibility target and is not an
-App Store release target.
+remote versioning remains authoritative for Android builds.
+
+The latest published release, Keysoft 3.3.5 (versionCode 137), shipped privacy notice document
+version 3.2 and completed the privacy and Google Play alignment (reset removes notification
+history and custom avatar files). Current `main` keeps package version 3.3.5 while preparing
+the corrected privacy notice, document version 3.3 dated 15 December 2026: exports are always
+password-encrypted in the KS1-PW1 format and the app offers no plaintext export option. The
+in-app notice is synchronized with the public policy at `https://mikesoft.it/keysoft-policy/`;
+the English policy at `https://mikesoft.it/en/keysoft-policy/` is also live (both verified
+HTTP 200). The policy explicitly states that no personal data is sold or shared for
+advertising or marketing, and README/release links use the canonical policy URL. iOS remains a
+cloud-simulator compatibility target and is not an App Store release target.
 
 Before preparing a release:
 
@@ -33,9 +38,9 @@ Before preparing a release:
 - Backup import/export still works with encrypted payloads.
 - Biometric login behavior is verified on a physical Android device when possible.
 - Privacy text discloses that `INTERNET` is used for Expo/EAS updates only, not vault sync.
-- The public privacy policy URL registered in Play Console returns HTTP 200 over HTTPS without login; the canonical page is `https://mikesoft.it/keysoft-policy/`. Verify the URL before every submission: the site is deployed separately from this repository.
+- The public privacy policy URLs return HTTP 200 over HTTPS without login: the canonical page is `https://mikesoft.it/keysoft-policy/`, and the English policy at `https://mikesoft.it/en/keysoft-policy/` is also live. Keep the Play Console listing pointed at the Italian canonical URL. Verify both URLs before every submission: the site is deployed separately from this repository.
 - The in-app notice is reachable at Settings > Privacy Policy and links to the public policy; it discloses that KeySoft does not sell or share personal data for advertising or marketing, and matches the Data safety declarations.
-- The in-app and public Mikesoft Keysoft policies show the same fixed effective date, dedicated `info@mikesoft.it` privacy contact (with `support@mikesoft.it` for support), implemented permissions/features, Android release status, and iOS simulator-only boundary.
+- The in-app and public Mikesoft Keysoft policies show the same fixed policy revision (document version 3.3, 15 December 2026), dedicated `info@mikesoft.it` privacy contact (with `support@mikesoft.it` for support), implemented permissions/features, always-encrypted KS1-PW1 exports, Android release status, and iOS simulator-only boundary.
 - The published policy carries the same data-deletion section as the in-app notice. Google Play mandates a deletion path only for apps that create accounts, which Keysoft does not, so this disclosure is voluntary and easy to drop by accident.
 - Reset app removes Keysoft-owned AsyncStorage keys including the notification history, persisted custom profile avatar files, and SecureStore keys.
 - Contact details are read from `src/constants/contact.ts`; no screen or dictionary carries its own copy of the privacy or support address or the site.
@@ -44,7 +49,7 @@ Before preparing a release:
 - Launcher, Android adaptive, splash, web favicon, and onboarding all use the original Keysoft shield-and-eye artwork; no obsolete alternate logo is packaged.
 - Verify Settings > Open source and legal while offline: it identifies Keysoft as Apache-2.0 and displays the complete bundled license. Confirm source, notices, and trademark links.
 - Validate password login, iPad split view, Dynamic Type, VoiceOver, backup import/export, and auto-lock in the iOS cloud simulator. Face ID and other hardware-backed behavior remain outside simulator coverage.
-- Pre-build security/UI review is current and all blocking findings are remediated or explicitly accepted.
+- Review the pre-build security/UI audit trail (`docs/pre-build-security-ui-review.md`), `docs/design/ui-ux-review.md`, and recent release notes in `docs/releases/`; all blocking findings are remediated or explicitly accepted.
 
 ## Versioning
 
@@ -157,7 +162,7 @@ Before approving a release build that touches KDF or native dependency configura
 
 ### Android Release Optimization
 
-`expo-build-properties` enables release minification and resource shrinking. `plugins/withAndroidReleaseOptimization.js` then selects `proguard-android-optimize.txt` and enables the optimized resource shrinker available in AGP 8.12. Do not force AGP 9 independently of Expo and React Native; upgrade it only through a supported Expo SDK toolchain.
+`expo-build-properties` enables release minification and resource shrinking. `plugins/withAndroidReleaseOptimization.js` then selects `proguard-android-optimize.txt` and enables the optimized resource shrinker available in the current AGP 9.2.1 toolchain shipped by Expo SDK 58 / React Native 0.88.2. Do not override AGP independently of Expo and React Native; upgrade it only through a supported Expo SDK toolchain.
 
 The Google Play edge-to-edge and bitmap recommendations are dependency-level static findings in the current React Native/Fresco/Glide binary. Keysoft already avoids status/navigation bar color setters on Android 15+, uses safe-area layouts, and does not download profile images from the network. Reassess these findings after supported Expo/React Native upgrades, but do not fork native dependencies or add another image loader solely to hide a scanner recommendation.
 
@@ -228,11 +233,12 @@ These are manual Play Console steps and cannot be verified from the repository:
 - **Privacy policy:** Google Play requires an active, publicly accessible HTTPS page without
   login, linked both from the store listing and from within the app. The canonical public URL
   is `https://mikesoft.it/keysoft-policy/` (`PRIVACY_POLICY_URL` in `src/constants/contact.ts`).
-  Keep the URL registered in Play Console pointed at a reachable page (the old
-  `https://mikesoft.it/en/keysoft-policy/` path is no longer served), keep the in-app notice
-  and public policy aligned with implemented permissions and update behavior, and keep the
-  text consistent with the Data safety form and User Data policy: no sale of personal data,
-  accurate disclosure of Expo Updates technical data, no misleading claims.
+  Keep the URL registered in Play Console pointed at that Italian canonical page. The English
+  policy at `https://mikesoft.it/en/keysoft-policy/` is also live; both URLs were verified
+  HTTP 200. Keep the in-app notice (document version 3.3, 15 December 2026) and public policy
+  aligned with always-encrypted KS1-PW1 exports, implemented permissions and update behavior,
+  and keep the text consistent with the Data safety form and User Data policy: no sale of
+  personal data, accurate disclosure of Expo Updates technical data, no misleading claims.
 - **App access:** all functionality is available after the local PIN is created; there is no
   account or login service to provide to reviewers. Describe the local unlock flow in the
   declaration.
@@ -244,9 +250,9 @@ These are manual Play Console steps and cannot be verified from the repository:
   `maxSdkVersion` 32.
 - **AAB and 64-bit:** upload an Android App Bundle with 64-bit native libraries and keep Play
   App Signing enabled.
-- **Public website contact:** the public website contact mismatch is external to this
-  repository and out of scope for the Android release gate; do not change the in-app support
-  contact as part of platform work.
+- **Public website contact:** the public policy lists `info@mikesoft.it`, matching the in-app
+  privacy contact, while product support remains `support@mikesoft.it`. Keep both addresses
+  and the public policy in sync with `src/constants/contact.ts`.
 
 The Play Console declarations are release gates, not code changes. A release is not complete
 until the Data safety form, app access, content rating and target audience declarations match

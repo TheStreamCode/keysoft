@@ -98,9 +98,10 @@ versioned migration that re-encrypts vault data during an authenticated session.
 
 ## Backup Encryption
 
-Encrypted backup payloads use `KS1-PW1`.
+Exports are always password-encrypted in the `KS1-PW1` format; the app offers no plaintext
+export option and requires a password for every export.
 
-The payload contains:
+The `KS1-PW1` payload contains:
 
 - `version`: payload version.
 - `kdf`: salt, iterations, and memory metadata.
@@ -237,6 +238,8 @@ bunx expo export --platform android --output-dir C:\tmp\keysoft-android-export
 
 Security-sensitive changes should add or update tests in `src/__tests__/services`.
 
-The latest repository-wide review is recorded in
-[`security-audit-2026-08-08.md`](security-audit-2026-08-08.md).
-Its release follow-up is documented in the Keysoft 3.3.1 release notes.
+The latest standalone dated repository-wide audit is recorded in
+[`security-audit-2026-08-08.md`](security-audit-2026-08-08.md); its release follow-up is
+documented in the Keysoft 3.3.1 release notes. Recent review and remediation records are in
+[`releases/3.3.4.md`](releases/3.3.4.md), [`releases/3.3.5.md`](releases/3.3.5.md), and
+[`design/ui-ux-review.md`](design/ui-ux-review.md).

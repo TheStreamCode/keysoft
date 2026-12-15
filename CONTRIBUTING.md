@@ -38,8 +38,10 @@ bunx expo export --platform android --output-dir C:\tmp\keysoft-android-export
 
 The `main` branch is protected. External contributors should submit changes
 through pull requests; direct pushes are reserved for the repository owner.
-Pull requests require the `Validate` CI check and one approving review before
-merge.
+Pull requests require the `Validate` CI check, conversation resolution, and
+linear history, with force pushes and branch deletion disabled. The current
+protection does not require an approving review (required approving review count
+is 0); reviews are welcome.
 
 ## Security Rules
 

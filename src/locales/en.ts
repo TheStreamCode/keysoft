@@ -379,7 +379,7 @@ export const en = {
     'Email addresses entered as part of a credential remain in the local vault and are not accessible to the developer. Vault secrets are encrypted at rest. Backups are created only when initiated by the user.',
   privacy_section3_3_title: 'Data security and email addresses',
   privacy_policy_data_security:
-    "Exports are password-encrypted by default; the user may choose an unencrypted export and is responsible for it. The file is created in the app's private storage and handed only to the app the user selects through the Android share sheet; KeySoft does not send backups to external servers.",
+    "Exports are always password-encrypted in the KS1-PW1 format; the app offers no unencrypted (plaintext) export option. The file is created in the app's private storage and handed only to the app the user selects through the Android share sheet; KeySoft does not send backups to external servers.",
   language_system: 'System language',
   language_italian: 'Italian',
   language_english: 'English',
@@ -570,7 +570,7 @@ export const en = {
   // Privacy Policy
   back: 'Back',
   privacy_title: 'Privacy Policy - Keysoft',
-  privacy_last_updated: 'Last updated: 14 December 2026',
+  privacy_last_updated: 'Last updated: 15 December 2026',
   privacy_section1_title: 'Data Controller',
   privacy_section1_text: 'The Data Controller of personal data is:',
   privacy_controller_by: 'by Michael Gasperini',
@@ -703,7 +703,7 @@ export const en = {
     'Purpose: Display local security alerts (weak passwords, auto-lock warnings, backup reminders). Data usage: All notifications are generated and displayed locally. No data is sent to external servers.',
   privacy_section13_3_title: 'File/Storage Access',
   privacy_section13_3_text:
-    'Purpose: Required for Backup and Restore features (Import/Export). Data usage: The app accesses only files explicitly selected by the user. Exports are password-encrypted by default; the user may choose an unencrypted export and is responsible for it.',
+    'Purpose: Required for Backup and Restore features (Import/Export). Data usage: The app accesses only files explicitly selected by the user. Exports are always password-encrypted in the KS1-PW1 format; the app offers no unencrypted (plaintext) export option.',
   privacy_section13_4_title: 'Screen Protection (Flag Secure)',
   privacy_section13_4_text:
     'Purpose: Protect sensitive information from screenshots and screen recordings. Data usage: Optional feature, enabled from Settings and off by default. It does not access or store any data; it asks the operating system not to capture screen content while the app is active.',
@@ -760,7 +760,7 @@ export const en = {
   privacy_section19_text:
     'For any questions regarding this Privacy Policy or personal data processing:',
   privacy_online_link: 'View the online policy',
-  privacy_version_text: 'Document version: 3.2',
+  privacy_version_text: 'Document version: 3.3',
   email_label: 'Email: ',
   tel_label: 'Tel: ',
   website_label: 'Website: ',
