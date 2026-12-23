@@ -1,70 +1,106 @@
+# Dependency update policy (managed consistently across TheStreamCode repositories).
+# Security updates open immediately when an advisory is published; version updates run weekly.
+# Groups: minor/patch version updates and minor/patch security fixes are grouped; major updates stay separate.
+# Notes preserved from the previous repository configuration:
 # Dependency updates. Keysoft is installed with Bun and the repository uses GitHub Actions.
+# Expo packages are versioned by the installed Expo SDK; a major bump on a
+# single package would break the SDK alignment that expo-doctor enforces.
+# Same reason for the packages the SDK pins to an exact version: expo-doctor
+# compares them by patch too, so every update type has to go through
+# `npx expo install` rather than a Dependabot bump.
+# Reanimated, Screens, and Web are versioned by the Expo SDK, and the
+# React Native Jest preset must match the installed react-native.
+# Babel 8 is a breaking major for the Jest transform; migrate deliberately.
+# @testing-library/react-native 14 made render/renderHook async; every
+# screen test needs a deliberate migration before that major.
+# ESLint 10 has no support in eslint-plugin-react yet.
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "Europe/Rome"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "ci"
-    groups:
-      github-actions:
-        patterns: ["*"]
-
-  - package-ecosystem: "bun"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "Europe/Rome"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore"
-      include: "scope"
-    groups:
-      bun-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    ignore:
-      # Expo packages are versioned by the installed Expo SDK; a major bump on a
-      # single package would break the SDK alignment that expo-doctor enforces.
-      - dependency-name: "expo*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@expo/*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "jest-expo"
-        update-types: ["version-update:semver-major"]
-      # Same reason for the packages the SDK pins to an exact version: expo-doctor
-      # compares them by patch too, so every update type has to go through
-      # `npx expo install` rather than a Dependabot bump.
-      - dependency-name: "react"
-      - dependency-name: "react-dom"
-      - dependency-name: "react-test-renderer"
-      - dependency-name: "react-native"
-      - dependency-name: "react-native-gesture-handler"
-      - dependency-name: "react-native-safe-area-context"
-      - dependency-name: "react-native-worklets"
-      - dependency-name: "@react-native-community/slider"
-      - dependency-name: "@react-native-async-storage/async-storage"
-      # Reanimated, Screens, and Web are versioned by the Expo SDK, and the
-      # React Native Jest preset must match the installed react-native.
-      - dependency-name: "react-native-reanimated"
-      - dependency-name: "react-native-screens"
-      - dependency-name: "react-native-web"
-      - dependency-name: "@react-native/jest-preset"
-      # Babel 8 is a breaking major for the Jest transform; migrate deliberately.
-      - dependency-name: "@babel/core"
-        update-types: ["version-update:semver-major"]
-      # @testing-library/react-native 14 made render/renderHook async; every
-      # screen test needs a deliberate migration before that major.
-      - dependency-name: "@testing-library/react-native"
-        update-types: ["version-update:semver-major"]
-      # ESLint 10 has no support in eslint-plugin-react yet.
-      - dependency-name: "eslint"
-        update-types: ["version-update:semver-major"]
-
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+    time: 07:10
+    timezone: Europe/Rome
+  open-pull-requests-limit: 5
+  commit-message:
+    prefix: ci
+    include: scope
+  labels:
+  - dependencies
+  groups:
+    actions-minor-patch:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    actions-security-fixes:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: bun
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+    time: 07:10
+    timezone: Europe/Rome
+  open-pull-requests-limit: 5
+  commit-message:
+    prefix: chore
+    include: scope
+  labels:
+  - dependencies
+  groups:
+    bun-minor-patch:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    bun-security-fixes:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: expo*
+    update-types:
+    - version-update:semver-major
+  - dependency-name: '@expo/*'
+    update-types:
+    - version-update:semver-major
+  - dependency-name: jest-expo
+    update-types:
+    - version-update:semver-major
+  - dependency-name: react
+  - dependency-name: react-dom
+  - dependency-name: react-test-renderer
+  - dependency-name: react-native
+  - dependency-name: react-native-gesture-handler
+  - dependency-name: react-native-safe-area-context
+  - dependency-name: react-native-worklets
+  - dependency-name: '@react-native-community/slider'
+  - dependency-name: '@react-native-async-storage/async-storage'
+  - dependency-name: react-native-reanimated
+  - dependency-name: react-native-screens
+  - dependency-name: react-native-web
+  - dependency-name: '@react-native/jest-preset'
+  - dependency-name: '@babel/core'
+    update-types:
+    - version-update:semver-major
+  - dependency-name: '@testing-library/react-native'
+    update-types:
+    - version-update:semver-major
+  - dependency-name: eslint
+    update-types:
+    - version-update:semver-major
