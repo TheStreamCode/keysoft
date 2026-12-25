@@ -98,7 +98,7 @@ module.exports = {
     predictiveBackGestureEnabled: false,
     // 16 KB page size: Google Play requires 16 KB-aligned native libraries for updates
     // from 1 February 2027. Expo SDK 58 modules and argon2kt 1.6.0 are already aligned;
-    // verify the final AAB before release (see docs/release.md).
+    // verify the final AAB before release (see docs/development.md).
   },
   web: {
     favicon: './assets/favicon.png',

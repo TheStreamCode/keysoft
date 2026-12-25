@@ -109,7 +109,6 @@
 - `CHANGELOG.md` tracks notable release and unreleased changes.
 - `docs/architecture.md` documents system structure and data flow.
 - `docs/security.md` documents the cryptographic and storage model, plus the accepted trade-offs under "Known Limitations".
-- `docs/development.md` documents local workflow, coding standards, and verification.
-- `docs/release.md` documents release readiness, Android permissions, and security checks.
+- `docs/development.md` documents local workflow, coding standards, release operations, and verification.
 - Update `README.md`, `CHANGELOG.md`, and the relevant `docs/` file for significant changes.
 - Do not recreate `memory-bank`; it has been retired in favor of the `docs/` directory.
