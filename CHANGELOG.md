@@ -94,8 +94,7 @@ All notable project changes are documented here.
   a single `assets/fonts/OFL.txt`.
 - Updates Privacy and Open Source reading hierarchy, dialog/sheet/toast polish, IT/EN copy
   and the design-system documentation. The support address is unchanged.
-- Adds `docs/design/ui-ux-review.md` with the findings, before/after matrix, contrast
-  evidence, a surface-by-surface coverage matrix and the deferred items.
+- Improves accessibility contrast across the interface and documents the deferred items.
 
 ### Security
 
@@ -122,9 +121,8 @@ All notable project changes are documented here.
 
 - `bun install --frozen-lockfile` passed; `bun run verify` passed with 39 Jest suites / 275
   tests and Expo Doctor 20/20; Android and iOS exports passed; `git diff --check` passed.
-- The UI audit captured 90 screenshots covering every reachable screen, modal, sheet,
-  selector, dialog and notification state, with the intentional skips documented in
-  `docs/design/ui-ux-review.md`.
+- The UI audit covered every reachable screen, modal, sheet, selector, dialog and notification
+  state.
 - `bun run deps:audit` reports 74 advisories (0 critical, 48 high, 24 moderate, 2 low) in
   transitive build, lint and test tooling. The command exits 1 while advisories remain; no
   critical finding is present.
@@ -308,8 +306,7 @@ All notable project changes are documented here.
   repository's structured intake paths.
 - Updated the public GitHub description around Keysoft's offline-first promise and changed
   the repository homepage from the generic studio site to the product's Google Play page.
-- Added the dated full security and code-audit report in
-  `docs/security-audit-2026-08-08.md` and synchronized the security, development, and
+- Completed a full security and code audit and synchronized the security, development, and
   release guides with the hardened import, PIN-change, dependency, and permission rules.
 - Documented the accepted cryptographic and operational trade-offs in `docs/security.md`
   under a new "Known Limitations" section: the shared AES/HMAC key, the PBKDF2-SHA1 backup

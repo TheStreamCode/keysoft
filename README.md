@@ -20,7 +20,7 @@ Install Keysoft from [Google Play](https://play.google.com/store/apps/details?id
 
 Android is the production platform. iPhone and iPad builds remain compatibility targets for
 local testing and are not distributed through the Apple App Store. Source builds are produced
-through EAS; see the [release guide](docs/release.md).
+through EAS; see the [development guide](docs/development.md).
 
 ## Quick start
 
@@ -51,8 +51,8 @@ through EAS; see the [release guide](docs/release.md).
 
 The screenshots below are current Nocturne Sharpened UI captures (Italian, light theme, 390x844).
 
-| Quick entry | Password generator | Secure notes | Encrypted backups |
-| --- | --- | --- | --- |
+| Quick entry                                                            | Password generator                                                                       | Secure notes                                                               | Encrypted backups                                                                   |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ![Add a password in Keysoft](docs/assets/screenshots/add-password.png) | ![Generate a strong password in Keysoft](docs/assets/screenshots/password-generator.png) | ![Store secure notes in Keysoft](docs/assets/screenshots/secure-notes.png) | ![Export an encrypted Keysoft backup](docs/assets/screenshots/encrypted-backup.png) |
 
 ## Requirements
@@ -66,16 +66,16 @@ The screenshots below are current Nocturne Sharpened UI captures (Italian, light
 Keysoft needs no configuration file or environment variables. The settings below are available
 inside the app; values shown are the defaults on a new installation.
 
-| Setting | Purpose | Default |
-| --- | --- | --- |
-| Master PIN | Unlocks the vault and authenticates key derivation. | Set on first launch |
-| Auto-lock timeout | Locks the vault after a period of inactivity. | 60 seconds |
-| Biometric unlock | Stores the derived vault key in device SecureStore behind device authentication. | Off |
-| Clipboard auto-clear | Clears a copied secret from the clipboard. | 60 seconds |
-| Screenshot protection | Blocks screenshots and screen recording while the app is open. | Off |
-| Language | Selects the Italian or English interface. | Device language |
-| Theme | Selects light, dark or system appearance. | System |
-| Password generator | Length and character classes for generated passwords. | 16 characters, all classes enabled, similar characters allowed |
+| Setting               | Purpose                                                                          | Default                                                        |
+| --------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Master PIN            | Unlocks the vault and authenticates key derivation.                              | Set on first launch                                            |
+| Auto-lock timeout     | Locks the vault after a period of inactivity.                                    | 60 seconds                                                     |
+| Biometric unlock      | Stores the derived vault key in device SecureStore behind device authentication. | Off                                                            |
+| Clipboard auto-clear  | Clears a copied secret from the clipboard.                                       | 60 seconds                                                     |
+| Screenshot protection | Blocks screenshots and screen recording while the app is open.                   | Off                                                            |
+| Language              | Selects the Italian or English interface.                                        | Device language                                                |
+| Theme                 | Selects light, dark or system appearance.                                        | System                                                         |
+| Password generator    | Length and character classes for generated passwords.                            | 16 characters, all classes enabled, similar characters allowed |
 
 ## Privacy and security
 
@@ -132,8 +132,8 @@ bun run deps:audit
 `bun run verify` runs formatting, type checking, linting, tests with coverage and
 `expo-doctor`. Release artifacts are produced through EAS; a version tag builds, submits to
 Google Play and publishes the release notes automatically. Build, submission, tag and release
-operations are documented in the [development guide](docs/development.md) and the
-[release guide](docs/release.md). Architecture notes live in [docs/architecture.md](docs/architecture.md).
+operations are documented in the [development guide](docs/development.md). Architecture notes
+live in [docs/architecture.md](docs/architecture.md).
 
 ## Support
 

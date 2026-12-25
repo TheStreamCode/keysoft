@@ -1,5 +1,7 @@
 # First-Party Copyright And Scope Record
 
+Copyright (c) 2026 Michael Gasperini (Mikesoft)
+
 Michael Gasperini (Mikesoft) is the copyright holder for the project's
 first-party source code, documentation, and assets. The project's images and
 other assets have been confirmed by their creator as first-party material.

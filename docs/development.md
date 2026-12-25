@@ -159,12 +159,9 @@ If `expo-doctor` reports duplicate native modules after a valid dependency updat
 
 ## Documentation And Privacy Synchronization
 
-For significant behavior or release changes, update `README.md`, `CHANGELOG.md`, and the relevant file under `docs/`. Historical release notes under `docs/releases/` remain snapshots and should not be rewritten to describe later behavior.
+For significant behavior or release changes, update `README.md`, `CHANGELOG.md`, and the relevant file under `docs/`. `CHANGELOG.md` and the GitHub Releases page are the changelog of record; do not add per-release snapshot files under `docs/`.
 
-Each release adds a new `docs/releases/<version>.md` snapshot and synchronizes
-`package.json`, `app.config.js`, `CITATION.cff`, `THIRD_PARTY_NOTICES.md`, the README current
-release section, and `docs/release.md`. Distinguish the source/GitHub release, EAS build,
-Google Play submission, and Play Store publication; none of those states implies the next.
+Each release synchronizes `package.json`, `app.config.js`, `CITATION.cff`, `THIRD_PARTY_NOTICES.md`, and the README current release section, and records user-facing changes in `CHANGELOG.md`. Distinguish the source/GitHub release, EAS build, Google Play submission, and Play Store publication; none of those states implies the next.
 
 When a change affects permissions, networking, updates, backups, biometrics, clipboard handling, profile images, key derivation, data retention, support contacts, or supported platforms, also review:
 

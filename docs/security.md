@@ -236,10 +236,7 @@ bun run deps:audit
 bunx expo export --platform android --output-dir C:\tmp\keysoft-android-export
 ```
 
-Security-sensitive changes should add or update tests in `src/__tests__/services`.
-
-The latest standalone dated repository-wide audit is recorded in
-[`security-audit-2026-08-08.md`](security-audit-2026-08-08.md); its release follow-up is
-documented in the Keysoft 3.3.1 release notes. Recent review and remediation records are in
-[`releases/3.3.4.md`](releases/3.3.4.md), [`releases/3.3.5.md`](releases/3.3.5.md), and
-[`design/ui-ux-review.md`](design/ui-ux-review.md).
+Security-sensitive changes should add or update tests in `src/__tests__/services`. Report
+vulnerabilities privately through [`SECURITY.md`](../SECURITY.md). User-facing security changes
+are recorded in [`CHANGELOG.md`](../CHANGELOG.md) and GitHub Releases; detailed audit records are
+kept in private maintainer notes.
